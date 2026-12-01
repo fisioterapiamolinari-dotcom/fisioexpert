@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Ads + consenso cookie (Consent Mode v2, modalità base).
+     Blocco identico su tutte le pagine pubbliche: Google non viene caricato finché il visitatore non accetta. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
+
+  window.fxCookie = (function () {
+    var ID_ADS = 'AW-18400590631';
+    var CHIAVE = 'fx_consenso_cookie';
+    var DURATA_MS = 182 * 24 * 60 * 60 * 1000; // 6 mesi, poi il banner ricompare
+    var caricato = false;
+
+    function leggi() {
+      try {
+        var v = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
+        if (v && (v.scelta === 'si' || v.scelta === 'no') && (Date.now() - v.data) < DURATA_MS) return v.scelta;
+      } catch (e) {}
+      return null;
+    }
+
+    function salva(scelta) {
+      try { localStorage.setItem(CHIAVE, JSON.stringify({ scelta: scelta, data: Date.now() })); } catch (e) {}
+    }
+
+    // Solo misurazione conversioni: niente pubblicità personalizzata, niente Analytics
+    function caricaGoogle() {
+      if (caricato) return;
+      caricato = true;
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID_ADS;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', ID_ADS, { send_page_view: false });
+    }
+
+    function cancellaCookieGoogle() {
+      var host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var nome = c.split('=')[0].trim();
+        if (/^(_gcl_|_gac_)/.test(nome)) {
+          ['', 'domain=' + host + ';', 'domain=.' + host + ';'].forEach(function (d) {
+            document.cookie = nome + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; ' + d;
+          });
+        }
+      });
+    }
+
+    if (leggi() === 'si') caricaGoogle();
+
+    return {
+      scelta: leggi,
+      accetta: function () { salva('si'); caricaGoogle(); },
+      rifiuta: function () {
+        salva('no');
+        if (caricato) {
+          gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        }
+        cancellaCookieGoogle();
+      },
+      // Usata dalle pagine di prenotazione: parte solo se il visitatore ha accettato
+      conversione: function (etichetta) {
+        if (!caricato || !etichetta) return;
+        gtag('event', 'conversion', { send_to: ID_ADS + '/' + etichetta });
+      }
+    };
+  })();
+</script>
+<title>Dolore alla rotula e condropatia rotulea | Fisio Expert Roma</title>
+<meta name="description" content="Dolore davanti al ginocchio scendendo le scale o dopo la corsa? Cos'è la condropatia rotulea, perché succede e come si tratta in fisioterapia.">
+<link rel="canonical" href="https://fisioexpert.it/blog/dolore-rotula-condropatia-rotulea.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dolore alla rotula e condropatia rotulea | Fisio Expert Roma">
+<meta property="og:description" content="Dolore davanti al ginocchio scendendo le scale o dopo la corsa? Cos'è la condropatia rotulea, perché succede e come si tratta in fisioterapia.">
+<meta property="og:url" content="https://fisioexpert.it/blog/dolore-rotula-condropatia-rotulea.html">
+<meta property="og:image" content="https://fisioexpert.it/logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalWebPage","name":"Dolore alla rotula e condropatia rotulea","url":"https://fisioexpert.it/blog/dolore-rotula-condropatia-rotulea.html","datePublished":"2026-12-01","dateModified":"2026-12-01","inLanguage":"it-IT","author":{"@type":"Person","@id":"https://fisioexpert.it/chi-sono.html#gianmarco","name":"Gianmarco Molinari","jobTitle":"Fisioterapista Sportivo","url":"https://fisioexpert.it/chi-sono.html"},"publisher":{"@type":"Physiotherapy","@id":"https://fisioexpert.it/#studio","name":"Fisio Expert Roma","url":"https://fisioexpert.it/"},"mainEntity":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"La condropatia rotulea si può guarire del tutto?","acceptedAnswer":{"@type":"Answer","text":"In molti casi il dolore si riduce in modo importante o scompare con un percorso di esercizi progressivi e una corretta gestione del carico. I tempi variano da persona a persona e il disturbo può ripresentarsi se riprendi troppo in fretta o abbandoni gli esercizi. Mantenere il lavoro di forza anche dopo la guarigione aiuta a prevenire le ricadute."}},{"@type":"Question","name":"Posso continuare a correre se mi fa male la rotula?","acceptedAnswer":{"@type":"Answer","text":"Spesso sì, ma con volumi ridotti, evitando discese e ripetute intense finché il dolore non si stabilizza. Un fastidio lieve che non peggiora durante la corsa e il giorno dopo è in genere accettabile. Se il dolore aumenta mentre corri o il ginocchio è peggiorato la mattina seguente, devi ridurre ancora il carico."}},{"@type":"Question","name":"Per il dolore alla rotula è meglio la ginocchiera o il taping?","acceptedAnswer":{"@type":"Answer","text":"Entrambi possono dare sollievo ad alcune persone nel breve periodo, ma nessuno dei due risolve la causa del sovraccarico. Vanno considerati come un supporto per riuscire a muoversi e fare esercizio con meno dolore. La base del trattamento resta il rinforzo di quadricipite e muscoli dell'anca."}},{"@type":"Question","name":"Serve la risonanza magnetica per il dolore davanti al ginocchio?","acceptedAnswer":{"@type":"Answer","text":"Nella maggior parte dei casi di dolore femoro-rotuleo la diagnosi si fa con la visita e i test clinici, senza bisogno di risonanza. Le immagini sono utili quando ci sono traumi, gonfiore importante, blocchi o sospetti di altre lesioni. Inoltre un referto di condropatia non spiega da solo il dolore, perché alterazioni simili si trovano anche in ginocchia che non fanno male."}}]}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#1a1a1a;--ink-soft:#4a4a4a;--ink-muted:#8a8a8a;--accent:#f47920;--accent-dark:#d4660e;--accent-light:rgba(244,121,32,0.08);--warm:#f8f4ef;--warm-dark:#ede8e0;--white:#ffffff;--border:rgba(26,26,26,0.1);--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'Montserrat',system-ui,sans-serif}
+  body{font-family:var(--sans);background:var(--warm);color:var(--ink);line-height:1.6}
+  nav{position:sticky;top:0;z-index:100;background:rgba(248,244,239,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 4rem;height:64px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:inline-flex;align-items:center;text-decoration:none}
+  .header-logo{height:36px;width:auto;display:block}
+  .logo-fallback{display:none;font-family:var(--mono);font-weight:700;font-size:1rem;color:var(--ink);letter-spacing:-0.01em}
+  .logo-fallback b{color:var(--accent);font-weight:inherit}
+  .nav-back{font-size:0.875rem;color:var(--accent);text-decoration:none;font-weight:500}
+  .nav-back:hover{text-decoration:underline}
+  .article-hero{background:var(--white);border-bottom:1px solid var(--border);padding:4rem 4rem 3rem}
+  .breadcrumb{font-size:0.8rem;color:var(--ink-muted);margin-bottom:1.5rem}
+  .breadcrumb a{color:var(--accent);text-decoration:none}
+  .article-category{display:inline-block;background:var(--accent);color:var(--white);font-size:0.7rem;font-weight:500;padding:4px 12px;border-radius:100px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1.25rem}
+  .article-hero h1{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;color:var(--ink);margin-bottom:1rem;max-width:700px}
+  .article-meta{font-size:0.82rem;color:var(--ink-muted)}
+  .article-meta span{margin-right:1.5rem}
+  .article-layout{display:grid;grid-template-columns:1fr 300px;gap:3rem;max-width:1100px;margin:0 auto;padding:3rem 4rem 5rem;align-items:start}
+  .article-body h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin:2.5rem 0 0.75rem;line-height:1.25}
+  .article-body h3{font-size:1.05rem;font-weight:500;color:var(--ink);margin:1.75rem 0 0.5rem}
+  .article-body p{font-size:1rem;color:var(--ink-soft);line-height:1.8;margin-bottom:1.25rem}
+  .article-body a{color:var(--accent);text-decoration:none}
+  .article-body a:hover{text-decoration:underline}
+  .article-body ul{margin:0.5rem 0 1.25rem;list-style:none;padding:0}
+  .article-body ul li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0 0.3rem 1.25rem;position:relative}
+  .article-body ul li::before{content:'';position:absolute;left:0;top:0.75rem;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .article-body ol{margin:0.5rem 0 1.25rem;padding-left:1.35rem}
+  .article-body ol li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0}
+  .article-body .highlight-box{background:var(--accent-light);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:1.5rem 0}
+  .article-body .highlight-box p{margin:0;color:var(--ink)}
+  .article-body strong{color:var(--ink);font-weight:500}
+  .article-body hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
+  .sidebar{position:sticky;top:80px}
+  .sidebar-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.25rem}
+  .sidebar-card h4{font-family:var(--serif);font-size:1.1rem;color:var(--ink);margin-bottom:0.75rem}
+  .sidebar-card p{font-size:0.875rem;color:var(--ink-muted);line-height:1.6;margin-bottom:1rem}
+  .sidebar-btn{display:block;background:var(--accent);color:var(--white);text-align:center;padding:12px;border-radius:100px;text-decoration:none;font-size:0.875rem;font-weight:500;transition:background 0.2s}
+  .sidebar-btn:hover{background:var(--accent-dark)}
+  .sidebar-btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--border);margin-top:0.5rem;display:flex;align-items:center;justify-content:center;gap:6px}
+  .sidebar-btn.ghost:hover{border-color:var(--accent);background:var(--accent-light)}
+  .toc-title{font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.75rem}
+  .toc a{display:block;font-size:0.85rem;color:var(--ink-soft);text-decoration:none;padding:0.3rem 0;border-left:2px solid var(--border);padding-left:0.75rem;transition:border-color 0.2s,color 0.2s}
+  .toc a:hover{border-color:var(--accent);color:var(--accent)}
+  .faq-section{margin-top:3rem}
+  .faq-section h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin-bottom:1.25rem}
+  .faq-item{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:0.75rem;background:var(--white)}
+  .faq-question{width:100%;text-align:left;background:none;border:none;padding:1.1rem 1.25rem;font-family:var(--sans);font-size:0.97rem;font-weight:500;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color 0.2s}
+  .faq-question:hover{color:var(--accent)}
+  .faq-icon{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:300;line-height:1;transition:transform 0.25s}
+  .faq-item.open .faq-icon{transform:rotate(45deg)}
+  .faq-answer{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.25s;padding:0 1.25rem}
+  .faq-item.open .faq-answer{max-height:400px;padding:0 1.25rem 1.25rem}
+  .faq-answer p{font-size:0.93rem;color:var(--ink-soft);line-height:1.75;margin:0}
+  .article-cta{background:var(--ink);color:var(--white);border-radius:16px;padding:2rem;margin-top:3rem;text-align:center}
+  .article-cta h3{font-family:var(--serif);font-size:1.4rem;margin-bottom:0.5rem}
+  .article-cta p{font-size:0.9rem;color:rgba(255,255,255,0.7);margin-bottom:1.25rem;line-height:1.6}
+  .article-cta a{display:inline-block;background:var(--accent);color:var(--white);padding:13px 28px;border-radius:100px;text-decoration:none;font-weight:500;font-size:0.95rem;transition:background 0.2s}
+  .article-cta a:hover{background:var(--accent-dark)}
+  .disclaimer{max-width:1100px;margin:0 auto;padding:0 4rem 3rem;font-size:0.78rem;color:var(--ink-muted);line-height:1.7}
+  footer{background:var(--ink);color:rgba(255,255,255,0.5);padding:2.5rem 5rem;font-size:0.82rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+  .footer-logo{display:flex;align-items:center;gap:10px}
+  .footer-logo img{height:24px;width:auto;display:block;filter:invert(1);opacity:0.85}
+  .logo-fallback-footer{display:none;font-family:var(--mono);font-weight:700;font-size:0.95rem;color:rgba(255,255,255,0.8)}
+  .logo-fallback-footer b{color:var(--accent);font-weight:inherit}
+  footer a{color:rgba(255,255,255,0.5);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+  @media(max-width:900px){nav,.article-hero{padding-left:1.5rem;padding-right:1.5rem}.article-layout{grid-template-columns:1fr;padding:2rem 1.5rem;gap:2rem}.sidebar{position:static}.disclaimer{padding:0 1.5rem 2rem}footer{padding:2rem 1.5rem;flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://fisioexpert.it" class="logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert" class="header-logo"
+         onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline';">
+    <span id="logoFallback" class="logo-fallback">fisio<b>·</b>expert</span>
+  </a>
+  <a class="nav-back" href="/blog/">← Blog</a>
+</nav>
+
+<div class="article-hero">
+  <div class="breadcrumb"><a href="/">Home</a> &nbsp;/&nbsp; <a href="/blog/">Blog</a> &nbsp;/&nbsp; Ginocchio</div>
+  <span class="article-category">Ginocchio</span>
+  <h1>Dolore alla rotula: cos'è la condropatia rotulea e cosa fare davvero</h1>
+  <div class="article-meta"><span>Dicembre 2026</span><span>Lettura: 9 minuti</span><span>di <a href="/chi-sono.html" style="color:inherit;text-decoration:underline">Gianmarco Molinari</a>, fisioterapista</span></div>
+</div>
+
+<div class="article-layout">
+  <article class="article-body">
+<!-- CORPO:START -->
+    <div class="highlight-box in-breve"><p><strong>In breve.</strong> Il dolore davanti al ginocchio che peggiora scendendo le scale, accovacciandosi, stando seduti a lungo o dopo la corsa è spesso una sindrome femoro-rotulea, chiamata comunemente condropatia rotulea. Nasce da un carico sull'articolazione tra rotula e femore superiore a quello che i tessuti tollerano. Si tratta soprattutto con la gestione del carico e con esercizi progressivi per quadricipite e anca, non con il riposo assoluto.</p></div>
+    <h2 id="cos-e-la-condropatia-rotulea-e-perche-fa-male-davanti-al-ginocchio">Cos'è la condropatia rotulea e perché fa male davanti al ginocchio?</h2>
+    <p>La condropatia rotulea è un'alterazione della cartilagine che riveste la parte posteriore della rotula, ma nel linguaggio comune il termine viene usato per quasi ogni dolore davanti al ginocchio. Nella maggior parte dei casi il quadro corretto è la sindrome femoro-rotulea (o dolore femoro-rotuleo): un dolore attorno o dietro la rotula legato al carico, senza un danno strutturale che lo spieghi del tutto.</p>
+    <p>La rotula scorre in un solco del femore, la troclea, e funziona come una leva che rende più efficace il quadricipite. Ogni volta che pieghi il ginocchio mentre sostieni il peso del corpo, la rotula viene premuta contro il femore; più il ginocchio è piegato e più la pressione sale. Se l'articolazione riceve più stress di quanto sia abituata a gestire, i tessuti diventano sensibili e iniziano a fare male.</p>
+    <p>Un punto che crea molta confusione: la cartilagine non ha terminazioni nervose. Il dolore nasce dai tessuti vicini, come l'osso sotto la cartilagine, la capsula articolare, il cuscinetto adiposo sotto la rotula e i retinacoli laterali. Per questo <strong>un referto di risonanza che parla di &quot;condropatia di primo o secondo grado&quot; non spiega da solo il tuo dolore</strong>: alterazioni simili si trovano spesso anche in ginocchia che non fanno male, e ci sono ginocchia molto dolenti con immagini quasi normali. Il referto va sempre letto insieme a come ti muovi e a quando compare il sintomo.</p>
+    <p>È un disturbo frequente negli sportivi, soprattutto in chi corre, gioca a calcio, pallavolo o basket, e negli adolescenti molto attivi. È tipico anche in chi ha aumentato in fretta chilometri, salite o allenamenti in palestra con squat e affondi. Se il tuo dolore non è chiaramente localizzato davanti al ginocchio, può esserti utile la guida sul <a href="/blog/mal-di-ginocchio.html">mal di ginocchio e le sue cause più comuni</a>.</p>
+    <h2 id="perche-fa-male-scendere-le-scale-accovacciarsi-o-stare-seduti-a-lungo">Perché fa male scendere le scale, accovacciarsi o stare seduti a lungo?</h2>
+    <p>Fa male perché in tutte queste situazioni il ginocchio è piegato e la rotula è compressa contro il femore. Scendere le scale, accovacciarsi, inginocchiarsi, correre in discesa e atterrare dai salti sono i gesti che aumentano di più la pressione femoro-rotulea.</p>
+    <p>Scendendo le scale il quadricipite lavora in modo eccentrico: si allunga mentre frena il peso del corpo, e questo carica molto la rotula. Per questo molte persone salgono senza problemi ma scendono di lato o tenendosi al corrimano. Nello squat profondo e quando ti accovacci la flessione è ampia e il carico ancora maggiore. Anche stare seduti a lungo con le ginocchia piegate, in auto, al cinema o alla scrivania, può dare un dolore sordo che si sente soprattutto quando ti rialzi; è un segno tipico di questo disturbo, di cui parliamo anche nell'articolo sul <a href="/blog/dolore-ginocchio-ufficio-roma-eur.html">dolore al ginocchio stando seduti</a>.</p>
+    <p>Raramente c'è una causa sola. Di solito il dolore compare quando più fattori si sommano:</p>
+    <ul>
+      <li>un aumento rapido del carico, come più chilometri, più ripetute, più discese o l'inizio di un nuovo sport;</li>
+      <li>forza o resistenza insufficiente del quadricipite e dei muscoli dell'anca, in particolare glutei e abduttori;</li>
+      <li>un controllo del movimento in cui il ginocchio tende a cadere verso l'interno nello squat o nell'atterraggio, anche se quanto conti questo fattore è ancora discusso e varia molto da persona a persona;</li>
+      <li>recupero insufficiente tra gli allenamenti, sonno scarso e periodi di stress;</li>
+      <li>cambi di scarpe, superfici o tecnica fatti tutti insieme.</li>
+    </ul>
+    <p>Il dolore tende a essere diffuso, difficile da indicare con un dito, a volte &quot;dietro&quot; la rotula. Può accompagnarsi a scrosci o crepitii quando pieghi il ginocchio: nella maggior parte dei casi sono innocui e non indicano un'usura che peggiora. Anche la sensazione che il ginocchio &quot;non tenga&quot; in discesa è comune, ed è diversa da un vero cedimento dopo un trauma.</p>
+    <h2 id="cosa-fare-e-cosa-evitare-quando-la-rotula-fa-male">Cosa fare e cosa evitare quando la rotula fa male?</h2>
+    <p>La regola principale è ridurre il carico, non azzerarlo: continui a muoverti, ma togli o modifichi le attività che riaccendono il dolore. Il riposo assoluto dà sollievo nell'immediato, ma indebolisce il quadricipite e rende il ginocchio meno pronto quando riprendi.</p>
+    <p>Un criterio pratico è il dolore come guida. Un fastidio lieve durante l'attività è in genere accettabile se resta stabile e se il giorno dopo il ginocchio non è peggiorato. Se invece il dolore cresce mentre ti alleni, o la mattina seguente scale e accovacciamenti sono più difficili, il carico è stato eccessivo e va ridotto.</p>
+    <p>Nella pratica puoi diminuire chilometri e discese, accorciare la profondità di squat e affondi, evitare per un periodo i salti e restare seduto meno a lungo, alzandoti spesso o tenendo la gamba più distesa. La bicicletta con sellino alto e il nuoto sono spesso ben tollerati e ti permettono di mantenere l'allenamento. Il ghiaccio può dare un sollievo temporaneo dopo l'attività.</p>
+    <p>Cosa evitare: fermarti del tutto per settimane aspettando che passi, insistere su corse o allenamenti che peggiorano chiaramente il dolore, affidarti solo a terapie passive o a farmaci. Gli antinfiammatori vanno presi solo su indicazione del medico e possono ridurre il sintomo, ma non modificano il motivo per cui la rotula è sovraccarica. Taping e ginocchiere possono aiutare alcune persone nel breve periodo, e in alcuni casi anche i plantari danno un beneficio temporaneo; sono strumenti di supporto, non la cura.</p>
+    <div class="highlight-box"><p>Il dolore femoro-rotuleo raramente passa con il riposo assoluto: migliora con un carico dosato, abbastanza da rinforzare il ginocchio ma non tanto da irritarlo.</p></div>
+    <h2 id="come-si-cura-in-fisioterapia-e-quanto-ci-vuole-a-guarire">Come si cura in fisioterapia e quanto ci vuole a guarire?</h2>
+    <p>Il trattamento con il sostegno più solido è l'esercizio terapeutico progressivo per quadricipite e muscoli dell'anca, accompagnato da educazione e gestione del carico. I tempi sono variabili: molte persone notano un miglioramento nel giro di alcune settimane, mentre il ritorno completo allo sport può richiedere qualche mese.</p>
+    <p>La prima fase serve a calmare il ginocchio senza smettere di usarlo. Si lavora con esercizi isometrici, cioè contrazioni senza movimento, ed esercizi in angoli di flessione ridotti e tollerati: piegamenti parziali con la schiena al muro, leg press con escursione limitata, ponte per i glutei, rinforzo degli abduttori dell'anca. L'obiettivo è dare stimolo ai muscoli senza superare la soglia che irrita la rotula.</p>
+    <p>Quando il dolore si stabilizza, il carico cresce: squat più profondi, scalini in discesa controllata, esercizi su una gamba sola, lavoro sul controllo del ginocchio e dell'anca. Per chi fa sport si aggiungono gradualmente salti, cambi di direzione e la ripresa della corsa, partendo da volumi bassi e terreni piani prima delle discese. <strong>La progressione si decide in base a come risponde il tuo ginocchio, non al calendario.</strong></p>
+    <p>Le tecniche manuali, come la manipolazione fasciale, e il taping possono essere utili per ridurre il dolore e rendere più facile l'esercizio nelle prime settimane, ma da sole non bastano. La chirurgia è raramente indicata nella sindrome femoro-rotulea e si considera solo in situazioni specifiche, valutate dall'ortopedico.</p>
+    <p>Una cosa va detta con onestà: questo disturbo tende a ripresentarsi se torni troppo in fretta ai carichi di prima o se smetti del tutto gli esercizi appena il dolore passa. Mantenere una parte del lavoro di forza anche dopo la ripresa è uno dei modi più semplici per proteggere il ginocchio nel tempo.</p>
+    <h2 id="quando-preoccuparsi-i-segnali-d-allarme">Quando preoccuparsi? I segnali d'allarme</h2>
+    <p>Il tipico dolore alla rotula da sovraccarico non è un'urgenza, ma alcuni segnali indicano un problema diverso che va visto subito dal medico o al pronto soccorso. Fai attenzione soprattutto a questi:</p>
+    <ul>
+      <li>il ginocchio si gonfia molto e in fretta dopo una torsione, una caduta o un trauma;</li>
+      <li>la rotula è uscita di sede, anche se poi è rientrata da sola;</li>
+      <li>il ginocchio si blocca e non riesci più a stenderlo del tutto;</li>
+      <li>non riesci a caricare il peso sulla gamba o il ginocchio cede davvero dopo un trauma;</li>
+      <li>il ginocchio è caldo, arrossato, gonfio e hai febbre o ti senti male;</li>
+      <li>il dolore è costante anche a riposo e di notte, non cambia con il movimento, o si accompagna a calo di peso non spiegato;</li>
+      <li>in un ragazzo o una ragazza in crescita, il dolore al ginocchio si associa a zoppia o a dolore all'anca o all'inguine, perché alcuni problemi dell'anca si sentono proprio al ginocchio.</li>
+    </ul>
+    <p>In questi casi la priorità è una valutazione medica ed eventualmente esami strumentali. La fisioterapia arriva dopo, quando il medico ha escluso o inquadrato il problema.</p>
+    <h2 id="quando-farti-valutare-e-come-si-svolge-la-prima-visita">Quando farti valutare e come si svolge la prima visita?</h2>
+    <p>È il momento di farti valutare se il dolore dura da più di due o tre settimane nonostante tu abbia ridotto i carichi, se ti limita nello sport o nelle scale di tutti i giorni, o se si ripresenta ogni volta che riprendi. Una valutazione serve a confermare che si tratta davvero di dolore femoro-rotuleo e a capire quali fattori pesano nel tuo caso.</p>
+    <p>Nello studio di Viale Pasteur 56, a Roma EUR, la prima visita dura 60 minuti. Si parte dal colloquio: quando è iniziato il dolore, cosa lo peggiora, come ti alleni, cosa è cambiato nelle settimane precedenti. Poi c'è la valutazione funzionale: si osservano gesti come lo squat, la discesa da uno scalino e, se tollerati, salti o appoggi su una gamba; si valutano forza di quadricipite e anca, mobilità di anca e caviglia e il modo in cui il ginocchio controlla il carico. Se emergono segnali che richiedono un approfondimento medico, vieni indirizzato al medico prima di iniziare il trattamento.</p>
+    <p>Alla fine della visita ricevi un piano di trattamento e gli esercizi da fare a casa, con indicazioni chiare su come dosare corsa, palestra e attività quotidiane. L'approccio si basa sull'esperienza clinica di <a href="/chi-sono.html">Gianmarco Molinari</a>, fisioterapista sportivo in attività dal 2016, con un Master in Fisioterapia Sportiva all'Università di Pisa e formazione in Manipolazione Fasciale Stecco.</p>
+    <p>Non serve la ricetta medica per prenotare. Se scendere le scale è diventato un problema o la corsa ti lascia il ginocchio dolorante, puoi <a href="/booking.html">prenotare la tua valutazione</a> e capire da dove ripartire.</p>
+<!-- CORPO:END -->
+
+    <div class="faq-section">
+      <h2 id="faq">Domande frequenti</h2>
+<!-- FAQ:START -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">La condropatia rotulea si può guarire del tutto?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>In molti casi il dolore si riduce in modo importante o scompare con un percorso di esercizi progressivi e una corretta gestione del carico. I tempi variano da persona a persona e il disturbo può ripresentarsi se riprendi troppo in fretta o abbandoni gli esercizi. Mantenere il lavoro di forza anche dopo la guarigione aiuta a prevenire le ricadute.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Posso continuare a correre se mi fa male la rotula?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Spesso sì, ma con volumi ridotti, evitando discese e ripetute intense finché il dolore non si stabilizza. Un fastidio lieve che non peggiora durante la corsa e il giorno dopo è in genere accettabile. Se il dolore aumenta mentre corri o il ginocchio è peggiorato la mattina seguente, devi ridurre ancora il carico.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Per il dolore alla rotula è meglio la ginocchiera o il taping?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Entrambi possono dare sollievo ad alcune persone nel breve periodo, ma nessuno dei due risolve la causa del sovraccarico. Vanno considerati come un supporto per riuscire a muoversi e fare esercizio con meno dolore. La base del trattamento resta il rinforzo di quadricipite e muscoli dell'anca.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Serve la risonanza magnetica per il dolore davanti al ginocchio?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Nella maggior parte dei casi di dolore femoro-rotuleo la diagnosi si fa con la visita e i test clinici, senza bisogno di risonanza. Le immagini sono utili quando ci sono traumi, gonfiore importante, blocchi o sospetti di altre lesioni. Inoltre un referto di condropatia non spiega da solo il dolore, perché alterazioni simili si trovano anche in ginocchia che non fanno male.</p></div>
+      </div>
+<!-- FAQ:END -->
+    </div>
+
+    <div class="article-cta">
+      <h3>Hai bisogno di una valutazione?</h3>
+      <p>Prenota una prima visita: in 60 minuti capiamo da dove nasce il problema e costruiamo insieme un piano di trattamento su misura.</p>
+      <a href="/booking.html">Prenota la prima visita</a>
+    </div>
+  </article>
+
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <h4>Prenota una visita</h4>
+      <p>Prima valutazione completa con piano di trattamento personalizzato.</p>
+      <a href="/booking.html" class="sidebar-btn">Prenota ora</a>
+      <a href="https://wa.me/393282738164" class="sidebar-btn ghost" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+        Scrivici su WhatsApp
+      </a>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">In questo articolo</div>
+      <div class="toc">
+<!-- TOC:START -->
+        <a href="#cos-e-la-condropatia-rotulea-e-perche-fa-male-davanti-al-ginocchio">Cos'è la condropatia rotulea e perché fa male davanti al ginocchio?</a>
+        <a href="#perche-fa-male-scendere-le-scale-accovacciarsi-o-stare-seduti-a-lungo">Perché fa male scendere le scale, accovacciarsi o stare seduti a lungo?</a>
+        <a href="#cosa-fare-e-cosa-evitare-quando-la-rotula-fa-male">Cosa fare e cosa evitare quando la rotula fa male?</a>
+        <a href="#come-si-cura-in-fisioterapia-e-quanto-ci-vuole-a-guarire">Come si cura in fisioterapia e quanto ci vuole a guarire?</a>
+        <a href="#quando-preoccuparsi-i-segnali-d-allarme">Quando preoccuparsi? I segnali d'allarme</a>
+        <a href="#quando-farti-valutare-e-come-si-svolge-la-prima-visita">Quando farti valutare e come si svolge la prima visita?</a>
+        <a href="#faq">Domande frequenti</a>
+<!-- TOC:END -->
+      </div>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">Articoli correlati</div>
+      <div class="toc">
+<!-- CORRELATI:START -->
+        <a href="/blog/spalla-congelata-capsulite-adesiva.html">Spalla congelata: quando il braccio smette di alzarsi</a>
+        <a href="/blog/pubalgia-dolore-inguine-calcio.html">Pubalgia: il dolore all'inguine che non passa con il riposo</a>
+<!-- CORRELATI:END -->
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="disclaimer">
+  I contenuti di questo articolo hanno scopo informativo e divulgativo e non sostituiscono
+  la valutazione clinica di un professionista sanitario. In caso di dolore o sintomi
+  persistenti, rivolgiti a un fisioterapista o al tuo medico.
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert"
+         onerror="this.style.display='none'; document.getElementById('logoFallbackFooter').style.display='inline';">
+    <span id="logoFallbackFooter" class="logo-fallback-footer">fisio<b>·</b>expert</span>
+  </div>
+  <span>P.IVA 14315091000 &nbsp;·&nbsp; <a href="/privacy-policy.html">Privacy policy</a> &nbsp;·&nbsp; <a href="#" data-preferenze-cookie>Preferenze cookie</a> &nbsp;·&nbsp; Roma</span>
+</footer>
+
+<script>
+  function toggleFaq(btn){var item=btn.closest('.faq-item');var isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(el){el.classList.remove('open')});if(!isOpen)item.classList.add('open')}
+</script>
+<!-- Banner consenso cookie. Blocco identico su tutte le pagine pubbliche. -->
+<style>
+  .cc-banner {
+    position: fixed; right: 20px; bottom: 20px; z-index: 9999;
+    width: calc(100% - 40px); max-width: 380px;
+    background: #ffffff; border: 1px solid rgba(26,26,26,0.1); border-radius: 16px;
+    padding: 20px 22px; box-shadow: 0 12px 40px rgba(26,26,26,0.14);
+    font-family: 'DM Sans', system-ui, sans-serif; color: #1a1a1a; text-align: left;
+  }
+  .cc-banner[hidden] { display: none; }
+  .cc-titolo { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2; margin: 0 36px 6px 0; color: #1a1a1a; }
+  .cc-testo { font-size: 14px; line-height: 1.6; color: #4a4a4a; margin: 0; }
+  .cc-testo a { color: #d4660e; text-decoration: underline; }
+  .cc-chiudi {
+    position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
+    border: none; background: transparent; color: #8a8a8a; font-size: 24px; line-height: 1;
+    cursor: pointer; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .cc-chiudi:hover { background: #f8f4ef; color: #1a1a1a; }
+  .cc-pulsanti { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .cc-btn {
+    font-family: 'DM Sans', system-ui, sans-serif; font-size: 15px; font-weight: 500;
+    height: 46px; border: none; border-radius: 10px; color: #ffffff; cursor: pointer; transition: background 0.2s;
+  }
+  .cc-rifiuta { background: #1a1a1a; }
+  .cc-rifiuta:hover { background: #3a3a3a; }
+  .cc-accetta { background: #f47920; }
+  .cc-accetta:hover { background: #d4660e; }
+  .cc-btn:focus-visible, .cc-chiudi:focus-visible, .cc-testo a:focus-visible { outline: 2px solid #f47920; outline-offset: 2px; }
+  @media (max-width: 600px) {
+    .cc-banner {
+      right: 0; bottom: 0; left: 0; width: 100%; max-width: none;
+      border-radius: 16px 16px 0 0; border-width: 1px 0 0;
+      padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+    }
+    .cc-titolo { font-size: 19px; }
+    .cc-testo { font-size: 13.5px; }
+  }
+</style>
+<div class="cc-banner" id="ccBanner" role="dialog" aria-labelledby="ccTitolo" aria-describedby="ccTesto" hidden>
+  <button type="button" class="cc-chiudi" id="ccChiudi" aria-label="Chiudi e rifiuta">&times;</button>
+  <p class="cc-titolo" id="ccTitolo">Cookie e annunci</p>
+  <p class="cc-testo" id="ccTesto">Uso i cookie di Google Ads solo per capire se gli annunci portano prenotazioni. Si attivano solo se accetti: se rifiuti, il sito funziona uguale. Dettagli nella <a href="/privacy-policy.html#cookie">cookie policy</a>.</p>
+  <div class="cc-pulsanti">
+    <button type="button" class="cc-btn cc-rifiuta" id="ccRifiuta">Rifiuta</button>
+    <button type="button" class="cc-btn cc-accetta" id="ccAccetta">Accetta</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var banner = document.getElementById('ccBanner');
+    if (!banner || !window.fxCookie) return;
+    function mostra() { banner.hidden = false; }
+    function nascondi() { banner.hidden = true; }
+    document.getElementById('ccAccetta').addEventListener('click', function () { fxCookie.accetta(); nascondi(); });
+    document.getElementById('ccRifiuta').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    document.getElementById('ccChiudi').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    // Qualsiasi elemento con data-preferenze-cookie riapre il banner (link nel footer, pulsante in privacy)
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-preferenze-cookie]') : null;
+      if (el) { e.preventDefault(); mostra(); document.getElementById('ccAccetta').focus(); }
+    });
+    if (fxCookie.scelta() === null) mostra();
+  })();
+</script>
+
+</body>
+</html>

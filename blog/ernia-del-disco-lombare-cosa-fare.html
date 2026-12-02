@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Ads + consenso cookie (Consent Mode v2, modalità base).
+     Blocco identico su tutte le pagine pubbliche: Google non viene caricato finché il visitatore non accetta. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
+
+  window.fxCookie = (function () {
+    var ID_ADS = 'AW-18400590631';
+    var CHIAVE = 'fx_consenso_cookie';
+    var DURATA_MS = 182 * 24 * 60 * 60 * 1000; // 6 mesi, poi il banner ricompare
+    var caricato = false;
+
+    function leggi() {
+      try {
+        var v = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
+        if (v && (v.scelta === 'si' || v.scelta === 'no') && (Date.now() - v.data) < DURATA_MS) return v.scelta;
+      } catch (e) {}
+      return null;
+    }
+
+    function salva(scelta) {
+      try { localStorage.setItem(CHIAVE, JSON.stringify({ scelta: scelta, data: Date.now() })); } catch (e) {}
+    }
+
+    // Solo misurazione conversioni: niente pubblicità personalizzata, niente Analytics
+    function caricaGoogle() {
+      if (caricato) return;
+      caricato = true;
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID_ADS;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', ID_ADS, { send_page_view: false });
+    }
+
+    function cancellaCookieGoogle() {
+      var host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var nome = c.split('=')[0].trim();
+        if (/^(_gcl_|_gac_)/.test(nome)) {
+          ['', 'domain=' + host + ';', 'domain=.' + host + ';'].forEach(function (d) {
+            document.cookie = nome + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; ' + d;
+          });
+        }
+      });
+    }
+
+    if (leggi() === 'si') caricaGoogle();
+
+    return {
+      scelta: leggi,
+      accetta: function () { salva('si'); caricaGoogle(); },
+      rifiuta: function () {
+        salva('no');
+        if (caricato) {
+          gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        }
+        cancellaCookieGoogle();
+      },
+      // Usata dalle pagine di prenotazione: parte solo se il visitatore ha accettato
+      conversione: function (etichetta) {
+        if (!caricato || !etichetta) return;
+        gtag('event', 'conversion', { send_to: ID_ADS + '/' + etichetta });
+      }
+    };
+  })();
+</script>
+<title>Ernia del disco lombare: cosa fare | Fisio Expert Roma</title>
+<meta name="description" content="Hai letto ernia del disco sulla risonanza? Spesso migliora senza intervento: cosa fare, cosa evitare e quando serve davvero il chirurgo.">
+<link rel="canonical" href="https://fisioexpert.it/blog/ernia-del-disco-lombare-cosa-fare.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ernia del disco lombare: cosa fare | Fisio Expert Roma">
+<meta property="og:description" content="Hai letto ernia del disco sulla risonanza? Spesso migliora senza intervento: cosa fare, cosa evitare e quando serve davvero il chirurgo.">
+<meta property="og:url" content="https://fisioexpert.it/blog/ernia-del-disco-lombare-cosa-fare.html">
+<meta property="og:image" content="https://fisioexpert.it/logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalWebPage","name":"Ernia del disco lombare: cosa fare","url":"https://fisioexpert.it/blog/ernia-del-disco-lombare-cosa-fare.html","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"it-IT","author":{"@type":"Person","@id":"https://fisioexpert.it/chi-sono.html#gianmarco","name":"Gianmarco Molinari","jobTitle":"Fisioterapista Sportivo","url":"https://fisioexpert.it/chi-sono.html"},"publisher":{"@type":"Physiotherapy","@id":"https://fisioexpert.it/#studio","name":"Fisio Expert Roma","url":"https://fisioexpert.it/"},"mainEntity":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Con l'ernia del disco posso camminare?","acceptedAnswer":{"@type":"Answer","text":"Sì, nella maggior parte dei casi camminare è utile e consigliato. Meglio uscite brevi e frequenti, aumentando gradualmente, fermandoti se il dolore alla gamba si estende verso il basso. Il riposo a letto prolungato non accelera la guarigione e tende a ridurre la tolleranza al movimento."}},{"@type":"Question","name":"Protrusione discale ed ernia sono la stessa cosa?","acceptedAnswer":{"@type":"Answer","text":"Non esattamente. La protrusione è una sporgenza diffusa del disco, mentre nell'ernia una parte del materiale interno spinge o esce oltre l'anello fibroso. Entrambe sono frequenti anche in persone senza dolore, quindi vanno sempre interpretate insieme ai sintomi e all'esame clinico."}},{"@type":"Question","name":"Devo rifare la risonanza per vedere se l'ernia si è ridotta?","acceptedAnswer":{"@type":"Answer","text":"Di solito no, se i sintomi stanno migliorando. La risonanza di controllo si considera quando compaiono segnali neurologici nuovi o in peggioramento, oppure quando si valuta un intervento. La decisione spetta al medico, perché l'immagine non sempre corrisponde a come stai."}},{"@type":"Question","name":"Posso tornare in palestra o a correre con un'ernia lombare?","acceptedAnswer":{"@type":"Answer","text":"In molti casi sì, ma in modo progressivo e dopo che il dolore alla gamba si è stabilizzato. Si riparte con carichi e volumi ridotti, aumentando in base a come reagiscono schiena e gamba nelle 24 ore successive. Un fisioterapista può aiutarti a impostare le tappe in base al tuo sport."}}]}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#1a1a1a;--ink-soft:#4a4a4a;--ink-muted:#8a8a8a;--accent:#f47920;--accent-dark:#d4660e;--accent-light:rgba(244,121,32,0.08);--warm:#f8f4ef;--warm-dark:#ede8e0;--white:#ffffff;--border:rgba(26,26,26,0.1);--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'Montserrat',system-ui,sans-serif}
+  body{font-family:var(--sans);background:var(--warm);color:var(--ink);line-height:1.6}
+  nav{position:sticky;top:0;z-index:100;background:rgba(248,244,239,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 4rem;height:64px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:inline-flex;align-items:center;text-decoration:none}
+  .header-logo{height:36px;width:auto;display:block}
+  .logo-fallback{display:none;font-family:var(--mono);font-weight:700;font-size:1rem;color:var(--ink);letter-spacing:-0.01em}
+  .logo-fallback b{color:var(--accent);font-weight:inherit}
+  .nav-back{font-size:0.875rem;color:var(--accent);text-decoration:none;font-weight:500}
+  .nav-back:hover{text-decoration:underline}
+  .article-hero{background:var(--white);border-bottom:1px solid var(--border);padding:4rem 4rem 3rem}
+  .breadcrumb{font-size:0.8rem;color:var(--ink-muted);margin-bottom:1.5rem}
+  .breadcrumb a{color:var(--accent);text-decoration:none}
+  .article-category{display:inline-block;background:var(--accent);color:var(--white);font-size:0.7rem;font-weight:500;padding:4px 12px;border-radius:100px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1.25rem}
+  .article-hero h1{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;color:var(--ink);margin-bottom:1rem;max-width:700px}
+  .article-meta{font-size:0.82rem;color:var(--ink-muted)}
+  .article-meta span{margin-right:1.5rem}
+  .article-layout{display:grid;grid-template-columns:1fr 300px;gap:3rem;max-width:1100px;margin:0 auto;padding:3rem 4rem 5rem;align-items:start}
+  .article-body h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin:2.5rem 0 0.75rem;line-height:1.25}
+  .article-body h3{font-size:1.05rem;font-weight:500;color:var(--ink);margin:1.75rem 0 0.5rem}
+  .article-body p{font-size:1rem;color:var(--ink-soft);line-height:1.8;margin-bottom:1.25rem}
+  .article-body a{color:var(--accent);text-decoration:none}
+  .article-body a:hover{text-decoration:underline}
+  .article-body ul{margin:0.5rem 0 1.25rem;list-style:none;padding:0}
+  .article-body ul li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0 0.3rem 1.25rem;position:relative}
+  .article-body ul li::before{content:'';position:absolute;left:0;top:0.75rem;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .article-body ol{margin:0.5rem 0 1.25rem;padding-left:1.35rem}
+  .article-body ol li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0}
+  .article-body .highlight-box{background:var(--accent-light);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:1.5rem 0}
+  .article-body .highlight-box p{margin:0;color:var(--ink)}
+  .article-body strong{color:var(--ink);font-weight:500}
+  .article-body hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
+  .sidebar{position:sticky;top:80px}
+  .sidebar-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.25rem}
+  .sidebar-card h4{font-family:var(--serif);font-size:1.1rem;color:var(--ink);margin-bottom:0.75rem}
+  .sidebar-card p{font-size:0.875rem;color:var(--ink-muted);line-height:1.6;margin-bottom:1rem}
+  .sidebar-btn{display:block;background:var(--accent);color:var(--white);text-align:center;padding:12px;border-radius:100px;text-decoration:none;font-size:0.875rem;font-weight:500;transition:background 0.2s}
+  .sidebar-btn:hover{background:var(--accent-dark)}
+  .sidebar-btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--border);margin-top:0.5rem;display:flex;align-items:center;justify-content:center;gap:6px}
+  .sidebar-btn.ghost:hover{border-color:var(--accent);background:var(--accent-light)}
+  .toc-title{font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.75rem}
+  .toc a{display:block;font-size:0.85rem;color:var(--ink-soft);text-decoration:none;padding:0.3rem 0;border-left:2px solid var(--border);padding-left:0.75rem;transition:border-color 0.2s,color 0.2s}
+  .toc a:hover{border-color:var(--accent);color:var(--accent)}
+  .faq-section{margin-top:3rem}
+  .faq-section h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin-bottom:1.25rem}
+  .faq-item{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:0.75rem;background:var(--white)}
+  .faq-question{width:100%;text-align:left;background:none;border:none;padding:1.1rem 1.25rem;font-family:var(--sans);font-size:0.97rem;font-weight:500;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color 0.2s}
+  .faq-question:hover{color:var(--accent)}
+  .faq-icon{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:300;line-height:1;transition:transform 0.25s}
+  .faq-item.open .faq-icon{transform:rotate(45deg)}
+  .faq-answer{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.25s;padding:0 1.25rem}
+  .faq-item.open .faq-answer{max-height:400px;padding:0 1.25rem 1.25rem}
+  .faq-answer p{font-size:0.93rem;color:var(--ink-soft);line-height:1.75;margin:0}
+  .article-cta{background:var(--ink);color:var(--white);border-radius:16px;padding:2rem;margin-top:3rem;text-align:center}
+  .article-cta h3{font-family:var(--serif);font-size:1.4rem;margin-bottom:0.5rem}
+  .article-cta p{font-size:0.9rem;color:rgba(255,255,255,0.7);margin-bottom:1.25rem;line-height:1.6}
+  .article-cta a{display:inline-block;background:var(--accent);color:var(--white);padding:13px 28px;border-radius:100px;text-decoration:none;font-weight:500;font-size:0.95rem;transition:background 0.2s}
+  .article-cta a:hover{background:var(--accent-dark)}
+  .disclaimer{max-width:1100px;margin:0 auto;padding:0 4rem 3rem;font-size:0.78rem;color:var(--ink-muted);line-height:1.7}
+  footer{background:var(--ink);color:rgba(255,255,255,0.5);padding:2.5rem 5rem;font-size:0.82rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+  .footer-logo{display:flex;align-items:center;gap:10px}
+  .footer-logo img{height:24px;width:auto;display:block;filter:invert(1);opacity:0.85}
+  .logo-fallback-footer{display:none;font-family:var(--mono);font-weight:700;font-size:0.95rem;color:rgba(255,255,255,0.8)}
+  .logo-fallback-footer b{color:var(--accent);font-weight:inherit}
+  footer a{color:rgba(255,255,255,0.5);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+  @media(max-width:900px){nav,.article-hero{padding-left:1.5rem;padding-right:1.5rem}.article-layout{grid-template-columns:1fr;padding:2rem 1.5rem;gap:2rem}.sidebar{position:static}.disclaimer{padding:0 1.5rem 2rem}footer{padding:2rem 1.5rem;flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://fisioexpert.it" class="logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert" class="header-logo"
+         onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline';">
+    <span id="logoFallback" class="logo-fallback">fisio<b>·</b>expert</span>
+  </a>
+  <a class="nav-back" href="/blog/">← Blog</a>
+</nav>
+
+<div class="article-hero">
+  <div class="breadcrumb"><a href="/">Home</a> &nbsp;/&nbsp; <a href="/blog/">Blog</a> &nbsp;/&nbsp; Schiena</div>
+  <span class="article-category">Schiena</span>
+  <h1>Ernia del disco lombare: cosa fare e quando non serve operare</h1>
+  <div class="article-meta"><span>Dicembre 2026</span><span>Lettura: 9 minuti</span><span>di <a href="/chi-sono.html" style="color:inherit;text-decoration:underline">Gianmarco Molinari</a>, fisioterapista</span></div>
+</div>
+
+<div class="article-layout">
+  <article class="article-body">
+<!-- CORPO:START -->
+    <div class="highlight-box in-breve"><p><strong>In breve.</strong> L'ernia del disco lombare, che molti chiamano semplicemente «ernia» o «discopatia», nella maggior parte dei casi migliora senza intervento chirurgico: il dolore tende a ridursi nel giro di settimane o pochi mesi e l'ernia stessa può riassorbirsi. Serve restare attivi, evitare il riposo a letto e seguire un percorso di esercizio graduale. L'operazione si valuta se compaiono perdita di forza progressiva, disturbi di vescica o intestino, o un dolore invalidante che non migliora nonostante un trattamento adeguato.</p></div>
+    <h2 id="cosa-significa-davvero-ernia-del-disco-sul-referto">Cosa significa davvero «ernia del disco» sul referto?</h2>
+    <p>Significa che una parte del disco intervertebrale è uscita oltre il suo bordo normale. È un reperto frequente, anche in persone che non hanno alcun dolore, e da solo non dice quanto starai male né se dovrai operarti.</p>
+    <p>Il disco è un cuscinetto tra una vertebra e l'altra, con un anello fibroso esterno e un nucleo più morbido al centro. Con il tempo e con i carichi l'anello può sfibrarsi, e una parte del materiale interno può spingere verso l'esterno. Sul referto trovi parole diverse a seconda di quanto è uscito: <strong>protrusione</strong> o bulging quando il disco sporge in modo diffuso, <strong>ernia contenuta</strong> quando il materiale resta dentro le fibre esterne, <strong>ernia espulsa</strong> o migrata quando ha superato l'anello.</p>
+    <p>Il punto che spaventa di più è il contatto con la radice nervosa. Quando l'ernia, e soprattutto l'infiammazione chimica che il materiale del disco provoca attorno a sé, irrita una radice lombare, il dolore può scendere lungo la gamba: è la classica <strong>sciatica</strong> o lombosciatalgia, a volte accompagnata da formicolio o intorpidimento. Se vuoi capire meglio questo meccanismo trovi una spiegazione dedicata nell'articolo su <a href="/blog/sciatica-dolore-lungo-la-gamba.html">la sciatica e il dolore lungo la gamba</a>.</p>
+    <p>C'è però una cosa che quasi nessuno ti dice quando ritiri la risonanza: protrusioni ed ernie si trovano spesso anche in persone senza sintomi, e la loro frequenza aumenta con l'età come i capelli bianchi. Per questo <strong>l'immagine va sempre letta insieme ai sintomi e all'esame clinico</strong>. Un'ernia grande può dare poco fastidio, una piccola può dare un dolore intenso, e la dimensione sul referto non predice in modo affidabile come andrà.</p>
+    <h2 id="l-ernia-del-disco-si-riassorbe-da-sola">L'ernia del disco si riassorbe da sola?</h2>
+    <p>Spesso sì, almeno in parte. Il decorso naturale dell'ernia lombare è in genere favorevole: il dolore tende a ridursi nell'arco di settimane o pochi mesi, e alle risonanze di controllo l'ernia può risultare ridotta o non più visibile.</p>
+    <p>Il motivo è biologico. Il materiale del disco che esce dalla sua sede viene riconosciuto dall'organismo come qualcosa da ripulire, e il sistema immunitario lo riassorbe gradualmente. Paradossalmente, le ernie più voluminose o espulse, quelle che fanno più paura sul referto, sono anche quelle che sembrano avere più possibilità di riassorbirsi, proprio perché più esposte a questo processo. Non succede sempre e non si può prevedere con certezza nel singolo caso, ma è un fenomeno ben documentato.</p>
+    <p>Anche quando l'ernia non cambia molto all'immagine, i sintomi possono migliorare lo stesso: l'infiammazione attorno alla radice si spegne, il nervo diventa meno sensibile e torna a tollerare movimento e carico. <strong>Il miglioramento clinico non dipende solo da quanto è grande l'ernia.</strong></p>
+    <p>Quanto ci vuole? Dipende da molti fattori: intensità del dolore iniziale, presenza di sintomi neurologici, livello di attività, sonno, stress, lavoro. In modo indicativo, molte persone notano un miglioramento importante nelle prime settimane, mentre per tornare a pieno regime, soprattutto nello sport, possono servire alcuni mesi. Il percorso raramente è una linea retta: giorni migliori e giorni peggiori si alternano, e una giornata storta non significa che stai tornando al punto di partenza.</p>
+    <div class="highlight-box"><p>Un'ernia sul referto non è una condanna all'intervento: nella maggior parte dei casi il corpo ha gli strumenti per gestirla, e il tuo compito è creare le condizioni perché questo accada restando attivo in modo intelligente.</p></div>
+    <h2 id="cosa-fare-e-cosa-evitare-con-un-ernia-lombare">Cosa fare e cosa evitare con un'ernia lombare?</h2>
+    <p>La regola principale è restare attivo entro limiti tollerabili, evitando sia il riposo a letto prolungato sia le sfide al dolore. Le linee guida sul mal di schiena e sulla sciatica concordano nel considerare il movimento graduale più utile dell'immobilità.</p>
+    <p>Nei primi giorni, quando il dolore è forte, è normale dover ridurre le attività. Ma stare a letto per giorni tende a far perdere tono e tolleranza al movimento, senza accelerare la guarigione. Meglio alternare brevi periodi di riposo nelle posizioni che ti danno sollievo a piccole camminate, aumentando un po' alla volta.</p>
+    <p>Alcune indicazioni pratiche che valgono per la maggior parte delle persone:</p>
+    <ul>
+      <li><strong>Cammina</strong>, anche poco ma spesso: brevi uscite ripetute nella giornata sono spesso meglio tollerate di una sola camminata lunga.</li>
+      <li><strong>Cerca le posizioni di sollievo</strong>: c'è chi sta meglio sdraiato sul fianco con un cuscino tra le ginocchia, chi supino con le gambe appoggiate su una sedia. Non esiste una posizione giusta per tutti.</li>
+      <li><strong>Cambia spesso posizione</strong> se lavori seduto: stare fermo a lungo è spesso ciò che peggiora i sintomi, più della sedia in sé. Ne parlo anche nell'articolo sul <a href="/blog/mal-di-schiena-scrivania-roma-eur.html">mal di schiena da scrivania</a>.</li>
+      <li><strong>Non inseguire lo stretching aggressivo</strong> della gamba o della schiena: tirare un nervo già irritato spesso aumenta i sintomi.</li>
+      <li><strong>Rimanda per ora</strong> sollevamenti pesanti, corsa e sport con salti o torsioni, che riprenderai in modo progressivo.</li>
+      <li><strong>Parla con il medico</strong> dei farmaci: antinfiammatori e analgesici possono aiutarti a muoverti nella fase acuta, ma la scelta e la durata spettano a lui.</li>
+    </ul>
+    <p>Un criterio utile per orientarti è osservare cosa succede al dolore nella gamba. Se un movimento o una posizione fa «risalire» il dolore verso la schiena o lo riduce nella gamba, è generalmente un buon segno. Se invece il dolore scende più in basso o si estende, conviene ridurre quella attività e parlarne con chi ti segue.</p>
+    <p>Infine, conta molto anche ciò che pensi della tua schiena. La paura di «rompersi» porta a muoversi rigidi e a evitare tutto, e questo tende a mantenere il dolore. La colonna lombare è una struttura robusta, anche con un'ernia.</p>
+    <h2 id="come-si-cura-l-ernia-del-disco-con-la-fisioterapia">Come si cura l'ernia del disco con la fisioterapia?</h2>
+    <p>La fisioterapia lavora soprattutto con l'esercizio terapeutico, l'educazione e il ritorno progressivo alle attività, usando la terapia manuale come supporto per ridurre il dolore e facilitare il movimento. L'obiettivo non è «rimettere a posto» il disco, ma rendere schiena e nervo di nuovo tolleranti al carico.</p>
+    <p>Il primo passo è la valutazione: capire quali movimenti peggiorano e quali alleviano i sintomi, controllare forza, sensibilità e riflessi della gamba, e verificare quanto il nervo è sensibile alla tensione. Spesso emerge una <strong>preferenza direzionale</strong>, cioè una direzione di movimento, per esempio l'estensione della schiena, che riduce il dolore irradiato. Quando c'è, diventa la base degli esercizi iniziali. Quando non c'è, si lavora su altre strategie.</p>
+    <p>Nelle prime fasi il lavoro è leggero e mirato: esercizi nella direzione di sollievo, mobilizzazioni del nervo dolci e senza forzare, controllo del respiro e del movimento per ridurre la protezione muscolare. Con il miglioramento si passa al <strong>rinforzo progressivo</strong> di tronco, anche e gambe, fino ai gesti specifici del tuo lavoro o del tuo sport: sollevare, piegarsi, correre, saltare.</p>
+    <p>Le tecniche manuali, come le mobilizzazioni o il lavoro sui tessuti, possono dare sollievo e aiutarti a muoverti meglio nelle fasi dolorose, ma da sole non bastano. Le prove a favore di terapie passive come trazioni o macchinari usati come trattamento principale sono deboli o contrastanti, per questo non dovrebbero sostituire l'esercizio.</p>
+    <p>Una parte importante del percorso è il programma a casa. Gli esercizi che fai ogni giorno contano più delle sedute in studio, perché è lì che la schiena si riabitua al movimento. Un buon programma è breve, chiaro e adattato a come stai quella settimana, non una lista infinita di esercizi generici.</p>
+    <h2 id="quando-serve-davvero-il-chirurgo">Quando serve davvero il chirurgo?</h2>
+    <p>L'intervento è indicato in situazioni precise: segni di compressione grave delle radici nervose, deficit di forza importante o in peggioramento, e dolore alla gamba invalidante che non migliora dopo un periodo adeguato di trattamento conservativo. Fuori da questi casi, la chirurgia è una scelta da valutare con lo specialista, non un passaggio obbligato.</p>
+    <p>Quando il dolore alla gamba resta molto intenso nonostante settimane di trattamento ben fatto, l'operazione può dare un sollievo più rapido. Nel tempo, però, i risultati tra chi si opera e chi segue un percorso conservativo tendono ad avvicinarsi, e la decisione dipende anche dalle tue esigenze e preferenze. Su quanto aspettare prima di considerare l'intervento non c'è un numero valido per tutti: si discute caso per caso con il neurochirurgo o l'ortopedico.</p>
+    <h3>Quando preoccuparsi e andare subito dal medico</h3>
+    <p>Alcuni segnali richiedono una valutazione medica urgente o l'accesso al pronto soccorso, senza aspettare:</p>
+    <ul>
+      <li><strong>Formicolio o perdita di sensibilità nella zona genitale, perineale o all'interno delle cosce</strong> (la zona che toccherebbe una sella).</li>
+      <li><strong>Difficoltà a urinare, perdita di urine o di feci</strong> che non riesci a controllare, o nuove alterazioni della funzione sessuale.</li>
+      <li><strong>Debolezza che peggiora rapidamente</strong>, per esempio il piede che «ciabatta» o inciampa, o la gamba che cede.</li>
+      <li><strong>Sintomi in entrambe le gambe</strong> che compaiono o aumentano.</li>
+      <li>Dolore alla schiena con <strong>febbre, perdita di peso inspiegata, storia di tumore</strong> o dopo un trauma importante.</li>
+      <li>Dolore fortissimo e costante che non cambia in nessuna posizione, nemmeno a riposo.</li>
+    </ul>
+    <p>I primi due punti possono indicare una <strong>sindrome della cauda equina</strong>, una condizione rara ma che richiede un intervento rapido. In questi casi non serve aspettare la visita dal fisioterapista: vai in pronto soccorso.</p>
+    <h2 id="quando-farti-valutare-e-come-funziona-la-prima-visita">Quando farti valutare e come funziona la prima visita?</h2>
+    <p>Conviene farti valutare quando il dolore ti limita nelle attività quotidiane, quando scende nella gamba, quando dopo qualche settimana non vedi miglioramenti o quando vuoi tornare allo sport in sicurezza. Anche se hai già una risonanza, l'esame clinico serve a capire come si comporta la tua schiena oggi.</p>
+    <p>Nello studio di Fisio Expert Roma, in Viale Pasteur 56 all'EUR, la prima visita dura 60 minuti. Si parte da un colloquio approfondito: come è iniziato il dolore, cosa lo peggiora e cosa lo calma, il tuo lavoro, lo sport, il sonno, gli esami già fatti. Segue la valutazione funzionale, con test di movimento, forza, sensibilità e tensione del nervo, e il controllo dei segnali d'allarme. Se emerge qualcosa che richiede il medico, te lo dico chiaramente.</p>
+    <p>Alla fine della visita ricevi un piano di trattamento con obiettivi e tappe indicative, e gli esercizi da fare a casa da subito, spiegati e provati insieme. Non serve la ricetta medica per prenotare.</p>
+    <p>La valutazione è svolta da <a href="/chi-sono.html">Gianmarco Molinari</a>, fisioterapista sportivo iscritto all'albo FNOFI, in attività dal 2016, con Master in Fisioterapia Sportiva all'Università di Pisa e formazione in Manipolazione Fasciale Stecco. Se hai appena ricevuto il referto e vuoi capire cosa significa davvero per te, puoi <a href="/booking.html">prenotare la prima valutazione</a>.</p>
+<!-- CORPO:END -->
+
+    <div class="faq-section">
+      <h2 id="faq">Domande frequenti</h2>
+<!-- FAQ:START -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Con l'ernia del disco posso camminare?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Sì, nella maggior parte dei casi camminare è utile e consigliato. Meglio uscite brevi e frequenti, aumentando gradualmente, fermandoti se il dolore alla gamba si estende verso il basso. Il riposo a letto prolungato non accelera la guarigione e tende a ridurre la tolleranza al movimento.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Protrusione discale ed ernia sono la stessa cosa?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Non esattamente. La protrusione è una sporgenza diffusa del disco, mentre nell'ernia una parte del materiale interno spinge o esce oltre l'anello fibroso. Entrambe sono frequenti anche in persone senza dolore, quindi vanno sempre interpretate insieme ai sintomi e all'esame clinico.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Devo rifare la risonanza per vedere se l'ernia si è ridotta?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Di solito no, se i sintomi stanno migliorando. La risonanza di controllo si considera quando compaiono segnali neurologici nuovi o in peggioramento, oppure quando si valuta un intervento. La decisione spetta al medico, perché l'immagine non sempre corrisponde a come stai.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Posso tornare in palestra o a correre con un'ernia lombare?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>In molti casi sì, ma in modo progressivo e dopo che il dolore alla gamba si è stabilizzato. Si riparte con carichi e volumi ridotti, aumentando in base a come reagiscono schiena e gamba nelle 24 ore successive. Un fisioterapista può aiutarti a impostare le tappe in base al tuo sport.</p></div>
+      </div>
+<!-- FAQ:END -->
+    </div>
+
+    <div class="article-cta">
+      <h3>Hai bisogno di una valutazione?</h3>
+      <p>Prenota una prima visita: in 60 minuti capiamo da dove nasce il problema e costruiamo insieme un piano di trattamento su misura.</p>
+      <a href="/booking.html">Prenota la prima visita</a>
+    </div>
+  </article>
+
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <h4>Prenota una visita</h4>
+      <p>Prima valutazione completa con piano di trattamento personalizzato.</p>
+      <a href="/booking.html" class="sidebar-btn">Prenota ora</a>
+      <a href="https://wa.me/393282738164" class="sidebar-btn ghost" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+        Scrivici su WhatsApp
+      </a>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">In questo articolo</div>
+      <div class="toc">
+<!-- TOC:START -->
+        <a href="#cosa-significa-davvero-ernia-del-disco-sul-referto">Cosa significa davvero «ernia del disco» sul referto?</a>
+        <a href="#l-ernia-del-disco-si-riassorbe-da-sola">L'ernia del disco si riassorbe da sola?</a>
+        <a href="#cosa-fare-e-cosa-evitare-con-un-ernia-lombare">Cosa fare e cosa evitare con un'ernia lombare?</a>
+        <a href="#come-si-cura-l-ernia-del-disco-con-la-fisioterapia">Come si cura l'ernia del disco con la fisioterapia?</a>
+        <a href="#quando-serve-davvero-il-chirurgo">Quando serve davvero il chirurgo?</a>
+        <a href="#quando-farti-valutare-e-come-funziona-la-prima-visita">Quando farti valutare e come funziona la prima visita?</a>
+        <a href="#faq">Domande frequenti</a>
+<!-- TOC:END -->
+      </div>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">Articoli correlati</div>
+      <div class="toc">
+<!-- CORRELATI:START -->
+        <a href="/blog/dolore-rotula-condropatia-rotulea.html">Dolore alla rotula: cos'è la condropatia rotulea e cosa fare davvero</a>
+        <a href="/blog/spalla-congelata-capsulite-adesiva.html">Spalla congelata: quando il braccio smette di alzarsi</a>
+<!-- CORRELATI:END -->
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="disclaimer">
+  I contenuti di questo articolo hanno scopo informativo e divulgativo e non sostituiscono
+  la valutazione clinica di un professionista sanitario. In caso di dolore o sintomi
+  persistenti, rivolgiti a un fisioterapista o al tuo medico.
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert"
+         onerror="this.style.display='none'; document.getElementById('logoFallbackFooter').style.display='inline';">
+    <span id="logoFallbackFooter" class="logo-fallback-footer">fisio<b>·</b>expert</span>
+  </div>
+  <span>P.IVA 14315091000 &nbsp;·&nbsp; <a href="/privacy-policy.html">Privacy policy</a> &nbsp;·&nbsp; <a href="#" data-preferenze-cookie>Preferenze cookie</a> &nbsp;·&nbsp; Roma</span>
+</footer>
+
+<script>
+  function toggleFaq(btn){var item=btn.closest('.faq-item');var isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(el){el.classList.remove('open')});if(!isOpen)item.classList.add('open')}
+</script>
+<!-- Banner consenso cookie. Blocco identico su tutte le pagine pubbliche. -->
+<style>
+  .cc-banner {
+    position: fixed; right: 20px; bottom: 20px; z-index: 9999;
+    width: calc(100% - 40px); max-width: 380px;
+    background: #ffffff; border: 1px solid rgba(26,26,26,0.1); border-radius: 16px;
+    padding: 20px 22px; box-shadow: 0 12px 40px rgba(26,26,26,0.14);
+    font-family: 'DM Sans', system-ui, sans-serif; color: #1a1a1a; text-align: left;
+  }
+  .cc-banner[hidden] { display: none; }
+  .cc-titolo { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2; margin: 0 36px 6px 0; color: #1a1a1a; }
+  .cc-testo { font-size: 14px; line-height: 1.6; color: #4a4a4a; margin: 0; }
+  .cc-testo a { color: #d4660e; text-decoration: underline; }
+  .cc-chiudi {
+    position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
+    border: none; background: transparent; color: #8a8a8a; font-size: 24px; line-height: 1;
+    cursor: pointer; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .cc-chiudi:hover { background: #f8f4ef; color: #1a1a1a; }
+  .cc-pulsanti { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .cc-btn {
+    font-family: 'DM Sans', system-ui, sans-serif; font-size: 15px; font-weight: 500;
+    height: 46px; border: none; border-radius: 10px; color: #ffffff; cursor: pointer; transition: background 0.2s;
+  }
+  .cc-rifiuta { background: #1a1a1a; }
+  .cc-rifiuta:hover { background: #3a3a3a; }
+  .cc-accetta { background: #f47920; }
+  .cc-accetta:hover { background: #d4660e; }
+  .cc-btn:focus-visible, .cc-chiudi:focus-visible, .cc-testo a:focus-visible { outline: 2px solid #f47920; outline-offset: 2px; }
+  @media (max-width: 600px) {
+    .cc-banner {
+      right: 0; bottom: 0; left: 0; width: 100%; max-width: none;
+      border-radius: 16px 16px 0 0; border-width: 1px 0 0;
+      padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+    }
+    .cc-titolo { font-size: 19px; }
+    .cc-testo { font-size: 13.5px; }
+  }
+</style>
+<div class="cc-banner" id="ccBanner" role="dialog" aria-labelledby="ccTitolo" aria-describedby="ccTesto" hidden>
+  <button type="button" class="cc-chiudi" id="ccChiudi" aria-label="Chiudi e rifiuta">&times;</button>
+  <p class="cc-titolo" id="ccTitolo">Cookie e annunci</p>
+  <p class="cc-testo" id="ccTesto">Uso i cookie di Google Ads solo per capire se gli annunci portano prenotazioni. Si attivano solo se accetti: se rifiuti, il sito funziona uguale. Dettagli nella <a href="/privacy-policy.html#cookie">cookie policy</a>.</p>
+  <div class="cc-pulsanti">
+    <button type="button" class="cc-btn cc-rifiuta" id="ccRifiuta">Rifiuta</button>
+    <button type="button" class="cc-btn cc-accetta" id="ccAccetta">Accetta</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var banner = document.getElementById('ccBanner');
+    if (!banner || !window.fxCookie) return;
+    function mostra() { banner.hidden = false; }
+    function nascondi() { banner.hidden = true; }
+    document.getElementById('ccAccetta').addEventListener('click', function () { fxCookie.accetta(); nascondi(); });
+    document.getElementById('ccRifiuta').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    document.getElementById('ccChiudi').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    // Qualsiasi elemento con data-preferenze-cookie riapre il banner (link nel footer, pulsante in privacy)
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-preferenze-cookie]') : null;
+      if (el) { e.preventDefault(); mostra(); document.getElementById('ccAccetta').focus(); }
+    });
+    if (fxCookie.scelta() === null) mostra();
+  })();
+</script>
+
+</body>
+</html>

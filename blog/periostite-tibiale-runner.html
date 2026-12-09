@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Ads + consenso cookie (Consent Mode v2, modalità base).
+     Blocco identico su tutte le pagine pubbliche: Google non viene caricato finché il visitatore non accetta. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
+
+  window.fxCookie = (function () {
+    var ID_ADS = 'AW-18400590631';
+    var CHIAVE = 'fx_consenso_cookie';
+    var DURATA_MS = 182 * 24 * 60 * 60 * 1000; // 6 mesi, poi il banner ricompare
+    var caricato = false;
+
+    function leggi() {
+      try {
+        var v = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
+        if (v && (v.scelta === 'si' || v.scelta === 'no') && (Date.now() - v.data) < DURATA_MS) return v.scelta;
+      } catch (e) {}
+      return null;
+    }
+
+    function salva(scelta) {
+      try { localStorage.setItem(CHIAVE, JSON.stringify({ scelta: scelta, data: Date.now() })); } catch (e) {}
+    }
+
+    // Solo misurazione conversioni: niente pubblicità personalizzata, niente Analytics
+    function caricaGoogle() {
+      if (caricato) return;
+      caricato = true;
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID_ADS;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', ID_ADS, { send_page_view: false });
+    }
+
+    function cancellaCookieGoogle() {
+      var host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var nome = c.split('=')[0].trim();
+        if (/^(_gcl_|_gac_)/.test(nome)) {
+          ['', 'domain=' + host + ';', 'domain=.' + host + ';'].forEach(function (d) {
+            document.cookie = nome + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; ' + d;
+          });
+        }
+      });
+    }
+
+    if (leggi() === 'si') caricaGoogle();
+
+    return {
+      scelta: leggi,
+      accetta: function () { salva('si'); caricaGoogle(); },
+      rifiuta: function () {
+        salva('no');
+        if (caricato) {
+          gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        }
+        cancellaCookieGoogle();
+      },
+      // Usata dalle pagine di prenotazione: parte solo se il visitatore ha accettato
+      conversione: function (etichetta) {
+        if (!caricato || !etichetta) return;
+        gtag('event', 'conversion', { send_to: ID_ADS + '/' + etichetta });
+      }
+    };
+  })();
+</script>
+<title>Periostite tibiale: il dolore di chi corre | Fisio Expert Roma</title>
+<meta name="description" content="Periostite tibiale (shin splints): perché la tibia fa male a chi ha appena iniziato a correre, come distinguerla da una frattura da stress e cosa fare.">
+<link rel="canonical" href="https://fisioexpert.it/blog/periostite-tibiale-runner.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Periostite tibiale: il dolore di chi corre | Fisio Expert Roma">
+<meta property="og:description" content="Periostite tibiale (shin splints): perché la tibia fa male a chi ha appena iniziato a correre, come distinguerla da una frattura da stress e cosa fare.">
+<meta property="og:url" content="https://fisioexpert.it/blog/periostite-tibiale-runner.html">
+<meta property="og:image" content="https://fisioexpert.it/logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalWebPage","name":"Periostite tibiale: il dolore di chi corre","url":"https://fisioexpert.it/blog/periostite-tibiale-runner.html","datePublished":"2026-12-09","dateModified":"2026-12-09","inLanguage":"it-IT","author":{"@type":"Person","@id":"https://fisioexpert.it/chi-sono.html#gianmarco","name":"Gianmarco Molinari","jobTitle":"Fisioterapista Sportivo","url":"https://fisioexpert.it/chi-sono.html"},"publisher":{"@type":"Physiotherapy","@id":"https://fisioexpert.it/#studio","name":"Fisio Expert Roma","url":"https://fisioexpert.it/"},"mainEntity":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"La periostite tibiale passa da sola con il riposo?","acceptedAnswer":{"@type":"Answer","text":"Spesso il dolore si riduce fermandosi, ma tende a tornare se riprendi con lo stesso carico di prima. Il riposo da solo non rende la tibia più preparata alla corsa. Serve una ripresa graduale, accompagnata da esercizi di rinforzo per polpaccio e anca."}},{"@type":"Question","name":"Meglio ghiaccio o caldo per il dolore alla tibia dopo la corsa?","acceptedAnswer":{"@type":"Answer","text":"Il ghiaccio dopo l'attività può dare un sollievo temporaneo al dolore. Non agisce però sulla causa, cioè sul carico eccessivo per l'osso. Né ghiaccio né caldo sostituiscono la gestione degli allenamenti."}},{"@type":"Question","name":"Che scarpe usare per non avere la periostite tibiale?","acceptedAnswer":{"@type":"Answer","text":"Non esiste una scarpa che prevenga con certezza la periostite tibiale: le prove su scarpe e plantari sono deboli. Conviene scegliere una scarpa comoda e cambiarla gradualmente, senza stravolgere il modello in pochi giorni. Il fattore che conta di più resta l'aumento progressivo dei chilometri."}},{"@type":"Question","name":"È normale avere dolore alla tibia su entrambe le gambe quando inizi a correre?","acceptedAnswer":{"@type":"Answer","text":"Sì, la sindrome da stress tibiale mediale colpisce spesso entrambe le gambe, perché il carico eccessivo riguarda tutti e due gli arti. Il dolore bilaterale non esclude però una frattura da stress. Se in un punto preciso il dolore è più forte, o se è presente anche a riposo, fatti valutare."}}]}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#1a1a1a;--ink-soft:#4a4a4a;--ink-muted:#8a8a8a;--accent:#f47920;--accent-dark:#d4660e;--accent-light:rgba(244,121,32,0.08);--warm:#f8f4ef;--warm-dark:#ede8e0;--white:#ffffff;--border:rgba(26,26,26,0.1);--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'Montserrat',system-ui,sans-serif}
+  body{font-family:var(--sans);background:var(--warm);color:var(--ink);line-height:1.6}
+  nav{position:sticky;top:0;z-index:100;background:rgba(248,244,239,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 4rem;height:64px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:inline-flex;align-items:center;text-decoration:none}
+  .header-logo{height:36px;width:auto;display:block}
+  .logo-fallback{display:none;font-family:var(--mono);font-weight:700;font-size:1rem;color:var(--ink);letter-spacing:-0.01em}
+  .logo-fallback b{color:var(--accent);font-weight:inherit}
+  .nav-back{font-size:0.875rem;color:var(--accent);text-decoration:none;font-weight:500}
+  .nav-back:hover{text-decoration:underline}
+  .article-hero{background:var(--white);border-bottom:1px solid var(--border);padding:4rem 4rem 3rem}
+  .breadcrumb{font-size:0.8rem;color:var(--ink-muted);margin-bottom:1.5rem}
+  .breadcrumb a{color:var(--accent);text-decoration:none}
+  .article-category{display:inline-block;background:var(--accent);color:var(--white);font-size:0.7rem;font-weight:500;padding:4px 12px;border-radius:100px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1.25rem}
+  .article-hero h1{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;color:var(--ink);margin-bottom:1rem;max-width:700px}
+  .article-meta{font-size:0.82rem;color:var(--ink-muted)}
+  .article-meta span{margin-right:1.5rem}
+  .article-layout{display:grid;grid-template-columns:1fr 300px;gap:3rem;max-width:1100px;margin:0 auto;padding:3rem 4rem 5rem;align-items:start}
+  .article-body h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin:2.5rem 0 0.75rem;line-height:1.25}
+  .article-body h3{font-size:1.05rem;font-weight:500;color:var(--ink);margin:1.75rem 0 0.5rem}
+  .article-body p{font-size:1rem;color:var(--ink-soft);line-height:1.8;margin-bottom:1.25rem}
+  .article-body a{color:var(--accent);text-decoration:none}
+  .article-body a:hover{text-decoration:underline}
+  .article-body ul{margin:0.5rem 0 1.25rem;list-style:none;padding:0}
+  .article-body ul li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0 0.3rem 1.25rem;position:relative}
+  .article-body ul li::before{content:'';position:absolute;left:0;top:0.75rem;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .article-body ol{margin:0.5rem 0 1.25rem;padding-left:1.35rem}
+  .article-body ol li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0}
+  .article-body .highlight-box{background:var(--accent-light);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:1.5rem 0}
+  .article-body .highlight-box p{margin:0;color:var(--ink)}
+  .article-body strong{color:var(--ink);font-weight:500}
+  .article-body hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
+  .sidebar{position:sticky;top:80px}
+  .sidebar-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.25rem}
+  .sidebar-card h4{font-family:var(--serif);font-size:1.1rem;color:var(--ink);margin-bottom:0.75rem}
+  .sidebar-card p{font-size:0.875rem;color:var(--ink-muted);line-height:1.6;margin-bottom:1rem}
+  .sidebar-btn{display:block;background:var(--accent);color:var(--white);text-align:center;padding:12px;border-radius:100px;text-decoration:none;font-size:0.875rem;font-weight:500;transition:background 0.2s}
+  .sidebar-btn:hover{background:var(--accent-dark)}
+  .sidebar-btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--border);margin-top:0.5rem;display:flex;align-items:center;justify-content:center;gap:6px}
+  .sidebar-btn.ghost:hover{border-color:var(--accent);background:var(--accent-light)}
+  .toc-title{font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.75rem}
+  .toc a{display:block;font-size:0.85rem;color:var(--ink-soft);text-decoration:none;padding:0.3rem 0;border-left:2px solid var(--border);padding-left:0.75rem;transition:border-color 0.2s,color 0.2s}
+  .toc a:hover{border-color:var(--accent);color:var(--accent)}
+  .faq-section{margin-top:3rem}
+  .faq-section h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin-bottom:1.25rem}
+  .faq-item{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:0.75rem;background:var(--white)}
+  .faq-question{width:100%;text-align:left;background:none;border:none;padding:1.1rem 1.25rem;font-family:var(--sans);font-size:0.97rem;font-weight:500;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color 0.2s}
+  .faq-question:hover{color:var(--accent)}
+  .faq-icon{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:300;line-height:1;transition:transform 0.25s}
+  .faq-item.open .faq-icon{transform:rotate(45deg)}
+  .faq-answer{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.25s;padding:0 1.25rem}
+  .faq-item.open .faq-answer{max-height:400px;padding:0 1.25rem 1.25rem}
+  .faq-answer p{font-size:0.93rem;color:var(--ink-soft);line-height:1.75;margin:0}
+  .article-cta{background:var(--ink);color:var(--white);border-radius:16px;padding:2rem;margin-top:3rem;text-align:center}
+  .article-cta h3{font-family:var(--serif);font-size:1.4rem;margin-bottom:0.5rem}
+  .article-cta p{font-size:0.9rem;color:rgba(255,255,255,0.7);margin-bottom:1.25rem;line-height:1.6}
+  .article-cta a{display:inline-block;background:var(--accent);color:var(--white);padding:13px 28px;border-radius:100px;text-decoration:none;font-weight:500;font-size:0.95rem;transition:background 0.2s}
+  .article-cta a:hover{background:var(--accent-dark)}
+  .disclaimer{max-width:1100px;margin:0 auto;padding:0 4rem 3rem;font-size:0.78rem;color:var(--ink-muted);line-height:1.7}
+  footer{background:var(--ink);color:rgba(255,255,255,0.5);padding:2.5rem 5rem;font-size:0.82rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+  .footer-logo{display:flex;align-items:center;gap:10px}
+  .footer-logo img{height:24px;width:auto;display:block;filter:invert(1);opacity:0.85}
+  .logo-fallback-footer{display:none;font-family:var(--mono);font-weight:700;font-size:0.95rem;color:rgba(255,255,255,0.8)}
+  .logo-fallback-footer b{color:var(--accent);font-weight:inherit}
+  footer a{color:rgba(255,255,255,0.5);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+  @media(max-width:900px){nav,.article-hero{padding-left:1.5rem;padding-right:1.5rem}.article-layout{grid-template-columns:1fr;padding:2rem 1.5rem;gap:2rem}.sidebar{position:static}.disclaimer{padding:0 1.5rem 2rem}footer{padding:2rem 1.5rem;flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://fisioexpert.it" class="logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert" class="header-logo"
+         onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline';">
+    <span id="logoFallback" class="logo-fallback">fisio<b>·</b>expert</span>
+  </a>
+  <a class="nav-back" href="/blog/">← Blog</a>
+</nav>
+
+<div class="article-hero">
+  <div class="breadcrumb"><a href="/">Home</a> &nbsp;/&nbsp; <a href="/blog/">Blog</a> &nbsp;/&nbsp; Sport</div>
+  <span class="article-category">Sport</span>
+  <h1>Periostite tibiale: perché la tibia fa male a chi ha appena iniziato a correre</h1>
+  <div class="article-meta"><span>Dicembre 2026</span><span>Lettura: 9 minuti</span><span>di <a href="/chi-sono.html" style="color:inherit;text-decoration:underline">Gianmarco Molinari</a>, fisioterapista</span></div>
+</div>
+
+<div class="article-layout">
+  <article class="article-body">
+<!-- CORPO:START -->
+    <div class="highlight-box in-breve"><p><strong>In breve.</strong> La periostite tibiale, chiamata anche shin splints o sindrome da stress tibiale mediale, è un dolore diffuso lungo il bordo interno della tibia, causato da un carico di corsa cresciuto più in fretta della capacità di adattamento dell'osso. Si gestisce riducendo il carico e poi facendolo progredire gradualmente, con esercizi di rinforzo. Un dolore localizzato in un punto preciso, presente anche a riposo o di notte, fa invece sospettare una frattura da stress.</p></div>
+    <h2 id="cos-e-la-periostite-tibiale-e-perche-viene-proprio-a-chi-ha-appena-iniziato-a-correre">Cos'è la periostite tibiale e perché viene proprio a chi ha appena iniziato a correre?</h2>
+    <p>La periostite tibiale è un dolore diffuso lungo il bordo interno della tibia, di solito nella metà o nel terzo inferiore della gamba. In inglese si chiama shin splints, in ambito clinico sindrome da stress tibiale mediale. Compare quando l'osso riceve più carico di quanto riesca ad adattarsi a sostenere. Per questo è tipica di chi ha iniziato a correre da poco o ha aumentato i chilometri troppo in fretta.</p>
+    <p>Il nome &quot;periostite&quot; è comodo ma impreciso. Per anni si è pensato che il problema fosse un'infiammazione del periostio, la membrana che riveste l'osso, irritata dalla trazione dei muscoli profondi del polpaccio come il soleo e il tibiale posteriore. Oggi l'interpretazione prevalente è diversa: si tratta soprattutto di una risposta da stress dell'osso. In pratica la tibia si sta rimodellando sotto un carico ripetuto e non riesce a stare al passo. Il ruolo esatto dei muscoli e del periostio è ancora discusso, ma il messaggio pratico non cambia.</p>
+    <p>L'osso è un tessuto vivo che si adatta. Ogni corsa crea piccole sollecitazioni; nei giorni successivi l'organismo ripara e rinforza. Se gli stimoli arrivano troppo ravvicinati o crescono troppo rapidamente, la riparazione resta indietro e compare il dolore. Chi inizia è particolarmente esposto. Fiato e muscoli migliorano in poche settimane, l'osso si adatta più lentamente, e la sensazione di &quot;potrei fare di più&quot; spinge ad aumentare prima del tempo.</p>
+    <p>I fattori che più spesso si associano a questo dolore sono:</p>
+    <ul>
+      <li>aumento rapido di chilometri, frequenza o intensità, compreso il passaggio improvviso a ripetute o salite;</li>
+      <li>cambio di superficie (per esempio dal tapis roulant all'asfalto) o di scarpe in poco tempo;</li>
+      <li>precedenti episodi dello stesso dolore;</li>
+      <li>forza ridotta di polpaccio e muscoli dell'anca, che così assorbono meno carico;</li>
+      <li>un apporto di energia insufficiente rispetto all'allenamento, che rende l'osso più vulnerabile;</li>
+      <li>un piede molto pronato, considerato un possibile fattore, anche se il suo peso reale è dibattuto.</li>
+    </ul>
+    <h2 id="come-capire-se-e-periostite-tibiale-o-una-frattura-da-stress">Come capire se è periostite tibiale o una frattura da stress?</h2>
+    <p>La differenza principale sta nell'estensione del dolore. Nella sindrome da stress tibiale mediale il fastidio è diffuso su un tratto lungo diversi centimetri del bordo interno della tibia. Nella frattura da stress, invece, è concentrato in un punto preciso che puoi indicare con un dito. Le due condizioni fanno però parte dello stesso continuum di sovraccarico osseo, quindi una periostite ignorata può evolvere.</p>
+    <p>Il quadro tipico della periostite ha alcune caratteristiche ricorrenti. Il dolore si fa sentire all'inizio della corsa, a volte si attenua dopo il riscaldamento e torna a fine allenamento o la mattina dopo. Se premi lungo il bordo interno della tibia, la zona dolente è ampia. Camminare, di solito, non fa male.</p>
+    <p>Il quadro che fa pensare a una frattura da stress è diverso. Il dolore aumenta durante la corsa invece di attenuarsi, fino a costringerti a fermarti. Resta anche camminando o a riposo, a volte anche di notte. La pressione su un punto è molto dolorosa e talvolta compare un leggero gonfiore locale. Anche saltellare sulla gamba dolorante provoca un dolore netto. Non è però un test da ripetere da solo con insistenza: se il sospetto c'è, serve una valutazione.</p>
+    <p>Un dettaglio utile: nelle prime settimane la radiografia è spesso normale, anche quando una frattura da stress c'è. Quando il sospetto è concreto, il medico può richiedere una risonanza magnetica, che vede le reazioni da stress dell'osso già in fase precoce. Le fratture sulla parte anteriore della tibia meritano particolare attenzione, perché guariscono con più difficoltà.</p>
+    <p>Esiste anche un terzo quadro da conoscere: la sindrome compartimentale cronica da sforzo. Dopo un certo tempo di corsa la gamba si fa tesa e dolorosa, talvolta con formicolio o debolezza del piede, e tutto passa poco dopo che ti fermi. Non è un problema dell'osso ma della pressione all'interno dei muscoli, e va inquadrato dal medico.</p>
+    <div class="highlight-box"><p>Dolore diffuso lungo la tibia che migliora scaldandosi: probabile sovraccarico da gestire. Dolore in un punto preciso che peggiora correndo e non passa a riposo: fermati e fatti valutare.</p></div>
+    <h2 id="posso-continuare-a-correre-con-la-periostite-tibiale">Posso continuare a correre con la periostite tibiale?</h2>
+    <p>Dipende dall'intensità del dolore. Nella maggior parte dei casi non serve smettere di muoversi: serve ridurre il carico sulla tibia fino a un livello che l'osso tollera. Il riposo assoluto raramente è necessario. Continuare a correre come prima nonostante il dolore, invece, è la scelta che più spesso allunga i tempi.</p>
+    <p>In riabilitazione si usa spesso una regola pratica. Puoi mantenere un'attività se il dolore durante lo sforzo è lieve, non cresce mentre la fai e non è peggiorato la mattina seguente. Se una di queste condizioni salta, il carico è troppo alto. Nelle fasi più dolorose la corsa va sospesa per un periodo e sostituita con attività che caricano poco la tibia: bici, nuoto, corsa in acqua, ellittica se tollerata. Così mantieni la forma fisica mentre l'osso recupera.</p>
+    <p>Cosa evitare in questa fase:</p>
+    <ul>
+      <li>correre &quot;sopra&quot; il dolore sperando che passi scaldandosi, se poi peggiora a fine seduta o il giorno dopo;</li>
+      <li>prendere antinfiammatori per riuscire ad allenarti: coprono il segnale senza ridurre il sovraccarico;</li>
+      <li>cambiare scarpe, plantari e tecnica tutto insieme, cercando la soluzione rapida;</li>
+      <li>ripartire con lo stesso volume di prima appena il dolore sparisce.</li>
+    </ul>
+    <p>Su scarpe e plantari le prove sono deboli. Possono aiutare alcune persone, ma non sostituiscono la gestione del carico. Il ghiaccio può dare sollievo temporaneo dopo l'attività, senza agire sulla causa.</p>
+    <h2 id="cosa-si-fa-in-fisioterapia-e-quanto-ci-vuole-a-guarire">Cosa si fa in fisioterapia e quanto ci vuole a guarire?</h2>
+    <p>In fisioterapia si lavora su tre fronti. Il primo è gestire il carico, perché l'osso possa ripararsi. Il secondo è rinforzare i muscoli che assorbono le forze della corsa. Il terzo è costruire un ritorno graduale e misurabile. I tempi sono variabili: un quadro lieve preso presto può risolversi in alcune settimane, mentre un dolore trascinato a lungo o che si ripresenta può richiedere qualche mese.</p>
+    <p>Il primo passo è capire perché il carico ha superato la capacità. Contano i chilometri, la velocità con cui sono aumentati, le superfici, il recupero, il sonno e l'alimentazione. Senza questa fotografia si rischia di trattare solo il sintomo e ritrovarlo alla ripresa.</p>
+    <p>Il rinforzo riguarda soprattutto il polpaccio, con particolare attenzione al soleo. Si allena con sollevamenti sui talloni a ginocchia piegate. Si lavora anche sui muscoli dell'anca e del piede. Muscoli più forti e resistenti distribuiscono meglio le forze e lasciano meno lavoro alla tibia. Gli esercizi partono da carichi semplici e progrediscono verso forme più dinamiche, come piccoli saltelli controllati, che preparano l'osso agli impatti della corsa.</p>
+    <p>Quando i sintomi lo permettono si passa alla ripresa. Spesso si alternano tratti di corsa e di cammino, aumentando prima la durata e solo dopo l'intensità. Le uscite si fanno a giorni alterni, per lasciare all'osso il tempo di adattarsi. <strong>Non esiste un aumento settimanale &quot;magico&quot; valido per tutti: conta osservare come risponde la gamba il giorno dopo.</strong> In alcuni casi può essere utile lavorare sulla tecnica, per esempio con un passo leggermente più corto e frequente, che riduce il carico a ogni appoggio. È una strategia ragionevole, anche se le prove sui risultati a lungo termine sono ancora limitate.</p>
+    <p>Le terapie manuali e le tecniche sui tessuti, come la manipolazione fasciale, possono aiutare a ridurre il dolore e la sensazione di rigidità del polpaccio. Da sole però non risolvono un sovraccarico osseo: sono un supporto all'esercizio, non un'alternativa. Lo stesso vale per onde d'urto e altre terapie fisiche, su cui i dati sono contrastanti.</p>
+    <p>Se il fastidio si sposta più in basso, verso il tendine o il tallone, il quadro può essere diverso. Trovi approfondimenti sul <a href="/blog/tendine-achille-runner-roma.html">tendine d'Achille infiammato nei runner</a> e sulla <a href="/blog/fascite-plantare-dolore-tallone.html">fascite plantare</a>.</p>
+    <h2 id="quando-il-dolore-alla-tibia-va-fatto-vedere-subito-da-un-medico">Quando il dolore alla tibia va fatto vedere subito da un medico?</h2>
+    <p>Rivolgiti al medico in tempi brevi in tre casi: se il dolore si concentra in un punto preciso della tibia, se fa male anche camminando o a riposo, se ti sveglia di notte. Sono segnali compatibili con una frattura da stress, che richiede esami e una gestione diversa. Alcune situazioni sono invece urgenti e vanno portate al pronto soccorso.</p>
+    <p><strong>Vai subito al pronto soccorso se hai un dolore fortissimo e progressivo alla gamba, con una sensazione di tensione marcata.</strong> Il quadro è ancora più sospetto dopo un trauma, o se compaiono formicolio, perdita di sensibilità o difficoltà a muovere il piede: può indicare una sindrome compartimentale acuta, che è un'emergenza. Serve una valutazione urgente anche per una gamba gonfia, calda e arrossata, soprattutto dopo un periodo di immobilità o un viaggio lungo, perché va esclusa una trombosi venosa. Lo stesso vale per un dolore osseo accompagnato da febbre o da un gonfiore senza spiegazione.</p>
+    <p>Parla con il medico anche se gli episodi di dolore osseo si ripetono o se hai già avuto fratture da stress. Fallo anche se il ciclo mestruale è diventato irregolare o è scomparso, o se stai perdendo peso senza volerlo. Questi segnali possono indicare un apporto energetico insufficiente rispetto all'allenamento, che indebolisce l'osso e va inquadrato in modo specifico. Infine, un dolore alla tibia che compare senza alcun aumento di attività, o che non segue il ritmo dello sforzo, merita sempre un approfondimento medico.</p>
+    <h2 id="quando-farsi-valutare-e-come-funziona-la-prima-visita">Quando farsi valutare e come funziona la prima visita?</h2>
+    <p>Conviene farsi valutare in tre situazioni: quando il dolore alla tibia ti costringe a modificare gli allenamenti da più di una o due settimane, quando torna ogni volta che riprendi, o quando non sai se puoi correre in sicurezza. Una valutazione precoce distingue un sovraccarico gestibile da un quadro che richiede il medico. Ti evita anche di perdere mesi tra stop e ripartenze.</p>
+    <p>Nello studio di Viale Pasteur 56, all'EUR di Roma, la prima visita dura 60 minuti. Si parte dal colloquio: come è nato il dolore, come hai strutturato gli allenamenti, che scarpe usi, su quali superfici corri, come recuperi. Poi c'è la valutazione funzionale. Si palpa la tibia per capire se il dolore è diffuso o localizzato, si fanno test di carico, si misurano forza e resistenza di polpaccio e anca. Si osservano anche i gesti che mostrano come gestisci gli impatti. Se emergono segnali che fanno sospettare una frattura da stress o un altro problema, vieni indirizzato al medico per gli accertamenti prima di procedere.</p>
+    <p>Alla fine esci con un piano di trattamento chiaro e con gli esercizi da fare a casa. Ricevi anche indicazioni concrete su cosa puoi fare nel frattempo per restare attivo. Non serve la ricetta medica per prenotare.</p>
+    <p>Le indicazioni di questo articolo nascono dall'esperienza clinica di <a href="/chi-sono.html">Gianmarco Molinari</a>, fisioterapista sportivo in attività dal 2016, con Master in Fisioterapia Sportiva all'Università di Pisa. Se vuoi capire cosa sta succedendo alla tua tibia e come tornare a correre, puoi <a href="/booking.html">prenotare la valutazione</a>.</p>
+<!-- CORPO:END -->
+
+    <div class="faq-section">
+      <h2 id="faq">Domande frequenti</h2>
+<!-- FAQ:START -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">La periostite tibiale passa da sola con il riposo?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Spesso il dolore si riduce fermandosi, ma tende a tornare se riprendi con lo stesso carico di prima. Il riposo da solo non rende la tibia più preparata alla corsa. Serve una ripresa graduale, accompagnata da esercizi di rinforzo per polpaccio e anca.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Meglio ghiaccio o caldo per il dolore alla tibia dopo la corsa?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Il ghiaccio dopo l'attività può dare un sollievo temporaneo al dolore. Non agisce però sulla causa, cioè sul carico eccessivo per l'osso. Né ghiaccio né caldo sostituiscono la gestione degli allenamenti.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Che scarpe usare per non avere la periostite tibiale?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Non esiste una scarpa che prevenga con certezza la periostite tibiale: le prove su scarpe e plantari sono deboli. Conviene scegliere una scarpa comoda e cambiarla gradualmente, senza stravolgere il modello in pochi giorni. Il fattore che conta di più resta l'aumento progressivo dei chilometri.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">È normale avere dolore alla tibia su entrambe le gambe quando inizi a correre?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Sì, la sindrome da stress tibiale mediale colpisce spesso entrambe le gambe, perché il carico eccessivo riguarda tutti e due gli arti. Il dolore bilaterale non esclude però una frattura da stress. Se in un punto preciso il dolore è più forte, o se è presente anche a riposo, fatti valutare.</p></div>
+      </div>
+<!-- FAQ:END -->
+    </div>
+
+    <div class="article-cta">
+      <h3>Hai bisogno di una valutazione?</h3>
+      <p>Prenota una prima visita: in 60 minuti capiamo da dove nasce il problema e costruiamo insieme un piano di trattamento su misura.</p>
+      <a href="/booking.html">Prenota la prima visita</a>
+    </div>
+  </article>
+
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <h4>Prenota una visita</h4>
+      <p>Prima valutazione completa con piano di trattamento personalizzato.</p>
+      <a href="/booking.html" class="sidebar-btn">Prenota ora</a>
+      <a href="https://wa.me/393282738164" class="sidebar-btn ghost" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+        Scrivici su WhatsApp
+      </a>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">In questo articolo</div>
+      <div class="toc">
+<!-- TOC:START -->
+        <a href="#cos-e-la-periostite-tibiale-e-perche-viene-proprio-a-chi-ha-appena-iniziato-a-correre">Cos'è la periostite tibiale e perché viene proprio a chi ha appena iniziato a correre?</a>
+        <a href="#come-capire-se-e-periostite-tibiale-o-una-frattura-da-stress">Come capire se è periostite tibiale o una frattura da stress?</a>
+        <a href="#posso-continuare-a-correre-con-la-periostite-tibiale">Posso continuare a correre con la periostite tibiale?</a>
+        <a href="#cosa-si-fa-in-fisioterapia-e-quanto-ci-vuole-a-guarire">Cosa si fa in fisioterapia e quanto ci vuole a guarire?</a>
+        <a href="#quando-il-dolore-alla-tibia-va-fatto-vedere-subito-da-un-medico">Quando il dolore alla tibia va fatto vedere subito da un medico?</a>
+        <a href="#quando-farsi-valutare-e-come-funziona-la-prima-visita">Quando farsi valutare e come funziona la prima visita?</a>
+        <a href="#faq">Domande frequenti</a>
+<!-- TOC:END -->
+      </div>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">Articoli correlati</div>
+      <div class="toc">
+<!-- CORRELATI:START -->
+        <a href="/blog/borsite-trocanterica-dolore-anca-laterale.html">Dolore sul fianco dell'anca: borsite trocanterica o tendini dei glutei?</a>
+        <a href="/blog/tendinite-cuffia-dei-rotatori.html">Tendinite della cuffia dei rotatori: perché fa male alzare il braccio</a>
+<!-- CORRELATI:END -->
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="disclaimer">
+  I contenuti di questo articolo hanno scopo informativo e divulgativo e non sostituiscono
+  la valutazione clinica di un professionista sanitario. In caso di dolore o sintomi
+  persistenti, rivolgiti a un fisioterapista o al tuo medico.
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert"
+         onerror="this.style.display='none'; document.getElementById('logoFallbackFooter').style.display='inline';">
+    <span id="logoFallbackFooter" class="logo-fallback-footer">fisio<b>·</b>expert</span>
+  </div>
+  <span>P.IVA 14315091000 &nbsp;·&nbsp; <a href="/privacy-policy.html">Privacy policy</a> &nbsp;·&nbsp; <a href="#" data-preferenze-cookie>Preferenze cookie</a> &nbsp;·&nbsp; Roma</span>
+</footer>
+
+<script>
+  function toggleFaq(btn){var item=btn.closest('.faq-item');var isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(el){el.classList.remove('open')});if(!isOpen)item.classList.add('open')}
+</script>
+<!-- Banner consenso cookie. Blocco identico su tutte le pagine pubbliche. -->
+<style>
+  .cc-banner {
+    position: fixed; right: 20px; bottom: 20px; z-index: 9999;
+    width: calc(100% - 40px); max-width: 380px;
+    background: #ffffff; border: 1px solid rgba(26,26,26,0.1); border-radius: 16px;
+    padding: 20px 22px; box-shadow: 0 12px 40px rgba(26,26,26,0.14);
+    font-family: 'DM Sans', system-ui, sans-serif; color: #1a1a1a; text-align: left;
+  }
+  .cc-banner[hidden] { display: none; }
+  .cc-titolo { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2; margin: 0 36px 6px 0; color: #1a1a1a; }
+  .cc-testo { font-size: 14px; line-height: 1.6; color: #4a4a4a; margin: 0; }
+  .cc-testo a { color: #d4660e; text-decoration: underline; }
+  .cc-chiudi {
+    position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
+    border: none; background: transparent; color: #8a8a8a; font-size: 24px; line-height: 1;
+    cursor: pointer; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .cc-chiudi:hover { background: #f8f4ef; color: #1a1a1a; }
+  .cc-pulsanti { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .cc-btn {
+    font-family: 'DM Sans', system-ui, sans-serif; font-size: 15px; font-weight: 500;
+    height: 46px; border: none; border-radius: 10px; color: #ffffff; cursor: pointer; transition: background 0.2s;
+  }
+  .cc-rifiuta { background: #1a1a1a; }
+  .cc-rifiuta:hover { background: #3a3a3a; }
+  .cc-accetta { background: #f47920; }
+  .cc-accetta:hover { background: #d4660e; }
+  .cc-btn:focus-visible, .cc-chiudi:focus-visible, .cc-testo a:focus-visible { outline: 2px solid #f47920; outline-offset: 2px; }
+  @media (max-width: 600px) {
+    .cc-banner {
+      right: 0; bottom: 0; left: 0; width: 100%; max-width: none;
+      border-radius: 16px 16px 0 0; border-width: 1px 0 0;
+      padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+    }
+    .cc-titolo { font-size: 19px; }
+    .cc-testo { font-size: 13.5px; }
+  }
+</style>
+<div class="cc-banner" id="ccBanner" role="dialog" aria-labelledby="ccTitolo" aria-describedby="ccTesto" hidden>
+  <button type="button" class="cc-chiudi" id="ccChiudi" aria-label="Chiudi e rifiuta">&times;</button>
+  <p class="cc-titolo" id="ccTitolo">Cookie e annunci</p>
+  <p class="cc-testo" id="ccTesto">Uso i cookie di Google Ads solo per capire se gli annunci portano prenotazioni. Si attivano solo se accetti: se rifiuti, il sito funziona uguale. Dettagli nella <a href="/privacy-policy.html#cookie">cookie policy</a>.</p>
+  <div class="cc-pulsanti">
+    <button type="button" class="cc-btn cc-rifiuta" id="ccRifiuta">Rifiuta</button>
+    <button type="button" class="cc-btn cc-accetta" id="ccAccetta">Accetta</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var banner = document.getElementById('ccBanner');
+    if (!banner || !window.fxCookie) return;
+    function mostra() { banner.hidden = false; }
+    function nascondi() { banner.hidden = true; }
+    document.getElementById('ccAccetta').addEventListener('click', function () { fxCookie.accetta(); nascondi(); });
+    document.getElementById('ccRifiuta').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    document.getElementById('ccChiudi').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    // Qualsiasi elemento con data-preferenze-cookie riapre il banner (link nel footer, pulsante in privacy)
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-preferenze-cookie]') : null;
+      if (el) { e.preventDefault(); mostra(); document.getElementById('ccAccetta').focus(); }
+    });
+    if (fxCookie.scelta() === null) mostra();
+  })();
+</script>
+
+</body>
+</html>

@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<!-- Google Ads + consenso cookie (Consent Mode v2, modalità base).
-     Blocco identico su tutte le pagine pubbliche: Google non viene caricato finché il visitatore non accetta. -->
+<!-- Google Ads + consenso cookie (Consent Mode v2, modalità avanzata).
+     Blocco identico su tutte le pagine pubbliche: il tag Google Ads si carica sempre ma usa i cookie solo se il visitatore accetta. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){ dataLayer.push(arguments); }
@@ -34,6 +34,21 @@
       try { localStorage.setItem(CHIAVE, JSON.stringify({ scelta: scelta, data: Date.now() })); } catch (e) {}
     }
 
+    // Modalità avanzata del Consent Mode: il tag di Google Ads si carica sempre,
+    // ma finché il visitatore non accetta lavora senza cookie (consenso 'denied')
+    // e invia a Google solo segnali anonimi, che servono a stimare le conversioni.
+    var tagCaricato = false;
+    function caricaTag() {
+      if (tagCaricato) return;
+      tagCaricato = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID_ADS;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', ID_ADS, { send_page_view: false });
+    }
+
     // Solo misurazione conversioni: niente pubblicità personalizzata, niente Analytics
     function caricaGoogle() {
       if (caricato) return;
@@ -44,12 +59,6 @@
         ad_personalization: 'denied',
         analytics_storage: 'denied'
       });
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID_ADS;
-      document.head.appendChild(s);
-      gtag('js', new Date());
-      gtag('config', ID_ADS, { send_page_view: false });
     }
 
     function cancellaCookieGoogle() {
@@ -64,6 +73,7 @@
       });
     }
 
+    caricaTag();
     if (leggi() === 'si') caricaGoogle();
 
     return {
@@ -76,9 +86,10 @@
         }
         cancellaCookieGoogle();
       },
-      // Usata dalle pagine di prenotazione: parte solo se il visitatore ha accettato
+      // Usata dai pulsanti WhatsApp e dalla conferma prenotazione. Senza consenso
+      // Google la riceve senza cookie (modalità avanzata) e la usa solo in forma anonima.
       conversione: function (etichetta) {
-        if (!caricato || !etichetta) return;
+        if (!etichetta) return;
         gtag('event', 'conversion', { send_to: ID_ADS + '/' + etichetta });
       }
     };

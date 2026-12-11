@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Google Ads + consenso cookie (Consent Mode v2, modalità base).
-     Blocco identico su tutte le pagine pubbliche: Google non viene caricato finché il visitatore non accetta. -->
+<!-- Google Ads + consenso cookie (Consent Mode v2, modalità avanzata).
+     Blocco identico su tutte le pagine pubbliche: il tag Google Ads si carica sempre ma usa i cookie solo se il visitatore accetta. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){ dataLayer.push(arguments); }
@@ -33,6 +33,21 @@
       try { localStorage.setItem(CHIAVE, JSON.stringify({ scelta: scelta, data: Date.now() })); } catch (e) {}
     }
 
+    // Modalità avanzata del Consent Mode: il tag di Google Ads si carica sempre,
+    // ma finché il visitatore non accetta lavora senza cookie (consenso 'denied')
+    // e invia a Google solo segnali anonimi, che servono a stimare le conversioni.
+    var tagCaricato = false;
+    function caricaTag() {
+      if (tagCaricato) return;
+      tagCaricato = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID_ADS;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', ID_ADS, { send_page_view: false });
+    }
+
     // Solo misurazione conversioni: niente pubblicità personalizzata, niente Analytics
     function caricaGoogle() {
       if (caricato) return;
@@ -43,12 +58,6 @@
         ad_personalization: 'denied',
         analytics_storage: 'denied'
       });
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID_ADS;
-      document.head.appendChild(s);
-      gtag('js', new Date());
-      gtag('config', ID_ADS, { send_page_view: false });
     }
 
     function cancellaCookieGoogle() {
@@ -63,6 +72,7 @@
       });
     }
 
+    caricaTag();
     if (leggi() === 'si') caricaGoogle();
 
     return {
@@ -75,9 +85,10 @@
         }
         cancellaCookieGoogle();
       },
-      // Usata dalle pagine di prenotazione: parte solo se il visitatore ha accettato
+      // Usata dai pulsanti WhatsApp e dalla conferma prenotazione. Senza consenso
+      // Google la riceve senza cookie (modalità avanzata) e la usa solo in forma anonima.
       conversione: function (etichetta) {
-        if (!caricato || !etichetta) return;
+        if (!etichetta) return;
         gtag('event', 'conversion', { send_to: ID_ADS + '/' + etichetta });
       }
     };
@@ -265,7 +276,7 @@
   <div class="wrap">
 
     <div class="intro">
-      <p><strong>Ultimo aggiornamento: ottobre 2026.</strong> Questa informativa descrive il trattamento dei dati personali degli utenti che visitano fisioexpert.it e dei pazienti che usufruiscono dei servizi professionali.</p>
+      <p><strong>Ultimo aggiornamento: dicembre 2026.</strong> Questa informativa descrive il trattamento dei dati personali degli utenti che visitano fisioexpert.it e dei pazienti che usufruiscono dei servizi professionali.</p>
     </div>
 
     <div class="card">
@@ -354,7 +365,7 @@
         <li><strong>Fornitori di servizi tecnici</strong> strettamente necessari: Google (agenda, prenotazioni online, fogli di calcolo), Meta (WhatsApp), che trattano i dati secondo i propri termini e le garanzie previste per i trasferimenti extra UE</li>
         <li><strong>SumUp</strong>, per i pagamenti con carta, come titolare autonomo del trattamento</li>
         <li><strong>Agenzia delle Entrate</strong>, tramite il Sistema Tessera Sanitaria, per i soli dati di spesa e salvo tua opposizione</li>
-        <li><strong>Google Ireland Ltd.</strong>, per la misurazione delle conversioni degli annunci Google Ads — <strong>solo se hai dato il consenso</strong> dal banner cookie (vedi punto 7)</li>
+        <li><strong>Google Ireland Ltd.</strong>, per la misurazione delle conversioni degli annunci Google Ads: con cookie <strong>solo se hai dato il consenso</strong> dal banner, altrimenti in forma anonima e senza cookie (vedi punto 7)</li>
         <li><strong>Consulente fiscale / commercialista</strong>, limitatamente ai dati necessari agli adempimenti contabili e fiscali</li>
         <li><strong>Autorità pubbliche</strong> (ASL, Ordine professionale, autorità giudiziarie), nei casi previsti dalla legge</li>
       </ul>
@@ -379,7 +390,7 @@
 
     <div class="card" id="cookie">
       <h2><span class="num">7</span> Cookie e tracciamento</h2>
-      <p>Il sito usa due tipi di strumenti: quelli tecnici, sempre attivi perché servono a far funzionare il sito, e quelli di misurazione degli annunci Google Ads, che si attivano <strong>solo se dai il consenso</strong> dal banner che compare alla prima visita.</p>
+      <p>Il sito usa due tipi di strumenti: quelli tecnici, sempre attivi perché servono a far funzionare il sito, e quelli di misurazione degli annunci Google Ads, che usano cookie <strong>solo se dai il consenso</strong> dal banner che compare alla prima visita.</p>
 
       <h3>7.1 Strumenti tecnici — sempre attivi</h3>
       <ul class="clean">
@@ -387,12 +398,12 @@
         <li><strong>Google Fonts</strong> — i caratteri tipografici del sito sono caricati da server Google: il caricamento comporta la trasmissione dell'indirizzo IP a Google, anche verso gli USA.</li>
       </ul>
 
-      <h3>7.2 Google Ads — solo con il tuo consenso</h3>
+      <h3>7.2 Google Ads — cookie solo con il tuo consenso</h3>
       <p>Se accetti, il sito carica il tag di Google Ads (Google Ireland Ltd.) per misurare se chi arriva da un annuncio poi prenota una visita. Serve solo a valutare l'efficacia degli annunci: i dati non vengono usati per mostrarti pubblicità personalizzata (remarketing).</p>
       <ul class="clean">
         <li><strong>Cookie usati:</strong> cookie di conversione di Google Ads (ad esempio <code>_gcl_au</code> e <code>_gcl_aw</code>), con durata fino a 90 giorni</li>
         <li><strong>Cosa riceve Google:</strong> le pagine visitate, l'informazione che una prenotazione è stata completata, l'indirizzo IP e dati tecnici del browser. <strong>Non vengono mai inviati</strong> nome, telefono, email o il problema descritto nel modulo di prenotazione.</li>
-        <li><strong>Se rifiuti o chiudi il banner:</strong> lo script di Google Ads non viene caricato e nessuna informazione viene inviata a Google Ads.</li>
+        <li><strong>Se rifiuti, chiudi il banner o non rispondi:</strong> il tag di Google Ads non salva né legge cookie sul tuo dispositivo. Il sito usa la "modalità avanzata" del Consent Mode di Google: quando apri una pagina o tocchi un pulsante di contatto o prenotazione, a Google arriva solo un segnale anonimo (tipo di evento, data e ora, pagina, dati tecnici del browser, indirizzo IP per il trasporto della richiesta), senza identificativi né cookie. Google lo usa solo in forma aggregata per stimare quante prenotazioni arrivano dagli annunci.</li>
         <li><strong>Trasferimento extra-UE:</strong> Google può trattare i dati anche negli USA, con le garanzie previste dagli artt. 45–46 GDPR (EU-US Data Privacy Framework e clausole contrattuali standard).</li>
       </ul>
       <p class="basis"><strong>Base giuridica:</strong> consenso (art. 6, par. 1, lett. a GDPR e art. 122 D.Lgs. 196/2003), revocabile in qualsiasi momento.<br><strong>Informativa di Google:</strong> <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a></p>
@@ -428,7 +439,7 @@
       <p style="margin-top:20px; margin-bottom:0;">oppure <a href="mailto:info@fisioexpert.it">info@fisioexpert.it</a></p>
     </div>
 
-    <p class="last-updated">Informativa redatta in conformità al Reg. UE 2016/679 (GDPR) e al D.Lgs. 196/2003 come modificato dal D.Lgs. 101/2018. Ultimo aggiornamento: ottobre 2026.</p>
+    <p class="last-updated">Informativa redatta in conformità al Reg. UE 2016/679 (GDPR) e al D.Lgs. 196/2003 come modificato dal D.Lgs. 101/2018. Ultimo aggiornamento: dicembre 2026.</p>
 
   </div>
 </main>

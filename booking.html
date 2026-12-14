@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Google Ads + consenso cookie (Consent Mode v2, modalità avanzata).
-     Blocco identico su tutte le pagine pubbliche: il tag Google Ads si carica sempre ma usa i cookie solo se il visitatore accetta. -->
+<!-- Google Ads + consenso cookie (Consent Mode v2, modalità base).
+     Blocco identico su tutte le pagine pubbliche: il tag Google Ads (e Tag Manager, dove c'è) si carica SOLO dopo che il visitatore accetta. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){ dataLayer.push(arguments); }
@@ -58,6 +58,8 @@
         ad_personalization: 'denied',
         analytics_storage: 'denied'
       });
+      caricaTag();
+      if (window.fxCaricaGTM) window.fxCaricaGTM();
     }
 
     function cancellaCookieGoogle() {
@@ -72,7 +74,6 @@
       });
     }
 
-    caricaTag();
     if (leggi() === 'si') caricaGoogle();
 
     return {
@@ -86,7 +87,7 @@
         cancellaCookieGoogle();
       },
       // Usata dai pulsanti WhatsApp e dalla conferma prenotazione. Senza consenso
-      // Google la riceve senza cookie (modalità avanzata) e la usa solo in forma anonima.
+      // il tag non è caricato: l'evento resta nel browser e a Google non arriva nulla.
       conversione: function (etichetta) {
         if (!etichetta) return;
         gtag('event', 'conversion', { send_to: ID_ADS + '/' + etichetta });
@@ -95,11 +96,18 @@
   })();
 </script>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NZR859PL');</script>
+<!-- Caricato solo dopo il consenso cookie (vedi fxCookie qui sopra). -->
+<script>
+window.fxCaricaGTM = function () {
+  if (window.fxGTMCaricato) return; window.fxGTMCaricato = true;
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NZR859PL');
+};
+if (window.fxCookie && window.fxCookie.scelta() === 'si') window.fxCaricaGTM();
+</script>
 <!-- End Google Tag Manager -->
 <title>Prenota — Fisio Expert Roma</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -575,13 +583,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .step-title { font-size: 24px; }
     .summary { padding: 16px; }
   }
+  .info-privacy { font-size: 13px; line-height: 1.5; color: var(--muted, #6b6b6b); margin: 4px 0 14px; }
+  .info-privacy a { color: inherit; text-decoration: underline; }
+  .info-conferma { margin-top: 16px; }
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NZR859PL"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
 <div class="container">
 
@@ -656,6 +663,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <input type="email" id="email" name="email" autocomplete="email" placeholder="nome@esempio.it" required>
         <div class="field-error">Inserisci un indirizzo email valido</div>
       </div>
+      <p class="info-privacy">I tuoi dati servono solo a gestire la prenotazione. <a href="/privacy-policy.html" target="_blank" rel="noopener">Informativa privacy</a></p>
       <div class="actions">
         <span></span>
         <button type="submit" class="btn btn-primary">Continua →</button>
@@ -704,6 +712,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="notice">
         Riceverai una <strong>email di conferma</strong> e un <strong>messaggio WhatsApp</strong> il giorno prima dell'appuntamento dal numero +39 351 395 7722.
       </div>
+      <p class="info-privacy info-conferma">Confermando dichiari di aver letto l'<a href="/privacy-policy.html" target="_blank" rel="noopener">informativa privacy</a> e la <a href="/policy-cancellazione.html" target="_blank" rel="noopener">policy di cancellazione</a>: puoi disdire gratis fino a 24 ore prima; oltre, o se non ti presenti, è dovuto il 50% della seduta.</p>
       <div class="actions">
         <button type="button" class="btn btn-ghost" data-back>← Indietro</button>
         <button type="button" class="btn btn-primary" id="confirm-btn">Conferma prenotazione</button>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Google Ads + consenso cookie (Consent Mode v2, modalità avanzata).
-     Blocco identico su tutte le pagine pubbliche: il tag Google Ads si carica sempre ma usa i cookie solo se il visitatore accetta. -->
+<!-- Google Ads + consenso cookie (Consent Mode v2, modalità base).
+     Blocco identico su tutte le pagine pubbliche: il tag Google Ads (e Tag Manager, dove c'è) si carica SOLO dopo che il visitatore accetta. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){ dataLayer.push(arguments); }
@@ -58,6 +58,8 @@
         ad_personalization: 'denied',
         analytics_storage: 'denied'
       });
+      caricaTag();
+      if (window.fxCaricaGTM) window.fxCaricaGTM();
     }
 
     function cancellaCookieGoogle() {
@@ -72,7 +74,6 @@
       });
     }
 
-    caricaTag();
     if (leggi() === 'si') caricaGoogle();
 
     return {
@@ -86,7 +87,7 @@
         cancellaCookieGoogle();
       },
       // Usata dai pulsanti WhatsApp e dalla conferma prenotazione. Senza consenso
-      // Google la riceve senza cookie (modalità avanzata) e la usa solo in forma anonima.
+      // il tag non è caricato: l'evento resta nel browser e a Google non arriva nulla.
       conversione: function (etichetta) {
         if (!etichetta) return;
         gtag('event', 'conversion', { send_to: ID_ADS + '/' + etichetta });

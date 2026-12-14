@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="xULgFNDw8VnOuKipQ9wmHeJ4m5V_mFd7WR3R1c2RReQ" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Google Ads + consenso cookie (Consent Mode v2, modalità avanzata).
-     Blocco identico su tutte le pagine pubbliche: il tag Google Ads si carica sempre ma usa i cookie solo se il visitatore accetta. -->
+<!-- Google Ads + consenso cookie (Consent Mode v2, modalità base).
+     Blocco identico su tutte le pagine pubbliche: il tag Google Ads (e Tag Manager, dove c'è) si carica SOLO dopo che il visitatore accetta. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){ dataLayer.push(arguments); }
@@ -60,6 +60,8 @@
         ad_personalization: 'denied',
         analytics_storage: 'denied'
       });
+      caricaTag();
+      if (window.fxCaricaGTM) window.fxCaricaGTM();
     }
 
     function cancellaCookieGoogle() {
@@ -74,7 +76,6 @@
       });
     }
 
-    caricaTag();
     if (leggi() === 'si') caricaGoogle();
 
     return {
@@ -88,7 +89,7 @@
         cancellaCookieGoogle();
       },
       // Usata dai pulsanti WhatsApp e dalla conferma prenotazione. Senza consenso
-      // Google la riceve senza cookie (modalità avanzata) e la usa solo in forma anonima.
+      // il tag non è caricato: l'evento resta nel browser e a Google non arriva nulla.
       conversione: function (etichetta) {
         if (!etichetta) return;
         gtag('event', 'conversion', { send_to: ID_ADS + '/' + etichetta });
@@ -98,11 +99,18 @@
 </script>
 
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NZR859PL');</script>
+<!-- Caricato solo dopo il consenso cookie (vedi fxCookie qui sopra). -->
+<script>
+window.fxCaricaGTM = function () {
+  if (window.fxGTMCaricato) return; window.fxGTMCaricato = true;
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NZR859PL');
+};
+if (window.fxCookie && window.fxCookie.scelta() === 'si') window.fxCaricaGTM();
+</script>
 <!-- End Google Tag Manager -->
 <title>Fisioterapista sportivo a Roma EUR | Prima visita | Fisio Expert</title>
 <meta name="description" content="Fisioterapia sportiva a Roma EUR, in Viale Pasteur 56. Valutazione, terapia manuale ed esercizio terapeutico per tornare allo sport senza dolore. Oltre 300 pazienti trattati. Prenota la prima visita.">
@@ -549,10 +557,6 @@ footer a:hover{color:var(--accent)}
 </head>
 <body>
 
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NZR859PL"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
 
 <!-- ===================== NAV ===================== -->

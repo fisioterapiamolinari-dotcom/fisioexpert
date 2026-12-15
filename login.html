@@ -71,6 +71,9 @@ input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-ligh
 .consenso input { width:22px; height:22px; flex:0 0 22px; margin-top:1px; accent-color:var(--accent); }
 .consenso a { color:var(--accent-dark); }
 
+#controllo { display:flex; justify-content:center; }
+#controllo:not(:empty) { margin:0 0 16px; }
+
 #messaggio:not(:empty) { padding-top:16px; }
 .avviso { border-radius:12px; padding:12px 14px; font-size:14px; margin-bottom:16px; }
 .avviso-info { background:var(--accent-light); border:1px solid rgba(244,121,32,0.3); }
@@ -183,6 +186,9 @@ footer a { color:inherit; }
     <div class="centro"><button type="button" class="link" onclick="mostraVista('vistaAccesso')">← Torna all'accesso</button></div>
   </section>
 
+  <!-- Controllo anti-robot (Cloudflare Turnstile): di solito resta invisibile -->
+  <div id="controllo"></div>
+
   <!-- ============ NUOVA PASSWORD (dal link email) ============ -->
   <section id="vistaNuovaPassword" class="nascosto">
     <h1>Nuova password</h1>
@@ -235,6 +241,9 @@ const SUPABASE_URL = 'https://gaymgwkjpmrysuiltvvu.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_vHYG8XJx6bRHuN0zu_Zejw_IQrfZ9fl';
 const DOMINIO_UTENTI = 'utenti.fisioexpert.it';   // email interna: nomeutente@utenti.fisioexpert.it
 const VERSIONE_CONSENSO = 'v1-2026-10';
+// Chiave PUBBLICA di Cloudflare Turnstile (anti-robot). Vuota = controllo spento.
+// La chiave segreta sta solo in Supabase → Authentication → Attack Protection.
+const CHIAVE_TURNSTILE = '';
 
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
@@ -278,6 +287,7 @@ function attesa(btnId, attivo, testo) {
 // Traduce gli errori di Supabase in italiano
 function erroreItaliano(err) {
   const m = (err && err.message || '').toLowerCase();
+  if (m.includes('captcha')) return 'Il controllo di sicurezza non è riuscito. Ricarica la pagina e riprova; se hai un blocco pubblicità, disattivalo qui.';
   if (m.includes('invalid login credentials')) return 'Nome utente o password non corretti.';
   if (m.includes('already registered') || m.includes('already been registered')) return 'Questo nome utente è già in uso. Scegline un altro.';
   if (m.includes('password should be') || m.includes('weak password')) return 'Password troppo debole: usa almeno 8 caratteri.';
@@ -294,15 +304,64 @@ function emailDaUtente(valore) {
 }
 
 // ---------------------------------------------------------------------
+// Controllo anti-robot (Cloudflare Turnstile)
+// Ogni gettone vale una volta sola: se ne chiede uno nuovo a ogni invio.
+// ---------------------------------------------------------------------
+let turnstilePronto = null;
+function caricaTurnstile() {
+  if (!turnstilePronto) turnstilePronto = new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.onload = ok;
+    s.onerror = () => { turnstilePronto = null; s.remove(); no(new Error('captcha non caricato')); };
+    document.head.appendChild(s);
+  });
+  return turnstilePronto;
+}
+
+async function gettone() {
+  if (!CHIAVE_TURNSTILE) return undefined;
+  let widget, scadenza;
+  try {
+    return await new Promise((ok, no) => {
+      const fallito = () => { no(new Error('captcha non superato')); return true; };
+      const entro = secondi => { clearTimeout(scadenza); scadenza = setTimeout(fallito, secondi * 1000); };
+      entro(45); // rete lenta o controllo bloccato: meglio un messaggio che un'attesa infinita
+      caricaTurnstile().then(() => {
+        widget = turnstile.render('#controllo', {
+          sitekey: CHIAVE_TURNSTILE, language: 'it', theme: 'light', appearance: 'interaction-only',
+          callback: ok, 'error-callback': fallito, 'timeout-callback': fallito, 'unsupported-callback': fallito,
+          'before-interactive-callback': () => {
+            entro(120); // qui la persona deve toccare la casella
+            $('controllo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      }).catch(no);
+    });
+  } finally {
+    clearTimeout(scadenza);
+    if (widget) turnstile.remove(widget);
+    $('controllo').innerHTML = '';
+  }
+}
+
+// Esegue una richiesta di accesso con il gettone; restituisce sempre { data, error }
+async function conControllo(richiesta) {
+  try { return await richiesta(await gettone()); }
+  catch (error) { return { data: {}, error }; }
+}
+
+// ---------------------------------------------------------------------
 // Accesso
 // ---------------------------------------------------------------------
 async function accedi(e) {
   e.preventDefault();
   attesa('btnAccedi', true, 'Accesso…');
-  const { error } = await sb.auth.signInWithPassword({
+  const { error } = await conControllo(captchaToken => sb.auth.signInWithPassword({
     email: emailDaUtente($('loginUtente').value),
-    password: $('loginPassword').value
-  });
+    password: $('loginPassword').value,
+    options: { captchaToken }
+  }));
   attesa('btnAccedi', false);
   if (error) return messaggio(erroreItaliano(error));
   vaiAvanti();
@@ -322,17 +381,17 @@ async function registrati(e) {
     return messaggio('Per creare l\'account serve il consenso al trattamento dei dati.');
 
   attesa('btnRegistrati', true, 'Creo l\'account…');
-  const { data, error } = await sb.auth.signUp({
+  const { data, error } = await conControllo(captchaToken => sb.auth.signUp({
     email: emailDaUtente(utente),
     password: $('regPassword').value,
-    options: { data: {
+    options: { captchaToken, data: {
       nome_utente: utente,
       nome: $('regNome').value.trim(),
       cognome: $('regCognome').value.trim(),
       email_contatto: $('regEmail').value.trim().toLowerCase(),
       telefono: $('regTelefono').value.trim()
     } }
-  });
+  }));
   if (error) { attesa('btnRegistrati', false); return messaggio(erroreItaliano(error)); }
   // Supabase non segnala il nome utente già preso con un errore: restituisce un utente senza identità
   if (data.user && data.user.identities && data.user.identities.length === 0) {
@@ -400,9 +459,9 @@ async function esci() {
 async function recuperaViaEmail(e) {
   e.preventDefault();
   attesa('btnRecupero', true, 'Invio…');
-  const { error } = await sb.auth.resetPasswordForEmail($('recEmail').value.trim(), {
-    redirectTo: location.origin + '/login.html'
-  });
+  const { error } = await conControllo(captchaToken => sb.auth.resetPasswordForEmail($('recEmail').value.trim(), {
+    redirectTo: location.origin + '/login.html', captchaToken
+  }));
   attesa('btnRecupero', false);
   if (error) return messaggio(erroreItaliano(error));
   messaggio('Se l\'indirizzo è registrato, riceverai a breve un\'email con il link.', 'ok');
@@ -429,6 +488,7 @@ sb.auth.onAuthStateChange(evento => {
 (async () => {
   const { data: { session } } = await sb.auth.getSession();
   if (session && !inRecupero && !location.hash.includes('type=recovery')) vaiAvanti();
+  else if (CHIAVE_TURNSTILE) caricaTurnstile().catch(() => {}); // in anticipo: all'invio è già pronto
 })();
 </script>
 <script>

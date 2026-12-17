@@ -287,7 +287,7 @@ function attesa(btnId, attivo, testo) {
 // Traduce gli errori di Supabase in italiano
 function erroreItaliano(err) {
   const m = (err && err.message || '').toLowerCase();
-  if (m.includes('captcha')) return 'Il controllo di sicurezza non è riuscito. Ricarica la pagina e riprova; se hai un blocco pubblicità, disattivalo qui.';
+  if (m.includes('captcha')) return 'Il controllo di sicurezza non è riuscito. Ricarica la pagina e riprova; se hai un blocco pubblicità, disattivalo qui. (Codice: ' + (erroreControllo || motivoSupabase(m)) + ')';
   if (m.includes('invalid login credentials')) return 'Nome utente o password non corretti.';
   if (m.includes('already registered') || m.includes('already been registered')) return 'Questo nome utente è già in uso. Scegline un altro.';
   if (m.includes('password should be') || m.includes('weak password')) return 'Password troppo debole: usa almeno 8 caratteri.';
@@ -308,12 +308,15 @@ function emailDaUtente(valore) {
 // Ogni gettone vale una volta sola: se ne chiede uno nuovo a ogni invio.
 // ---------------------------------------------------------------------
 let turnstilePronto = null;
+let erroreControllo = '';   // ultimo errore di Cloudflare, mostrato nel messaggio
+// "captcha protection: request disallowed (invalid-input-secret)" → "invalid-input-secret"
+function motivoSupabase(m) { return (m.match(/\(([^)]+)\)/) || [])[1] || 'sconosciuto'; }
 function caricaTurnstile() {
   if (!turnstilePronto) turnstilePronto = new Promise((ok, no) => {
     const s = document.createElement('script');
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
     s.onload = ok;
-    s.onerror = () => { turnstilePronto = null; s.remove(); no(new Error('captcha non caricato')); };
+    s.onerror = () => { turnstilePronto = null; s.remove(); erroreControllo = 'cf-script-bloccato'; no(new Error('captcha non caricato')); };
     document.head.appendChild(s);
   });
   return turnstilePronto;
@@ -321,16 +324,23 @@ function caricaTurnstile() {
 
 async function gettone() {
   if (!CHIAVE_TURNSTILE) return undefined;
-  let widget, scadenza;
+  let widget, scadenza, errori = 0;
+  erroreControllo = '';
   try {
     return await new Promise((ok, no) => {
-      const fallito = () => { no(new Error('captcha non superato')); return true; };
+      const fallito = () => { erroreControllo = erroreControllo || 'cf-tempo-scaduto'; no(new Error('captcha non superato')); return true; };
+      // Cloudflare riprova da solo: ci si ferma al terzo errore, o subito se è la configurazione (110…, 400…)
+      const errore = codice => {
+        erroreControllo = 'cf-' + codice;
+        if (++errori >= 3 || /^(110[1-5]|400)/.test(String(codice))) fallito();
+        return true;
+      };
       const entro = secondi => { clearTimeout(scadenza); scadenza = setTimeout(fallito, secondi * 1000); };
       entro(45); // rete lenta o controllo bloccato: meglio un messaggio che un'attesa infinita
       caricaTurnstile().then(() => {
         widget = turnstile.render('#controllo', {
           sitekey: CHIAVE_TURNSTILE, language: 'it', theme: 'light', appearance: 'interaction-only',
-          callback: ok, 'error-callback': fallito, 'timeout-callback': fallito, 'unsupported-callback': fallito,
+          callback: t => { erroreControllo = ''; ok(t); }, 'error-callback': errore, 'unsupported-callback': () => { erroreControllo = 'cf-browser-non-supportato'; return fallito(); },
           'before-interactive-callback': () => {
             entro(120); // qui la persona deve toccare la casella
             $('controllo').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -347,7 +357,10 @@ async function gettone() {
 
 // Esegue una richiesta di accesso con il gettone; restituisce sempre { data, error }
 async function conControllo(richiesta) {
-  try { return await richiesta(await gettone()); }
+  let token;
+  // Senza gettone si prova lo stesso: a decidere è Supabase, che rifiuta se il controllo è attivo
+  try { token = await gettone(); } catch (e) { token = undefined; }
+  try { return await richiesta(token); }
   catch (error) { return { data: {}, error }; }
 }
 

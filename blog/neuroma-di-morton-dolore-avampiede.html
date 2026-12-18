@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Ads + consenso cookie (Consent Mode v2, modalità base).
+     Blocco identico su tutte le pagine pubbliche: il tag Google Ads (e Tag Manager, dove c'è) si carica SOLO dopo che il visitatore accetta. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
+
+  window.fxCookie = (function () {
+    var ID_ADS = 'AW-18400590631';
+    var CHIAVE = 'fx_consenso_cookie';
+    var DURATA_MS = 182 * 24 * 60 * 60 * 1000; // 6 mesi, poi il banner ricompare
+    var caricato = false;
+
+    function leggi() {
+      try {
+        var v = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
+        if (v && (v.scelta === 'si' || v.scelta === 'no') && (Date.now() - v.data) < DURATA_MS) return v.scelta;
+      } catch (e) {}
+      return null;
+    }
+
+    function salva(scelta) {
+      try { localStorage.setItem(CHIAVE, JSON.stringify({ scelta: scelta, data: Date.now() })); } catch (e) {}
+    }
+
+    // Modalità avanzata del Consent Mode: il tag di Google Ads si carica sempre,
+    // ma finché il visitatore non accetta lavora senza cookie (consenso 'denied')
+    // e invia a Google solo segnali anonimi, che servono a stimare le conversioni.
+    var tagCaricato = false;
+    function caricaTag() {
+      if (tagCaricato) return;
+      tagCaricato = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID_ADS;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', ID_ADS, { send_page_view: false });
+    }
+
+    // Solo misurazione conversioni: niente pubblicità personalizzata, niente Analytics
+    function caricaGoogle() {
+      if (caricato) return;
+      caricato = true;
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+      caricaTag();
+      if (window.fxCaricaGTM) window.fxCaricaGTM();
+    }
+
+    function cancellaCookieGoogle() {
+      var host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var nome = c.split('=')[0].trim();
+        if (/^(_gcl_|_gac_)/.test(nome)) {
+          ['', 'domain=' + host + ';', 'domain=.' + host + ';'].forEach(function (d) {
+            document.cookie = nome + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; ' + d;
+          });
+        }
+      });
+    }
+
+    if (leggi() === 'si') caricaGoogle();
+
+    return {
+      scelta: leggi,
+      accetta: function () { salva('si'); caricaGoogle(); },
+      rifiuta: function () {
+        salva('no');
+        if (caricato) {
+          gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        }
+        cancellaCookieGoogle();
+      },
+      // Usata dai pulsanti WhatsApp e dalla conferma prenotazione. Senza consenso
+      // il tag non è caricato: l'evento resta nel browser e a Google non arriva nulla.
+      conversione: function (etichetta) {
+        if (!etichetta) return;
+        gtag('event', 'conversion', { send_to: ID_ADS + '/' + etichetta });
+      }
+    };
+  })();
+</script>
+<title>Neuroma di Morton: dolore tra le dita | Fisio Expert Roma</title>
+<meta name="description" content="Bruciore, scossa o formicolio tra terzo e quarto dito? Può essere un neuroma di Morton. Scopri perché succede, che scarpe usare e cosa aiuta davvero.">
+<link rel="canonical" href="https://fisioexpert.it/blog/neuroma-di-morton-dolore-avampiede.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Neuroma di Morton: dolore tra le dita | Fisio Expert Roma">
+<meta property="og:description" content="Bruciore, scossa o formicolio tra terzo e quarto dito? Può essere un neuroma di Morton. Scopri perché succede, che scarpe usare e cosa aiuta davvero.">
+<meta property="og:url" content="https://fisioexpert.it/blog/neuroma-di-morton-dolore-avampiede.html">
+<meta property="og:image" content="https://fisioexpert.it/logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalWebPage","name":"Neuroma di Morton: dolore tra le dita","url":"https://fisioexpert.it/blog/neuroma-di-morton-dolore-avampiede.html","datePublished":"2026-12-18","dateModified":"2026-12-18","inLanguage":"it-IT","author":{"@type":"Person","@id":"https://fisioexpert.it/chi-sono.html#gianmarco","name":"Gianmarco Molinari","jobTitle":"Fisioterapista Sportivo","url":"https://fisioexpert.it/chi-sono.html"},"publisher":{"@type":"Physiotherapy","@id":"https://fisioexpert.it/#studio","name":"Fisio Expert Roma","url":"https://fisioexpert.it/"},"mainEntity":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Il neuroma di Morton può passare da solo?","acceptedAnswer":{"@type":"Answer","text":"A volte i sintomi si riducono molto semplicemente cambiando scarpe e riducendo le attività che comprimono l'avampiede. Se però si continua a usare calzature strette o a caricare molto l'avampiede, il nervo tende a restare irritato. Per questo conviene intervenire presto su scarpe e carico invece di aspettare."}},{"@type":"Question","name":"Che scarpe usare con il neuroma di Morton?","acceptedAnswer":{"@type":"Answer","text":"Servono scarpe con punta larga e profonda, tacco basso e una suola sufficientemente strutturata. Meglio evitare tacchi alti e calzature a punta, e allentare i lacci sull'avampiede. Un supporto metatarsale posizionato dietro le teste dei metatarsi può aiutare, ma va messo nel punto giusto."}},{"@type":"Question","name":"Si può correre con il neuroma di Morton?","acceptedAnswer":{"@type":"Answer","text":"Spesso sì, riducendo temporaneamente volumi e intensità e usando scarpe con più spazio in punta. Se la corsa provoca bruciore o formicolio che aumenta durante l'allenamento o persiste dopo, conviene ridurre il carico e farsi valutare. Il ritorno ai volumi abituali va fatto in modo graduale."}},{"@type":"Question","name":"Il neuroma di Morton è un tumore?","acceptedAnswer":{"@type":"Answer","text":"No, nonostante il nome non è un tumore. È un ispessimento fibroso del nervo che passa tra le ossa dell'avampiede, causato da compressione e attrito ripetuti. Non diventa maligno, ma può dare un dolore fastidioso che merita di essere trattato."}}]}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#1a1a1a;--ink-soft:#4a4a4a;--ink-muted:#8a8a8a;--accent:#f47920;--accent-dark:#d4660e;--accent-light:rgba(244,121,32,0.08);--warm:#f8f4ef;--warm-dark:#ede8e0;--white:#ffffff;--border:rgba(26,26,26,0.1);--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'Montserrat',system-ui,sans-serif}
+  body{font-family:var(--sans);background:var(--warm);color:var(--ink);line-height:1.6}
+  nav{position:sticky;top:0;z-index:100;background:rgba(248,244,239,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 4rem;height:64px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:inline-flex;align-items:center;text-decoration:none}
+  .header-logo{height:36px;width:auto;display:block}
+  .logo-fallback{display:none;font-family:var(--mono);font-weight:700;font-size:1rem;color:var(--ink);letter-spacing:-0.01em}
+  .logo-fallback b{color:var(--accent);font-weight:inherit}
+  .nav-back{font-size:0.875rem;color:var(--accent);text-decoration:none;font-weight:500}
+  .nav-back:hover{text-decoration:underline}
+  .article-hero{background:var(--white);border-bottom:1px solid var(--border);padding:4rem 4rem 3rem}
+  .breadcrumb{font-size:0.8rem;color:var(--ink-muted);margin-bottom:1.5rem}
+  .breadcrumb a{color:var(--accent);text-decoration:none}
+  .article-category{display:inline-block;background:var(--accent);color:var(--white);font-size:0.7rem;font-weight:500;padding:4px 12px;border-radius:100px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1.25rem}
+  .article-hero h1{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;color:var(--ink);margin-bottom:1rem;max-width:700px}
+  .article-meta{font-size:0.82rem;color:var(--ink-muted)}
+  .article-meta span{margin-right:1.5rem}
+  .article-layout{display:grid;grid-template-columns:1fr 300px;gap:3rem;max-width:1100px;margin:0 auto;padding:3rem 4rem 5rem;align-items:start}
+  .article-body h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin:2.5rem 0 0.75rem;line-height:1.25}
+  .article-body h3{font-size:1.05rem;font-weight:500;color:var(--ink);margin:1.75rem 0 0.5rem}
+  .article-body p{font-size:1rem;color:var(--ink-soft);line-height:1.8;margin-bottom:1.25rem}
+  .article-body a{color:var(--accent);text-decoration:none}
+  .article-body a:hover{text-decoration:underline}
+  .article-body ul{margin:0.5rem 0 1.25rem;list-style:none;padding:0}
+  .article-body ul li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0 0.3rem 1.25rem;position:relative}
+  .article-body ul li::before{content:'';position:absolute;left:0;top:0.75rem;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .article-body ol{margin:0.5rem 0 1.25rem;padding-left:1.35rem}
+  .article-body ol li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0}
+  .article-body .highlight-box{background:var(--accent-light);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:1.5rem 0}
+  .article-body .highlight-box p{margin:0;color:var(--ink)}
+  .article-body strong{color:var(--ink);font-weight:500}
+  .article-body hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
+  .sidebar{position:sticky;top:80px}
+  .sidebar-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.25rem}
+  .sidebar-card h4{font-family:var(--serif);font-size:1.1rem;color:var(--ink);margin-bottom:0.75rem}
+  .sidebar-card p{font-size:0.875rem;color:var(--ink-muted);line-height:1.6;margin-bottom:1rem}
+  .sidebar-btn{display:block;background:var(--accent);color:var(--white);text-align:center;padding:12px;border-radius:100px;text-decoration:none;font-size:0.875rem;font-weight:500;transition:background 0.2s}
+  .sidebar-btn:hover{background:var(--accent-dark)}
+  .sidebar-btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--border);margin-top:0.5rem;display:flex;align-items:center;justify-content:center;gap:6px}
+  .sidebar-btn.ghost:hover{border-color:var(--accent);background:var(--accent-light)}
+  .toc-title{font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.75rem}
+  .toc a{display:block;font-size:0.85rem;color:var(--ink-soft);text-decoration:none;padding:0.3rem 0;border-left:2px solid var(--border);padding-left:0.75rem;transition:border-color 0.2s,color 0.2s}
+  .toc a:hover{border-color:var(--accent);color:var(--accent)}
+  .faq-section{margin-top:3rem}
+  .faq-section h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin-bottom:1.25rem}
+  .faq-item{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:0.75rem;background:var(--white)}
+  .faq-question{width:100%;text-align:left;background:none;border:none;padding:1.1rem 1.25rem;font-family:var(--sans);font-size:0.97rem;font-weight:500;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color 0.2s}
+  .faq-question:hover{color:var(--accent)}
+  .faq-icon{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:300;line-height:1;transition:transform 0.25s}
+  .faq-item.open .faq-icon{transform:rotate(45deg)}
+  .faq-answer{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.25s;padding:0 1.25rem}
+  .faq-item.open .faq-answer{max-height:400px;padding:0 1.25rem 1.25rem}
+  .faq-answer p{font-size:0.93rem;color:var(--ink-soft);line-height:1.75;margin:0}
+  .article-cta{background:var(--ink);color:var(--white);border-radius:16px;padding:2rem;margin-top:3rem;text-align:center}
+  .article-cta h3{color:var(--white);font-family:var(--serif);font-size:1.4rem;margin-bottom:0.5rem}
+  .article-cta p{font-size:0.9rem;color:rgba(255,255,255,0.7);margin-bottom:1.25rem;line-height:1.6}
+  .article-cta a{display:inline-block;background:var(--accent);color:var(--white);padding:13px 28px;border-radius:100px;text-decoration:none;font-weight:500;font-size:0.95rem;transition:background 0.2s}
+  .article-cta a:hover{background:var(--accent-dark)}
+  .disclaimer{max-width:1100px;margin:0 auto;padding:0 4rem 3rem;font-size:0.78rem;color:var(--ink-muted);line-height:1.7}
+  footer{background:var(--ink);color:rgba(255,255,255,0.5);padding:2.5rem 5rem;font-size:0.82rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+  .footer-logo{display:flex;align-items:center;gap:10px}
+  .footer-logo img{height:24px;width:auto;display:block;filter:invert(1);opacity:0.85}
+  .logo-fallback-footer{display:none;font-family:var(--mono);font-weight:700;font-size:0.95rem;color:rgba(255,255,255,0.8)}
+  .logo-fallback-footer b{color:var(--accent);font-weight:inherit}
+  footer a{color:rgba(255,255,255,0.5);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+  @media(max-width:900px){nav,.article-hero{padding-left:1.5rem;padding-right:1.5rem}.article-layout{grid-template-columns:1fr;padding:2rem 1.5rem;gap:2rem}.sidebar{position:static}.disclaimer{padding:0 1.5rem 2rem}footer{padding:2rem 1.5rem;flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://fisioexpert.it" class="logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert" class="header-logo"
+         onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline';">
+    <span id="logoFallback" class="logo-fallback">fisio<b>·</b>expert</span>
+  </a>
+  <a class="nav-back" href="/blog/">← Blog</a>
+</nav>
+
+<div class="article-hero">
+  <div class="breadcrumb"><a href="/">Home</a> &nbsp;/&nbsp; <a href="/blog/">Blog</a> &nbsp;/&nbsp; Piede</div>
+  <span class="article-category">Piede</span>
+  <h1>Neuroma di Morton: il dolore bruciante tra terzo e quarto dito del piede</h1>
+  <div class="article-meta"><span>Dicembre 2026</span><span>Lettura: 9 minuti</span><span>di <a href="/chi-sono.html" style="color:inherit;text-decoration:underline">Gianmarco Molinari</a>, fisioterapista</span></div>
+</div>
+
+<div class="article-layout">
+  <article class="article-body">
+<!-- CORPO:START -->
+    <div class="highlight-box in-breve"><p><strong>In breve.</strong> Il neuroma di Morton, chiamato anche metatarsalgia di Morton, è un ispessimento irritato del nervo che passa tra le ossa dell'avampiede, quasi sempre tra terzo e quarto dito. Provoca bruciore, scosse e formicolio che peggiorano con scarpe strette o tacchi e migliorano togliendo la scarpa. Nella maggior parte dei casi si parte da un trattamento conservativo: calzature più larghe, plantare con supporto metatarsale, gestione del carico e fisioterapia.</p></div>
+    <h2 id="cos-e-il-neuroma-di-morton-e-perche-brucia-tra-le-dita">Cos'è il neuroma di Morton e perché brucia tra le dita?</h2>
+    <p>Il neuroma di Morton è un ispessimento del nervo digitale plantare comune, il nervo che scorre sotto l'avampiede e si divide per dare sensibilità alle dita. <strong>Non è un tumore</strong>: nonostante il nome, si tratta di un tessuto nervoso irritato e fibroso, circondato da tessuto cicatriziale, che reagisce a compressioni e attriti ripetuti.</p>
+    <p>La sede tipica è il terzo spazio intermetatarsale, cioè tra la testa del terzo e del quarto metatarso. Più raramente interessa lo spazio tra secondo e terzo dito. Il nervo in questo punto passa in uno spazio stretto, sotto un legamento che collega le teste metatarsali; ogni volta che l'avampiede viene schiacciato lateralmente o caricato molto, il nervo viene pizzicato.</p>
+    <p>Il dolore ha le caratteristiche tipiche del dolore nervoso, ed è per questo che molte persone lo descrivono in modo simile:</p>
+    <ul>
+      <li>bruciore sotto l'avampiede che si irradia verso terzo e quarto dito</li>
+      <li>scossa elettrica o fitta improvvisa camminando</li>
+      <li>formicolio, intorpidimento o sensazione di dita &quot;addormentate&quot;</li>
+      <li>impressione di avere un sassolino o una piega della calza sotto il piede</li>
+      <li>sollievo immediato togliendo la scarpa e massaggiando la pianta</li>
+    </ul>
+    <p>Quest'ultimo dettaglio è molto indicativo: chi ha un neuroma di Morton spesso racconta di doversi fermare, sfilare la scarpa e strofinare il piede prima di riprendere a camminare.</p>
+    <h2 id="come-capisco-se-e-un-neuroma-di-morton-o-un-altro-dolore-all-avampiede">Come capisco se è un neuroma di Morton o un altro dolore all'avampiede?</h2>
+    <p>Da solo non puoi esserne certo, perché diversi problemi dell'avampiede danno sintomi simili. Il bruciore con formicolio localizzato tra due dita è un indizio forte, ma serve una valutazione clinica per escludere le altre cause.</p>
+    <p>Il termine metatarsalgia indica genericamente il dolore sotto le teste metatarsali, e il neuroma è solo una delle possibili cause. Le principali alternative sono:</p>
+    <ul>
+      <li><strong>sovraccarico delle teste metatarsali</strong>, con dolore più sordo e localizzato sull'osso, senza formicolio</li>
+      <li><strong>sinovite o lesione della placca plantare</strong> di un'articolazione delle dita, spesso al secondo dito, con gonfiore e talvolta dito che tende a deviare</li>
+      <li><strong>frattura da stress di un metatarso</strong>, frequente in chi ha aumentato rapidamente corsa o camminata, con dolore puntiforme sull'osso e gonfiore sul dorso del piede</li>
+      <li><strong>borsite intermetatarsale</strong>, che spesso convive con il neuroma</li>
+      <li><strong>problemi nervosi più a monte</strong>, come la compressione del nervo tibiale alla caviglia o una radicolopatia lombare, che danno formicolio più esteso</li>
+      <li><strong>neuropatia periferica</strong>, ad esempio legata al diabete, che di solito interessa entrambi i piedi in modo diffuso</li>
+    </ul>
+    <p>In valutazione si comprime l'avampiede lateralmente e si preme tra le teste metatarsali per riprodurre il dolore. A volte si avverte un piccolo scatto, noto come segno di Mulder. Se il quadro non è chiaro, il medico può richiedere un'ecografia o una risonanza magnetica. Va detto che <strong>non sempre la dimensione del neuroma all'esame corrisponde all'intensità dei sintomi</strong>: alcune persone hanno ispessimenti visibili senza dolore, altre sintomi importanti con immagini poco evidenti.</p>
+    <p>Se il formicolio parte dalla schiena o scende lungo tutta la gamba, il problema può essere altrove; ne parlo nell'articolo sulla <a href="/blog/sciatica-dolore-lungo-la-gamba.html">sciatica e il dolore lungo la gamba</a>. Se invece il dolore è concentrato sotto il tallone al mattino, è più probabile una <a href="/blog/fascite-plantare-dolore-tallone.html">fascite plantare</a>.</p>
+    <h2 id="perche-le-scarpe-strette-peggiorano-il-dolore">Perché le scarpe strette peggiorano il dolore?</h2>
+    <p>Perché comprimono l'avampiede dai lati e lo spingono in avanti, riducendo lo spazio in cui passa il nervo. Le scarpe a punta stretta e i tacchi sono i fattori più spesso associati al neuroma di Morton.</p>
+    <p>Con il tacco il peso del corpo si sposta in avanti sulle teste metatarsali e le dita vengono iperestese; questa posizione tende il nervo sotto il legamento intermetatarsale e lo comprime contro di esso. Se a questo si aggiunge una tomaia stretta, le teste dei metatarsi si avvicinano tra loro e il nervo resta schiacciato a ogni passo.</p>
+    <p>Per questo il problema è più frequente in chi indossa spesso calzature eleganti strette e in chi svolge attività con molto carico sull'avampiede: corsa, danza, tennis, padel, salti, lunghe ore in piedi. Anche scarpe da running troppo strette in punta o allacciate molto forte sull'avampiede possono contribuire. Altri fattori discussi sono la forma del piede, la rigidità della caviglia e del polpaccio e un aumento rapido dei carichi, ma il loro peso varia da persona a persona e non sempre è chiaro.</p>
+    <div class="highlight-box"><p>Il neuroma di Morton è prima di tutto un problema di spazio e di carico: dare più spazio all'avampiede e ridurre la pressione sulle teste metatarsali è la base di qualsiasi trattamento.</p></div>
+    <h3>Cosa fare subito</h3>
+    <p>Scegli scarpe con punta larga e profonda, tacco basso e suola che non sia troppo sottile o morbida. Allenta i lacci nella parte anteriore della scarpa. Un piccolo supporto metatarsale, cioè un rialzo morbido posizionato appena dietro le teste dei metatarsi e non sotto di esse, aiuta a separarle e a scaricare il nervo; la posizione corretta è fondamentale, perché un supporto messo nel punto sbagliato può peggiorare il dolore. Riduci temporaneamente le attività che scatenano i sintomi, senza fermarti del tutto se non serve.</p>
+    <h3>Cosa evitare</h3>
+    <p>Evita tacchi, scarpe a punta, calzature strette per lunghi periodi e salti o scatti sull'avampiede nelle fasi più irritabili. Non insistere con massaggi profondi e dolorosi proprio sul punto del neuroma: un tessuto nervoso irritato non migliora se viene schiacciato ancora di più.</p>
+    <h2 id="la-fisioterapia-funziona-per-il-neuroma-di-morton">La fisioterapia funziona per il neuroma di Morton?</h2>
+    <p>La fisioterapia è una parte utile del trattamento conservativo, soprattutto per gestire il carico, modificare le calzature e migliorare la funzione del piede. È giusto dire che <strong>le prove scientifiche sui singoli interventi fisioterapici sono ancora limitate</strong>, quindi il lavoro va adattato alla persona e verificato nel tempo, non applicato come un protocollo fisso.</p>
+    <p>In pratica il percorso combina più elementi. Il primo è l'educazione: capire quali scarpe, superfici e attività aumentano la compressione permette di ridurre gli stimoli irritanti nella vita di tutti i giorni. Il secondo è la gestione del carico: per chi corre o fa sport si rivedono volumi, intensità e tipo di allenamento, riducendo temporaneamente ciò che provoca i sintomi e reintroducendolo in modo graduale.</p>
+    <p>Poi c'è l'esercizio. Rinforzare i muscoli intrinseci del piede e il polpaccio, e migliorare la mobilità della caviglia e dell'alluce, può aiutare a distribuire meglio il carico sull'avampiede. Questi esercizi hanno senso soprattutto quando la valutazione mostra rigidità o debolezza; non sono una cura specifica del nervo, ma servono a rendere il piede più tollerante al carico.</p>
+    <p>La terapia manuale, con mobilizzazioni delle articolazioni dell'avampiede e del tessuto circostante, può ridurre il dolore nel breve periodo in alcune persone. Le tecniche di mobilizzazione neurale sono usate, ma la loro efficacia specifica nel neuroma di Morton è dibattuta. Nel mio lavoro valuto anche il ruolo della fascia nelle zone di piede, caviglia e gamba, sempre come parte di un percorso che resta centrato sul carico e sulle calzature.</p>
+    <h2 id="quanto-ci-vuole-a-stare-meglio-e-quando-si-pensa-all-intervento">Quanto ci vuole a stare meglio e quando si pensa all'intervento?</h2>
+    <p>Non esiste un tempo uguale per tutti. Con scarpe adeguate e un supporto metatarsale ben posizionato molte persone notano un miglioramento nell'arco di alcune settimane, mentre i quadri presenti da molto tempo possono richiedere qualche mese di trattamento conservativo.</p>
+    <p>I tempi dipendono da quanto è irritato il nervo, da quanto dura il problema, dalla possibilità di cambiare calzature e attività, e da eventuali altri disturbi dell'avampiede associati. Spesso il percorso non è lineare: ci sono giornate migliori e giornate peggiori, soprattutto dopo un evento con scarpe strette o una camminata lunga.</p>
+    <p>Se i sintomi restano importanti nonostante un trattamento conservativo fatto bene, il medico specialista può proporre altre opzioni. Le infiltrazioni, ad esempio con corticosteroidi, possono ridurre il dolore in alcuni casi; la loro durata d'effetto e la scelta del farmaco vanno valutate con il medico, che ne spiega anche i possibili effetti collaterali. Quando tutto il resto non basta si può considerare la chirurgia, con rimozione del tratto di nervo o decompressione tramite sezione del legamento intermetatarsale. È una scelta che spetta all'ortopedico, dopo aver valutato vantaggi e rischi, tra cui la possibile perdita di sensibilità tra le dita interessate.</p>
+    <h2 id="quando-preoccuparsi-e-quando-farsi-valutare">Quando preoccuparsi e quando farsi valutare?</h2>
+    <p>Rivolgiti subito al medico o al pronto soccorso se il dolore all'avampiede si accompagna a segnali che non sono tipici di un neuroma di Morton. In particolare:</p>
+    <p>Se il piede diventa improvvisamente rosso, caldo e gonfio, soprattutto con febbre, può trattarsi di un'infezione o di un'artrite acuta. Se hai il diabete e compaiono ferite, vesciche o cambiamenti di colore del piede, serve una visita medica tempestiva. Se il piede è freddo, pallido o violaceo, o se il dolore compare anche a riposo con crampi alla gamba camminando, va esclusa un'origine vascolare. Se dopo un trauma o un aumento brusco di corsa non riesci a caricare il peso o hai un dolore puntiforme sull'osso con gonfiore, può esserci una frattura. Se il formicolio si estende a tutto il piede, a entrambi i piedi o lungo la gamba, o se noti debolezza nel sollevare il piede o nel camminare sulle punte, il problema può essere neurologico. Mal di schiena con perdita di sensibilità nella zona genitale o disturbi nel controllo di vescica e intestino richiedono il pronto soccorso.</p>
+    <p>Al di fuori di queste situazioni, è utile farsi valutare quando il bruciore tra le dita dura da più di qualche settimana, quando ti costringe a togliere la scarpa durante la giornata, o quando ti impedisce di correre o fare sport come prima. Prima si interviene su calzature e carico, più è semplice evitare che il nervo diventi sempre più irritabile.</p>
+    <p>Nello studio Fisio Expert Roma, in Viale Pasteur 56 all'EUR, la prima visita dura 45 minuti. Si parte dal colloquio, per capire come e quando compare il dolore, che scarpe usi, che sport pratichi e come sono cambiati i tuoi carichi. Segue la valutazione funzionale del piede, della caviglia e dell'arto inferiore, con i test che aiutano a distinguere il neuroma da altri problemi dell'avampiede; se emergono segnali che richiedono esami o un parere medico, te lo dico chiaramente. Alla fine definiamo un piano di trattamento e ti lascio esercizi da fare a casa, insieme a indicazioni pratiche su calzature e attività.</p>
+    <p>Sono <a href="/chi-sono.html">Gianmarco Molinari</a>, fisioterapista sportivo iscritto all'albo FNOFI n. 2841 e in attività dal 2016, con un Master in Fisioterapia Sportiva all'Università di Pisa e formazione in Manipolazione Fasciale Stecco. Non serve la ricetta medica: se vuoi capire da dove viene il tuo dolore all'avampiede, puoi <a href="/booking.html">prenotare la tua valutazione</a>.</p>
+<!-- CORPO:END -->
+
+    <div class="faq-section">
+      <h2 id="faq">Domande frequenti</h2>
+<!-- FAQ:START -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Il neuroma di Morton può passare da solo?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>A volte i sintomi si riducono molto semplicemente cambiando scarpe e riducendo le attività che comprimono l'avampiede. Se però si continua a usare calzature strette o a caricare molto l'avampiede, il nervo tende a restare irritato. Per questo conviene intervenire presto su scarpe e carico invece di aspettare.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Che scarpe usare con il neuroma di Morton?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Servono scarpe con punta larga e profonda, tacco basso e una suola sufficientemente strutturata. Meglio evitare tacchi alti e calzature a punta, e allentare i lacci sull'avampiede. Un supporto metatarsale posizionato dietro le teste dei metatarsi può aiutare, ma va messo nel punto giusto.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Si può correre con il neuroma di Morton?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Spesso sì, riducendo temporaneamente volumi e intensità e usando scarpe con più spazio in punta. Se la corsa provoca bruciore o formicolio che aumenta durante l'allenamento o persiste dopo, conviene ridurre il carico e farsi valutare. Il ritorno ai volumi abituali va fatto in modo graduale.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Il neuroma di Morton è un tumore?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>No, nonostante il nome non è un tumore. È un ispessimento fibroso del nervo che passa tra le ossa dell'avampiede, causato da compressione e attrito ripetuti. Non diventa maligno, ma può dare un dolore fastidioso che merita di essere trattato.</p></div>
+      </div>
+<!-- FAQ:END -->
+    </div>
+
+    <div class="article-cta">
+      <h3>Hai bisogno di una valutazione?</h3>
+      <p>Prenota una prima visita: in 45 minuti capiamo da dove nasce il problema e costruiamo insieme un piano di trattamento su misura.</p>
+      <a href="/booking.html">Prenota la prima visita</a>
+    </div>
+  </article>
+
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <h4>Prenota una visita</h4>
+      <p>Prima valutazione completa con piano di trattamento personalizzato.</p>
+      <a href="/booking.html" class="sidebar-btn">Prenota ora</a>
+      <a href="https://wa.me/393282738164" class="sidebar-btn ghost" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+        Scrivici su WhatsApp
+      </a>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">In questo articolo</div>
+      <div class="toc">
+<!-- TOC:START -->
+        <a href="#cos-e-il-neuroma-di-morton-e-perche-brucia-tra-le-dita">Cos'è il neuroma di Morton e perché brucia tra le dita?</a>
+        <a href="#come-capisco-se-e-un-neuroma-di-morton-o-un-altro-dolore-all-avampiede">Come capisco se è un neuroma di Morton o un altro dolore all'avampiede?</a>
+        <a href="#perche-le-scarpe-strette-peggiorano-il-dolore">Perché le scarpe strette peggiorano il dolore?</a>
+        <a href="#la-fisioterapia-funziona-per-il-neuroma-di-morton">La fisioterapia funziona per il neuroma di Morton?</a>
+        <a href="#quanto-ci-vuole-a-stare-meglio-e-quando-si-pensa-all-intervento">Quanto ci vuole a stare meglio e quando si pensa all'intervento?</a>
+        <a href="#quando-preoccuparsi-e-quando-farsi-valutare">Quando preoccuparsi e quando farsi valutare?</a>
+        <a href="#faq">Domande frequenti</a>
+<!-- TOC:END -->
+      </div>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">Articoli correlati</div>
+      <div class="toc">
+<!-- CORRELATI:START -->
+        <a href="/blog/cefalea-cervicogenica-mal-di-testa-collo.html">Mal di testa che parte dal collo: cos'è la cefalea cervicogenica</a>
+        <a href="/blog/stretching-previene-infortuni.html">Lo stretching previene gli infortuni? Cosa dice uno studio su 26.610 persone</a>
+<!-- CORRELATI:END -->
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="disclaimer">
+  I contenuti di questo articolo hanno scopo informativo e divulgativo e non sostituiscono
+  la valutazione clinica di un professionista sanitario. In caso di dolore o sintomi
+  persistenti, rivolgiti a un fisioterapista o al tuo medico.
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert"
+         onerror="this.style.display='none'; document.getElementById('logoFallbackFooter').style.display='inline';">
+    <span id="logoFallbackFooter" class="logo-fallback-footer">fisio<b>·</b>expert</span>
+  </div>
+  <span>P.IVA 14315091000 &nbsp;·&nbsp; <a href="/privacy-policy.html">Privacy policy</a> &nbsp;·&nbsp; <a href="#" data-preferenze-cookie>Preferenze cookie</a> &nbsp;·&nbsp; Roma</span>
+</footer>
+
+<script>
+  function toggleFaq(btn){var item=btn.closest('.faq-item');var isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(el){el.classList.remove('open')});if(!isOpen)item.classList.add('open')}
+</script>
+<!-- Banner consenso cookie. Blocco identico su tutte le pagine pubbliche. -->
+<style>
+  .cc-banner {
+    position: fixed; right: 20px; bottom: 20px; z-index: 9999;
+    width: calc(100% - 40px); max-width: 380px;
+    background: #ffffff; border: 1px solid rgba(26,26,26,0.1); border-radius: 16px;
+    padding: 20px 22px; box-shadow: 0 12px 40px rgba(26,26,26,0.14);
+    font-family: 'DM Sans', system-ui, sans-serif; color: #1a1a1a; text-align: left;
+  }
+  .cc-banner[hidden] { display: none; }
+  .cc-titolo { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2; margin: 0 36px 6px 0; color: #1a1a1a; }
+  .cc-testo { font-size: 14px; line-height: 1.6; color: #4a4a4a; margin: 0; }
+  .cc-testo a { color: #d4660e; text-decoration: underline; }
+  .cc-chiudi {
+    position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
+    border: none; background: transparent; color: #8a8a8a; font-size: 24px; line-height: 1;
+    cursor: pointer; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .cc-chiudi:hover { background: #f8f4ef; color: #1a1a1a; }
+  .cc-pulsanti { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .cc-btn {
+    font-family: 'DM Sans', system-ui, sans-serif; font-size: 15px; font-weight: 500;
+    height: 46px; border: none; border-radius: 10px; color: #ffffff; cursor: pointer; transition: background 0.2s;
+  }
+  .cc-rifiuta { background: #1a1a1a; }
+  .cc-rifiuta:hover { background: #3a3a3a; }
+  .cc-accetta { background: #f47920; }
+  .cc-accetta:hover { background: #d4660e; }
+  .cc-btn:focus-visible, .cc-chiudi:focus-visible, .cc-testo a:focus-visible { outline: 2px solid #f47920; outline-offset: 2px; }
+  @media (max-width: 600px) {
+    .cc-banner {
+      right: 0; bottom: 0; left: 0; width: 100%; max-width: none;
+      border-radius: 16px 16px 0 0; border-width: 1px 0 0;
+      padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+    }
+    .cc-titolo { font-size: 19px; }
+    .cc-testo { font-size: 13.5px; }
+  }
+</style>
+<div class="cc-banner" id="ccBanner" role="dialog" aria-labelledby="ccTitolo" aria-describedby="ccTesto" hidden>
+  <button type="button" class="cc-chiudi" id="ccChiudi" aria-label="Chiudi e rifiuta">&times;</button>
+  <p class="cc-titolo" id="ccTitolo">Cookie e annunci</p>
+  <p class="cc-testo" id="ccTesto">Uso i cookie di Google Ads solo per capire se gli annunci portano prenotazioni. Si attivano solo se accetti: se rifiuti, il sito funziona uguale. Dettagli nella <a href="/privacy-policy.html#cookie">cookie policy</a>.</p>
+  <div class="cc-pulsanti">
+    <button type="button" class="cc-btn cc-rifiuta" id="ccRifiuta">Rifiuta</button>
+    <button type="button" class="cc-btn cc-accetta" id="ccAccetta">Accetta</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var banner = document.getElementById('ccBanner');
+    if (!banner || !window.fxCookie) return;
+    function mostra() { banner.hidden = false; }
+    function nascondi() { banner.hidden = true; }
+    document.getElementById('ccAccetta').addEventListener('click', function () { fxCookie.accetta(); nascondi(); });
+    document.getElementById('ccRifiuta').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    document.getElementById('ccChiudi').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    // Qualsiasi elemento con data-preferenze-cookie riapre il banner (link nel footer, pulsante in privacy)
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-preferenze-cookie]') : null;
+      if (el) { e.preventDefault(); mostra(); document.getElementById('ccAccetta').focus(); }
+    });
+    if (fxCookie.scelta() === null) mostra();
+  })();
+</script>
+
+</body>
+</html>

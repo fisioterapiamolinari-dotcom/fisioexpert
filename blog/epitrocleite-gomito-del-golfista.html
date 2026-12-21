@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Ads + consenso cookie (Consent Mode v2, modalità base).
+     Blocco identico su tutte le pagine pubbliche: il tag Google Ads (e Tag Manager, dove c'è) si carica SOLO dopo che il visitatore accetta. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
+
+  window.fxCookie = (function () {
+    var ID_ADS = 'AW-18400590631';
+    var CHIAVE = 'fx_consenso_cookie';
+    var DURATA_MS = 182 * 24 * 60 * 60 * 1000; // 6 mesi, poi il banner ricompare
+    var caricato = false;
+
+    function leggi() {
+      try {
+        var v = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
+        if (v && (v.scelta === 'si' || v.scelta === 'no') && (Date.now() - v.data) < DURATA_MS) return v.scelta;
+      } catch (e) {}
+      return null;
+    }
+
+    function salva(scelta) {
+      try { localStorage.setItem(CHIAVE, JSON.stringify({ scelta: scelta, data: Date.now() })); } catch (e) {}
+    }
+
+    // Modalità avanzata del Consent Mode: il tag di Google Ads si carica sempre,
+    // ma finché il visitatore non accetta lavora senza cookie (consenso 'denied')
+    // e invia a Google solo segnali anonimi, che servono a stimare le conversioni.
+    var tagCaricato = false;
+    function caricaTag() {
+      if (tagCaricato) return;
+      tagCaricato = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID_ADS;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', ID_ADS, { send_page_view: false });
+    }
+
+    // Solo misurazione conversioni: niente pubblicità personalizzata, niente Analytics
+    function caricaGoogle() {
+      if (caricato) return;
+      caricato = true;
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+      caricaTag();
+      if (window.fxCaricaGTM) window.fxCaricaGTM();
+    }
+
+    function cancellaCookieGoogle() {
+      var host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var nome = c.split('=')[0].trim();
+        if (/^(_gcl_|_gac_)/.test(nome)) {
+          ['', 'domain=' + host + ';', 'domain=.' + host + ';'].forEach(function (d) {
+            document.cookie = nome + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; ' + d;
+          });
+        }
+      });
+    }
+
+    if (leggi() === 'si') caricaGoogle();
+
+    return {
+      scelta: leggi,
+      accetta: function () { salva('si'); caricaGoogle(); },
+      rifiuta: function () {
+        salva('no');
+        if (caricato) {
+          gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        }
+        cancellaCookieGoogle();
+      },
+      // Usata dai pulsanti WhatsApp e dalla conferma prenotazione. Senza consenso
+      // il tag non è caricato: l'evento resta nel browser e a Google non arriva nulla.
+      conversione: function (etichetta) {
+        if (!etichetta) return;
+        gtag('event', 'conversion', { send_to: ID_ADS + '/' + etichetta });
+      }
+    };
+  })();
+</script>
+<title>Epitrocleite: gomito del golfista | Fisio Expert Roma</title>
+<meta name="description" content="Dolore all'interno del gomito quando stringi o fletti il polso? Può essere epitrocleite: cause in palestra, padel e lavoro, cosa fare e cosa evitare.">
+<link rel="canonical" href="https://fisioexpert.it/blog/epitrocleite-gomito-del-golfista.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Epitrocleite: gomito del golfista | Fisio Expert Roma">
+<meta property="og:description" content="Dolore all'interno del gomito quando stringi o fletti il polso? Può essere epitrocleite: cause in palestra, padel e lavoro, cosa fare e cosa evitare.">
+<meta property="og:url" content="https://fisioexpert.it/blog/epitrocleite-gomito-del-golfista.html">
+<meta property="og:image" content="https://fisioexpert.it/logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalWebPage","name":"Epitrocleite: gomito del golfista","url":"https://fisioexpert.it/blog/epitrocleite-gomito-del-golfista.html","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"it-IT","author":{"@type":"Person","@id":"https://fisioexpert.it/chi-sono.html#gianmarco","name":"Gianmarco Molinari","jobTitle":"Fisioterapista Sportivo","url":"https://fisioexpert.it/chi-sono.html"},"publisher":{"@type":"Physiotherapy","@id":"https://fisioexpert.it/#studio","name":"Fisio Expert Roma","url":"https://fisioexpert.it/"},"mainEntity":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Il gomito del golfista passa da solo?","acceptedAnswer":{"@type":"Answer","text":"A volte migliora riducendo l'attività che lo ha causato, ma spesso torna appena riprendi i carichi di prima. Il tendine ha bisogno di essere rinforzato in modo progressivo per tollerare di nuovo presa e flessione del polso. Un percorso di esercizi guidato riduce il rischio di ricadute."}},{"@type":"Question","name":"Posso continuare ad andare in palestra con l'epitrocleite?","acceptedAnswer":{"@type":"Answer","text":"Nella maggior parte dei casi sì, modificando gli esercizi. Conviene ridurre temporaneamente trazioni, curl con bilanciere dritto e lavori di presa pesanti, usando prese neutre e cinghie. Un dolore lieve che passa entro il giorno dopo è di solito accettabile; se peggiora il giorno successivo, il carico è eccessivo."}},{"@type":"Question","name":"Che differenza c'è tra gomito del golfista e gomito del tennista?","acceptedAnswer":{"@type":"Answer","text":"Il gomito del golfista colpisce i tendini flessori sul lato interno del gomito e fa male flettendo il polso e stringendo. Il gomito del tennista colpisce i tendini estensori sul lato esterno e fa male soprattutto estendendo il polso. Il meccanismo di sovraccarico e l'approccio con esercizi progressivi sono simili."}},{"@type":"Question","name":"Il formicolio al mignolo c'entra con il dolore interno al gomito?","acceptedAnswer":{"@type":"Answer","text":"Può essere collegato al nervo ulnare, che passa proprio dietro la sporgenza interna del gomito. Il formicolio a mignolo e anulare non è tipico della sola epitrocleite e va valutato da un professionista. Se è costante o si accompagna a perdita di forza nella mano, rivolgiti al medico senza aspettare."}}]}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#1a1a1a;--ink-soft:#4a4a4a;--ink-muted:#8a8a8a;--accent:#f47920;--accent-dark:#d4660e;--accent-light:rgba(244,121,32,0.08);--warm:#f8f4ef;--warm-dark:#ede8e0;--white:#ffffff;--border:rgba(26,26,26,0.1);--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'Montserrat',system-ui,sans-serif}
+  body{font-family:var(--sans);background:var(--warm);color:var(--ink);line-height:1.6}
+  nav{position:sticky;top:0;z-index:100;background:rgba(248,244,239,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 4rem;height:64px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:inline-flex;align-items:center;text-decoration:none}
+  .header-logo{height:36px;width:auto;display:block}
+  .logo-fallback{display:none;font-family:var(--mono);font-weight:700;font-size:1rem;color:var(--ink);letter-spacing:-0.01em}
+  .logo-fallback b{color:var(--accent);font-weight:inherit}
+  .nav-back{font-size:0.875rem;color:var(--accent);text-decoration:none;font-weight:500}
+  .nav-back:hover{text-decoration:underline}
+  .article-hero{background:var(--white);border-bottom:1px solid var(--border);padding:4rem 4rem 3rem}
+  .breadcrumb{font-size:0.8rem;color:var(--ink-muted);margin-bottom:1.5rem}
+  .breadcrumb a{color:var(--accent);text-decoration:none}
+  .article-category{display:inline-block;background:var(--accent);color:var(--white);font-size:0.7rem;font-weight:500;padding:4px 12px;border-radius:100px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1.25rem}
+  .article-hero h1{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;color:var(--ink);margin-bottom:1rem;max-width:700px}
+  .article-meta{font-size:0.82rem;color:var(--ink-muted)}
+  .article-meta span{margin-right:1.5rem}
+  .article-layout{display:grid;grid-template-columns:1fr 300px;gap:3rem;max-width:1100px;margin:0 auto;padding:3rem 4rem 5rem;align-items:start}
+  .article-body h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin:2.5rem 0 0.75rem;line-height:1.25}
+  .article-body h3{font-size:1.05rem;font-weight:500;color:var(--ink);margin:1.75rem 0 0.5rem}
+  .article-body p{font-size:1rem;color:var(--ink-soft);line-height:1.8;margin-bottom:1.25rem}
+  .article-body a{color:var(--accent);text-decoration:none}
+  .article-body a:hover{text-decoration:underline}
+  .article-body ul{margin:0.5rem 0 1.25rem;list-style:none;padding:0}
+  .article-body ul li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0 0.3rem 1.25rem;position:relative}
+  .article-body ul li::before{content:'';position:absolute;left:0;top:0.75rem;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .article-body ol{margin:0.5rem 0 1.25rem;padding-left:1.35rem}
+  .article-body ol li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0}
+  .article-body .highlight-box{background:var(--accent-light);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:1.5rem 0}
+  .article-body .highlight-box p{margin:0;color:var(--ink)}
+  .article-body strong{color:var(--ink);font-weight:500}
+  .article-body hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
+  .sidebar{position:sticky;top:80px}
+  .sidebar-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.25rem}
+  .sidebar-card h4{font-family:var(--serif);font-size:1.1rem;color:var(--ink);margin-bottom:0.75rem}
+  .sidebar-card p{font-size:0.875rem;color:var(--ink-muted);line-height:1.6;margin-bottom:1rem}
+  .sidebar-btn{display:block;background:var(--accent);color:var(--white);text-align:center;padding:12px;border-radius:100px;text-decoration:none;font-size:0.875rem;font-weight:500;transition:background 0.2s}
+  .sidebar-btn:hover{background:var(--accent-dark)}
+  .sidebar-btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--border);margin-top:0.5rem;display:flex;align-items:center;justify-content:center;gap:6px}
+  .sidebar-btn.ghost:hover{border-color:var(--accent);background:var(--accent-light)}
+  .toc-title{font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.75rem}
+  .toc a{display:block;font-size:0.85rem;color:var(--ink-soft);text-decoration:none;padding:0.3rem 0;border-left:2px solid var(--border);padding-left:0.75rem;transition:border-color 0.2s,color 0.2s}
+  .toc a:hover{border-color:var(--accent);color:var(--accent)}
+  .faq-section{margin-top:3rem}
+  .faq-section h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin-bottom:1.25rem}
+  .faq-item{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:0.75rem;background:var(--white)}
+  .faq-question{width:100%;text-align:left;background:none;border:none;padding:1.1rem 1.25rem;font-family:var(--sans);font-size:0.97rem;font-weight:500;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color 0.2s}
+  .faq-question:hover{color:var(--accent)}
+  .faq-icon{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:300;line-height:1;transition:transform 0.25s}
+  .faq-item.open .faq-icon{transform:rotate(45deg)}
+  .faq-answer{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.25s;padding:0 1.25rem}
+  .faq-item.open .faq-answer{max-height:400px;padding:0 1.25rem 1.25rem}
+  .faq-answer p{font-size:0.93rem;color:var(--ink-soft);line-height:1.75;margin:0}
+  .article-cta{background:var(--ink);color:var(--white);border-radius:16px;padding:2rem;margin-top:3rem;text-align:center}
+  .article-cta h3{color:var(--white);font-family:var(--serif);font-size:1.4rem;margin-bottom:0.5rem}
+  .article-cta p{font-size:0.9rem;color:rgba(255,255,255,0.7);margin-bottom:1.25rem;line-height:1.6}
+  .article-cta a{display:inline-block;background:var(--accent);color:var(--white);padding:13px 28px;border-radius:100px;text-decoration:none;font-weight:500;font-size:0.95rem;transition:background 0.2s}
+  .article-cta a:hover{background:var(--accent-dark)}
+  .disclaimer{max-width:1100px;margin:0 auto;padding:0 4rem 3rem;font-size:0.78rem;color:var(--ink-muted);line-height:1.7}
+  footer{background:var(--ink);color:rgba(255,255,255,0.5);padding:2.5rem 5rem;font-size:0.82rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+  .footer-logo{display:flex;align-items:center;gap:10px}
+  .footer-logo img{height:24px;width:auto;display:block;filter:invert(1);opacity:0.85}
+  .logo-fallback-footer{display:none;font-family:var(--mono);font-weight:700;font-size:0.95rem;color:rgba(255,255,255,0.8)}
+  .logo-fallback-footer b{color:var(--accent);font-weight:inherit}
+  footer a{color:rgba(255,255,255,0.5);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+  @media(max-width:900px){nav,.article-hero{padding-left:1.5rem;padding-right:1.5rem}.article-layout{grid-template-columns:1fr;padding:2rem 1.5rem;gap:2rem}.sidebar{position:static}.disclaimer{padding:0 1.5rem 2rem}footer{padding:2rem 1.5rem;flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://fisioexpert.it" class="logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert" class="header-logo"
+         onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline';">
+    <span id="logoFallback" class="logo-fallback">fisio<b>·</b>expert</span>
+  </a>
+  <a class="nav-back" href="/blog/">← Blog</a>
+</nav>
+
+<div class="article-hero">
+  <div class="breadcrumb"><a href="/">Home</a> &nbsp;/&nbsp; <a href="/blog/">Blog</a> &nbsp;/&nbsp; Gomito</div>
+  <span class="article-category">Gomito</span>
+  <h1>Gomito del golfista: perché fa male l'interno del gomito e cosa fare</h1>
+  <div class="article-meta"><span>Dicembre 2026</span><span>Lettura: 8 minuti</span><span>di <a href="/chi-sono.html" style="color:inherit;text-decoration:underline">Gianmarco Molinari</a>, fisioterapista</span></div>
+</div>
+
+<div class="article-layout">
+  <article class="article-body">
+<!-- CORPO:START -->
+    <div class="highlight-box in-breve"><p><strong>In breve.</strong> Il gomito del golfista, in termini medici epitrocleite o epicondilalgia mediale, è un sovraccarico dei tendini che si inseriscono sulla sporgenza ossea interna del gomito e servono a flettere il polso, ruotare l'avambraccio e stringere. Colpisce soprattutto chi fa presa ripetuta in palestra, a padel o nei lavori manuali. Si gestisce di solito senza intervento, con riduzione mirata del carico ed esercizi progressivi di rinforzo guidati dal fisioterapista.</p></div>
+    <h2 id="cos-e-il-gomito-del-golfista-e-dove-fa-male-esattamente">Cos'è il gomito del golfista e dove fa male esattamente?</h2>
+    <p>Il gomito del golfista è un dolore localizzato sul lato interno del gomito, sulla piccola sporgenza ossea che senti toccando il gomito dalla parte del mignolo, chiamata epitroclea o epicondilo mediale. Il nome medico è epitrocleite, anche se oggi si preferisce parlare di tendinopatia dei flessori-pronatori o epicondilalgia mediale.</p>
+    <p>Su quella sporgenza si attacca un tendine comune che raccoglie i muscoli che flettono il polso e le dita e che ruotano l'avambraccio verso il basso, come quando versi l'acqua da una bottiglia. Sono gli stessi muscoli che lavorano ogni volta che stringi qualcosa con forza.</p>
+    <p>Molti la chiamano ancora &quot;tendinite&quot;, ma il termine non è del tutto preciso. Nelle forme che durano da settimane o mesi l'infiammazione classica ha un ruolo limitato; prevale un tendine che ha cambiato struttura perché ha ricevuto più carico di quanto riuscisse a gestire. Per questo antinfiammatori e riposo assoluto spesso danno sollievo temporaneo ma non risolvono.</p>
+    <p>I sintomi tipici sono:</p>
+    <ul>
+      <li>dolore sul lato interno del gomito che può scendere lungo l'avambraccio;</li>
+      <li>fastidio quando stringi un oggetto, apri un barattolo, sollevi una borsa con il palmo verso l'alto o fletti il polso contro resistenza;</li>
+      <li>presa più debole o la sensazione che la mano &quot;molli&quot; sotto sforzo;</li>
+      <li>rigidità al mattino o dopo essere stato fermo, che migliora muovendoti.</li>
+    </ul>
+    <p>È il &quot;cugino&quot; sul lato opposto dell'<a href="/blog/epicondilite-gomito-del-tennista.html">epicondilite o gomito del tennista</a>, che colpisce invece i tendini estensori sul lato esterno. L'epitrocleite è meno frequente, ma il meccanismo è simile.</p>
+    <h2 id="perche-viene-anche-a-chi-non-ha-mai-giocato-a-golf">Perché viene anche a chi non ha mai giocato a golf?</h2>
+    <p>Perché il problema non è il golf, è la presa ripetuta sotto carico. Qualsiasi attività che ti fa stringere, flettere il polso e ruotare l'avambraccio molte volte, o con molta forza, può sovraccaricare il tendine.</p>
+    <p>Il tendine si adatta al carico in modo lento. Se aumenti in fretta volume, intensità o frequenza, il tessuto non fa in tempo ad adattarsi e diventa reattivo e doloroso. Più che un singolo gesto sbagliato, conta il picco di carico rispetto alle tue abitudini recenti.</p>
+    <h3>In palestra</h3>
+    <p>È frequente in chi fa trazioni alla sbarra, curl per i bicipiti con bilanciere dritto, rematori pesanti, stacchi senza cinghie o esercizi di presa a corpo libero. Un aumento rapido dei carichi, l'introduzione di molte trazioni in poche settimane o un programma con tanto lavoro di presa possono bastare.</p>
+    <h3>A padel e negli sport di racchetta</h3>
+    <p>Nel padel il polso lavora molto: colpi bassi in recupero, bandeja e vibora, volée giocate solo di polso e una presa troppo stretta sul manico aumentano la richiesta sui flessori. Spesso il dolore compare quando passi da una partita a settimana a tre o quattro, o dopo un torneo.</p>
+    <h3>Nei lavori manuali</h3>
+    <p>Muratori, idraulici, elettricisti, meccanici, giardinieri, ma anche chi usa a lungo cacciavite, martello, cesoie o mouse con il polso flesso. Il gesto ripetuto per ore, magari con attrezzi pesanti o vibranti, è uno scenario tipico. Possono contribuire anche fattori generali come sonno scarso, stress, fumo o alcune condizioni metaboliche, che rendono i tendini meno tolleranti al carico.</p>
+    <h2 id="come-capire-se-e-epitrocleite-o-qualcos-altro">Come capire se è epitrocleite o qualcos'altro?</h2>
+    <p>Il dolore interno al gomito non è sempre epitrocleite: alcune condizioni gli somigliano e vanno distinte con una valutazione. Il quadro tipico è un dolore preciso sull'epitroclea che aumenta flettendo il polso contro resistenza e stringendo.</p>
+    <p>Le alternative più comuni sono:</p>
+    <ul>
+      <li>irritazione del nervo ulnare, che passa proprio dietro l'epitroclea: dà formicolio o intorpidimento a mignolo e metà dell'anulare, spesso peggiore tenendo il gomito piegato a lungo, ad esempio al telefono o di notte;</li>
+      <li>sovraccarico del legamento collaterale mediale, tipico di chi lancia con forza (pallavolo, giavellotto, baseball) e fa male nella fase di caricamento del lancio;</li>
+      <li>dolore riferito dal collo, quando il fastidio si accompagna a dolore cervicale o scende lungo tutto il braccio;</li>
+      <li>problemi articolari del gomito, con blocchi, scatti o perdita di movimento.</li>
+    </ul>
+    <p>Epitrocleite e irritazione del nervo ulnare possono anche coesistere. Per questo l'autodiagnosi su internet ha limiti precisi: il test giusto lo fa un professionista che ti visita.</p>
+    <h2 id="quando-preoccuparsi-e-andare-subito-dal-medico">Quando preoccuparsi e andare subito dal medico?</h2>
+    <p>L'epitrocleite in sé non è un'urgenza, ma alcuni segnali indicano altro e richiedono una visita medica o il pronto soccorso. Non aspettare se hai:</p>
+    <p><strong>Dolore dopo una caduta o un trauma</strong>, con gonfiore rapido, deformità, ecchimosi estesa o impossibilità di piegare e stendere il gomito: va escluso un danno osseo o legamentoso.</p>
+    <p><strong>Uno schiocco netto durante un lancio o uno sforzo</strong>, seguito da dolore intenso e perdita di forza: può indicare una lesione del legamento o del tendine.</p>
+    <p><strong>Gomito caldo, arrossato e gonfio, magari con febbre</strong>: va esclusa un'infezione o un'artrite.</p>
+    <p><strong>Formicolio costante, perdita di sensibilità o debolezza progressiva della mano</strong>, ad esempio difficoltà a incrociare le dita o a tenere oggetti sottili, o muscoli della mano che sembrano assottigliarsi: possono indicare una sofferenza importante del nervo ulnare.</p>
+    <p><strong>Dolore al braccio, soprattutto il sinistro, insieme a oppressione al petto, affanno, sudorazione o nausea</strong>: chiama subito il 118.</p>
+    <p>Anche un dolore che peggiora nonostante settimane di gestione corretta, o che non cambia mai con riposo e movimento, merita un approfondimento medico ed eventualmente un esame strumentale.</p>
+    <h2 id="cosa-fare-e-cosa-evitare-se-hai-il-gomito-del-golfista">Cosa fare e cosa evitare se hai il gomito del golfista?</h2>
+    <p>La strategia che funziona meglio è ridurre il carico irritante senza fermarti del tutto, e poi ricostruire la capacità del tendine con esercizi progressivi. Il riposo assoluto toglie il dolore per qualche giorno, ma quando riprendi il tendine è ancora meno pronto di prima.</p>
+    <div class="highlight-box"><p>Il tendine non guarisce stando fermo: guarisce ricevendo il carico giusto, nel momento giusto, aumentato con gradualità.</p></div>
+    <h3>Cosa fare subito</h3>
+    <p>Riduci, senza eliminarli, i gesti che scatenano il dolore: in palestra sostituisci temporaneamente trazioni e curl con varianti a presa neutra, usa cinghie negli stacchi, abbassa carichi e serie di presa. A padel riduci le partite e allenta la presa sul manico. Al lavoro, dove puoi, alterna i compiti, usa attrezzi con impugnature più spesse e tieni il polso in posizione neutra.</p>
+    <p>Un riferimento pratico: durante e dopo l'attività un dolore lieve, che torna ai livelli di partenza entro il giorno dopo, è di solito accettabile. Se il giorno successivo stai peggio, hai esagerato.</p>
+    <h3>Cosa evitare</h3>
+    <p>Evita di stringere i denti continuando con lo stesso volume di prima, di allungare con forza i flessori del polso nella speranza di &quot;sciogliere&quot; il dolore e di affidarti solo a pomate e antinfiammatori. Lo stretching può dare una sensazione piacevole, ma da solo non cura un tendine sovraccaricato e non è uno strumento di prevenzione affidabile, come spieghiamo anche nell'articolo su <a href="/blog/stretching-previene-infortuni.html">stretching e infortuni</a>.</p>
+    <p>Le infiltrazioni di cortisone possono ridurre il dolore nel breve periodo, ma nelle tendinopatie del gomito ci sono dubbi sui risultati a lungo termine e sul rischio di ricadute; è una scelta da discutere con il medico. Anche fasce e tutori per l'avambraccio possono dare sollievo durante l'attività in alcune persone, ma le prove a loro favore sono limitate: sono un aiuto, non la cura.</p>
+    <h3>Come si lavora in fisioterapia</h3>
+    <p>Il cuore del trattamento è l'esercizio terapeutico. Di solito si parte con contrazioni isometriche, cioè tenute senza movimento, che spesso sono ben tollerate anche quando il tendine è irritato. Poi si passa a esercizi di flessione del polso e di pronazione dell'avambraccio con manubri o elastici, lenti e controllati, sia in salita sia in discesa, aumentando carico e velocità nel tempo. Infine si reintroducono presa, trazione e gesti specifici del tuo sport o del tuo lavoro.</p>
+    <p>Si lavora anche sul resto della catena: spalla, scapola e tronco. Se nel colpo a padel o nella trazione la spalla contribuisce poco, il polso e l'avambraccio compensano. La terapia manuale, inclusi approcci come la Manipolazione Fasciale Stecco, può essere un complemento utile per ridurre il dolore e facilitare l'esercizio, non un sostituto.</p>
+    <h3>Quanto ci vuole a guarire?</h3>
+    <p>I tempi sono molto variabili e dipendono da quanto è irritato il tendine, da da quanto tempo è presente il problema e da quanto riesci a gestire il carico. Le forme recenti possono migliorare in qualche settimana; quelle presenti da mesi richiedono spesso diversi mesi di lavoro costante. Il miglioramento di solito non è lineare: alti e bassi sono normali, conta la tendenza.</p>
+    <h2 id="quando-farsi-valutare-e-come-si-svolge-la-prima-visita">Quando farsi valutare e come si svolge la prima visita?</h2>
+    <p>È utile farti valutare se il dolore dura da più di due o tre settimane, se ti limita in palestra, a padel o al lavoro, o se sei già migliorato e poi ricaduto. Prima intervieni, più facile è modulare il carico senza doverti fermare.</p>
+    <p>Nello studio Fisio Expert di Viale Pasteur 56, a Roma EUR, la prima visita dura 45 minuti. Si parte dal colloquio: quando è iniziato il dolore, cosa lo peggiora, come sono cambiati allenamenti o lavoro nelle ultime settimane. Segue la valutazione funzionale del gomito, del polso, della spalla e del collo, con test di forza, di presa e di provocazione dei tendini, e il controllo del nervo ulnare per escludere le condizioni che somigliano all'epitrocleite. Se emergono segnali che richiedono un approfondimento medico, te lo diciamo chiaramente.</p>
+    <p>Alla fine ricevi un piano di trattamento con indicazioni concrete su come modulare palestra, padel o lavoro, e gli esercizi da fare a casa, spiegati e provati insieme. L'approccio si basa sull'esperienza clinica di <a href="/chi-sono.html">Gianmarco Molinari</a>, fisioterapista sportivo in attività dal 2016, con Master in Fisioterapia Sportiva all'Università di Pisa.</p>
+    <p>Non serve la ricetta medica: puoi <a href="/booking.html">prenotare la tua valutazione</a> direttamente online.</p>
+<!-- CORPO:END -->
+
+    <div class="faq-section">
+      <h2 id="faq">Domande frequenti</h2>
+<!-- FAQ:START -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Il gomito del golfista passa da solo?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>A volte migliora riducendo l'attività che lo ha causato, ma spesso torna appena riprendi i carichi di prima. Il tendine ha bisogno di essere rinforzato in modo progressivo per tollerare di nuovo presa e flessione del polso. Un percorso di esercizi guidato riduce il rischio di ricadute.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Posso continuare ad andare in palestra con l'epitrocleite?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Nella maggior parte dei casi sì, modificando gli esercizi. Conviene ridurre temporaneamente trazioni, curl con bilanciere dritto e lavori di presa pesanti, usando prese neutre e cinghie. Un dolore lieve che passa entro il giorno dopo è di solito accettabile; se peggiora il giorno successivo, il carico è eccessivo.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Che differenza c'è tra gomito del golfista e gomito del tennista?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Il gomito del golfista colpisce i tendini flessori sul lato interno del gomito e fa male flettendo il polso e stringendo. Il gomito del tennista colpisce i tendini estensori sul lato esterno e fa male soprattutto estendendo il polso. Il meccanismo di sovraccarico e l'approccio con esercizi progressivi sono simili.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Il formicolio al mignolo c'entra con il dolore interno al gomito?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Può essere collegato al nervo ulnare, che passa proprio dietro la sporgenza interna del gomito. Il formicolio a mignolo e anulare non è tipico della sola epitrocleite e va valutato da un professionista. Se è costante o si accompagna a perdita di forza nella mano, rivolgiti al medico senza aspettare.</p></div>
+      </div>
+<!-- FAQ:END -->
+    </div>
+
+    <div class="article-cta">
+      <h3>Hai bisogno di una valutazione?</h3>
+      <p>Prenota una prima visita: in 45 minuti capiamo da dove nasce il problema e costruiamo insieme un piano di trattamento su misura.</p>
+      <a href="/booking.html">Prenota la prima visita</a>
+    </div>
+  </article>
+
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <h4>Prenota una visita</h4>
+      <p>Prima valutazione completa con piano di trattamento personalizzato.</p>
+      <a href="/booking.html" class="sidebar-btn">Prenota ora</a>
+      <a href="https://wa.me/393282738164" class="sidebar-btn ghost" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+        Scrivici su WhatsApp
+      </a>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">In questo articolo</div>
+      <div class="toc">
+<!-- TOC:START -->
+        <a href="#cos-e-il-gomito-del-golfista-e-dove-fa-male-esattamente">Cos'è il gomito del golfista e dove fa male esattamente?</a>
+        <a href="#perche-viene-anche-a-chi-non-ha-mai-giocato-a-golf">Perché viene anche a chi non ha mai giocato a golf?</a>
+        <a href="#come-capire-se-e-epitrocleite-o-qualcos-altro">Come capire se è epitrocleite o qualcos'altro?</a>
+        <a href="#quando-preoccuparsi-e-andare-subito-dal-medico">Quando preoccuparsi e andare subito dal medico?</a>
+        <a href="#cosa-fare-e-cosa-evitare-se-hai-il-gomito-del-golfista">Cosa fare e cosa evitare se hai il gomito del golfista?</a>
+        <a href="#quando-farsi-valutare-e-come-si-svolge-la-prima-visita">Quando farsi valutare e come si svolge la prima visita?</a>
+        <a href="#faq">Domande frequenti</a>
+<!-- TOC:END -->
+      </div>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">Articoli correlati</div>
+      <div class="toc">
+<!-- CORRELATI:START -->
+        <a href="/blog/neuroma-di-morton-dolore-avampiede.html">Neuroma di Morton: il dolore bruciante tra terzo e quarto dito del piede</a>
+        <a href="/blog/cefalea-cervicogenica-mal-di-testa-collo.html">Mal di testa che parte dal collo: cos'è la cefalea cervicogenica</a>
+<!-- CORRELATI:END -->
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="disclaimer">
+  I contenuti di questo articolo hanno scopo informativo e divulgativo e non sostituiscono
+  la valutazione clinica di un professionista sanitario. In caso di dolore o sintomi
+  persistenti, rivolgiti a un fisioterapista o al tuo medico.
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert"
+         onerror="this.style.display='none'; document.getElementById('logoFallbackFooter').style.display='inline';">
+    <span id="logoFallbackFooter" class="logo-fallback-footer">fisio<b>·</b>expert</span>
+  </div>
+  <span>P.IVA 14315091000 &nbsp;·&nbsp; <a href="/privacy-policy.html">Privacy policy</a> &nbsp;·&nbsp; <a href="#" data-preferenze-cookie>Preferenze cookie</a> &nbsp;·&nbsp; Roma</span>
+</footer>
+
+<script>
+  function toggleFaq(btn){var item=btn.closest('.faq-item');var isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(el){el.classList.remove('open')});if(!isOpen)item.classList.add('open')}
+</script>
+<!-- Banner consenso cookie. Blocco identico su tutte le pagine pubbliche. -->
+<style>
+  .cc-banner {
+    position: fixed; right: 20px; bottom: 20px; z-index: 9999;
+    width: calc(100% - 40px); max-width: 380px;
+    background: #ffffff; border: 1px solid rgba(26,26,26,0.1); border-radius: 16px;
+    padding: 20px 22px; box-shadow: 0 12px 40px rgba(26,26,26,0.14);
+    font-family: 'DM Sans', system-ui, sans-serif; color: #1a1a1a; text-align: left;
+  }
+  .cc-banner[hidden] { display: none; }
+  .cc-titolo { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2; margin: 0 36px 6px 0; color: #1a1a1a; }
+  .cc-testo { font-size: 14px; line-height: 1.6; color: #4a4a4a; margin: 0; }
+  .cc-testo a { color: #d4660e; text-decoration: underline; }
+  .cc-chiudi {
+    position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
+    border: none; background: transparent; color: #8a8a8a; font-size: 24px; line-height: 1;
+    cursor: pointer; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .cc-chiudi:hover { background: #f8f4ef; color: #1a1a1a; }
+  .cc-pulsanti { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .cc-btn {
+    font-family: 'DM Sans', system-ui, sans-serif; font-size: 15px; font-weight: 500;
+    height: 46px; border: none; border-radius: 10px; color: #ffffff; cursor: pointer; transition: background 0.2s;
+  }
+  .cc-rifiuta { background: #1a1a1a; }
+  .cc-rifiuta:hover { background: #3a3a3a; }
+  .cc-accetta { background: #f47920; }
+  .cc-accetta:hover { background: #d4660e; }
+  .cc-btn:focus-visible, .cc-chiudi:focus-visible, .cc-testo a:focus-visible { outline: 2px solid #f47920; outline-offset: 2px; }
+  @media (max-width: 600px) {
+    .cc-banner {
+      right: 0; bottom: 0; left: 0; width: 100%; max-width: none;
+      border-radius: 16px 16px 0 0; border-width: 1px 0 0;
+      padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+    }
+    .cc-titolo { font-size: 19px; }
+    .cc-testo { font-size: 13.5px; }
+  }
+</style>
+<div class="cc-banner" id="ccBanner" role="dialog" aria-labelledby="ccTitolo" aria-describedby="ccTesto" hidden>
+  <button type="button" class="cc-chiudi" id="ccChiudi" aria-label="Chiudi e rifiuta">&times;</button>
+  <p class="cc-titolo" id="ccTitolo">Cookie e annunci</p>
+  <p class="cc-testo" id="ccTesto">Uso i cookie di Google Ads solo per capire se gli annunci portano prenotazioni. Si attivano solo se accetti: se rifiuti, il sito funziona uguale. Dettagli nella <a href="/privacy-policy.html#cookie">cookie policy</a>.</p>
+  <div class="cc-pulsanti">
+    <button type="button" class="cc-btn cc-rifiuta" id="ccRifiuta">Rifiuta</button>
+    <button type="button" class="cc-btn cc-accetta" id="ccAccetta">Accetta</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var banner = document.getElementById('ccBanner');
+    if (!banner || !window.fxCookie) return;
+    function mostra() { banner.hidden = false; }
+    function nascondi() { banner.hidden = true; }
+    document.getElementById('ccAccetta').addEventListener('click', function () { fxCookie.accetta(); nascondi(); });
+    document.getElementById('ccRifiuta').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    document.getElementById('ccChiudi').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    // Qualsiasi elemento con data-preferenze-cookie riapre il banner (link nel footer, pulsante in privacy)
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-preferenze-cookie]') : null;
+      if (el) { e.preventDefault(); mostra(); document.getElementById('ccAccetta').focus(); }
+    });
+    if (fxCookie.scelta() === null) mostra();
+  })();
+</script>
+
+</body>
+</html>

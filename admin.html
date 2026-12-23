@@ -112,6 +112,11 @@ textarea { resize:vertical; }
 .riga-tools { display:flex; gap:2px; }
 .riga-tools button { background:none; border:0; color:var(--ink-muted); font-size:16px; cursor:pointer; padding:6px 5px; }
 .riga-tools button:hover { color:var(--ink); }
+.righe-ed .giorno-piede { margin:6px 0 4px; }
+.backup { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+.backup span { font-size:14px; color:var(--ink-soft); }
+.backup.vecchio span { color:var(--rosso, #c0392b); font-weight:700; }
+.dolore-badge { font-size:13px; color:var(--ink-soft); }
 .ultimo { font-size:12px; color:var(--ink-muted); margin-top:3px; line-height:1.35; }
 .ultimo b { color:var(--green); font-weight:700; }
 .progressione { border-color:rgba(244,121,32,.45); }
@@ -308,6 +313,53 @@ async function esci() { await sb.auth.signOut(); location.replace('/login.html')
 // =====================================================================
 // PAZIENTI
 // =====================================================================
+// ---------------------------------------------------------------------
+// Backup: scarica tutte le tabelle in un file JSON sul computer
+// (le password dei pazienti non sono comprese: quelle restano solo in Supabase)
+// ---------------------------------------------------------------------
+const CHIAVE_BACKUP = 'fx_admin_ultimo_backup';
+const TABELLE_BACKUP = ['profili', 'esercizi', 'schede', 'scheda_esercizi', 'assegnazioni', 'sessioni', 'serie_registrate', 'consensi', 'commenti'];
+
+function rigaBackup() {
+  let ultimo = null; try { ultimo = localStorage.getItem(CHIAVE_BACKUP); } catch {}
+  const giorni = ultimo ? Math.floor((Date.now() - new Date(ultimo)) / 86400000) : null;
+  const vecchio = giorni == null || giorni >= 7;
+  const testo = giorni == null ? 'Nessun backup scaricato da questo computer'
+    : giorni === 0 ? 'Ultimo backup: oggi' : `Ultimo backup: ${giorni === 1 ? 'ieri' : giorni + ' giorni fa'}`;
+  return `<div class="card backup${vecchio ? ' vecchio' : ''}"><span>${testo}${vecchio ? ' · fanne uno' : ''}</span>
+    <button class="btn btn-sec btn-piccolo" onclick="scaricaBackup(this)">Scarica backup</button></div>`;
+}
+
+async function leggiTutto(tabella) {
+  const righe = [];
+  for (let da = 0; ; da += 1000) {
+    const { data, error } = await sb.from(tabella).select('*').order('id').range(da, da + 999);
+    if (error) throw Object.assign(error, { tabella });
+    righe.push(...data);
+    if (data.length < 1000) return righe;
+  }
+}
+
+async function scaricaBackup(btn) {
+  attesa(btn, true, 'Scarico…');
+  try {
+    const tabelle = {};
+    for (const t of TABELLE_BACKUP) tabelle[t] = await leggiTutto(t);
+    const file = { creato_il: new Date().toISOString(), progetto: 'fisioexpert-allenamenti', tabelle };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(file)], { type: 'application/json' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: `backup-allenamenti-${oggiRoma()}.json` });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    try { localStorage.setItem(CHIAVE_BACKUP, file.creato_il); } catch {}
+    const conta = TABELLE_BACKUP.reduce((n, t) => n + tabelle[t].length, 0);
+    toast(`Backup scaricato: ${conta} righe. Conservalo in un posto sicuro, contiene dati sanitari.`);
+    btn.closest('.backup').outerHTML = rigaBackup();
+  } catch (err) {
+    attesa(btn, false);
+    errore(err, 'Backup non riuscito' + (err.tabella ? ` (tabella ${err.tabella})` : ''));
+  }
+}
+
 async function vistaPazienti() {
   const [{ data: elenco, error }, { data: ultime }] = await Promise.all([
     sb.from('profili').select('*').eq('ruolo', 'paziente').order('creato_il', { ascending: false }),
@@ -321,6 +373,7 @@ async function vistaPazienti() {
   const inAttesa = elenco.filter(p => !p.attivo);
   let html = `<h1>Pazienti</h1>
     <p class="sotto">${elenco.length} ${elenco.length === 1 ? 'paziente registrato' : 'pazienti registrati'}${inAttesa.length ? ` · <b>${inAttesa.length} da attivare</b>` : ''}</p>
+    ${rigaBackup()}
     <input class="cerca" id="cercaPaz" placeholder="Cerca per nome, nome utente o email…" oninput="filtraPazienti()">
     <div id="elencoPaz"></div>`;
   $('pagina').innerHTML = html;
@@ -357,7 +410,7 @@ async function vistaPaziente(id) {
     sb.from('assegnazioni').select(`id, data_inizio, data_fine, stato, scheda_id,
         schede ( id, nome, scheda_esercizi ( id, giorno, ordine, sezione, serie, ripetizioni, rpe, carico, recupero, esercizi ( nome ) ) )`)
       .eq('paziente_id', id).order('data_inizio', { ascending: false }),
-    sb.from('sessioni').select(`id, giorno, data, completata, note, note_esercizi, assegnazione_id,
+    sb.from('sessioni').select(`*,
         serie_registrate ( scheda_esercizio_id, numero_serie, ripetizioni, carico_kg, rpe, scheda_esercizi ( ordine, esercizi ( nome ) ) )`)
       .eq('paziente_id', id).order('data', { ascending: false }).order('creato_il', { ascending: false }).limit(150)
   ]);
@@ -525,7 +578,7 @@ function storicoAdmin(sessioni, nomeRiga = {}, nomeScheda = {}) {
     return `
       <details class="sessione" data-assegnazione="${s.assegnazione_id}">
         <summary>
-          <span><b>${dataBreve(s.data)}</b> · Giorno ${s.giorno} · ${(s.serie_registrate || []).length} serie
+          <span><b>${dataBreve(s.data)}</b> · Giorno ${s.giorno} · ${(s.serie_registrate || []).length} serie${s.dolore != null ? ` · <span class="dolore-badge">dolore ${s.dolore}/10</span>` : ''}
             ${nomeScheda[s.assegnazione_id] ? `<span style="color:var(--ink-muted);font-size:13px;display:block">${esc(nomeScheda[s.assegnazione_id])}</span>` : ''}
             ${s.note || Object.values(s.note_esercizi || {}).some(Boolean) ? '<span class="nota-flag">· nota</span>' : ''}</span>
           ${s.completata ? '<span class="badge ok">Completato</span>' : '<span class="badge spento">Non finito</span>'}
@@ -554,6 +607,8 @@ function disegnaGrafici(sessioni) {
   });
 
   const grafici = [];
+  const dolore = sessioni.filter(s => s.completata && s.dolore != null).slice().reverse().map(s => ({ data: s.data, v: Number(s.dolore) }));
+  if (dolore.length >= 2) grafici.push({ nome: 'Dolore a fine allenamento', unita: '/10', valori: dolore, scala: [0, 10], dolore: true });
   serieEs.forEach((punti, nome) => {
     if (punti.length < 2) return;
     const usaKg = punti.some(p => p.kg > 0);
@@ -561,22 +616,23 @@ function disegnaGrafici(sessioni) {
     if (valori.length < 2) return;
     grafici.push({ nome, unita: usaKg ? 'kg' : 'rip', valori });
   });
-  if (!grafici.length) { $('grafici').innerHTML = `<div class="card vuoto">I grafici compaiono dopo almeno due allenamenti con lo stesso esercizio.</div>`; return; }
+  if (!grafici.length) { $('grafici').innerHTML = `<div class="card vuoto">I grafici compaiono dopo almeno due allenamenti con lo stesso esercizio (o con il dolore segnato).</div>`; return; }
 
   const L = 300, H = 110, sx = 8, dx = 8, su = 14, giu = 20;
   $('grafici').innerHTML = `<div class="grafici">${grafici.map((g, gi) => {
     const vs = g.valori.map(p => p.v);
-    let min = Math.min(...vs), max = Math.max(...vs);
+    let [min, max] = g.scala || [Math.min(...vs), Math.max(...vs)];
     if (min === max) { min = Math.max(0, min - 1); max = max + 1; }
     const x = i => sx + (L - sx - dx) * (g.valori.length === 1 ? 0.5 : i / (g.valori.length - 1));
     const y = v => su + (H - su - giu) * (1 - (v - min) / (max - min));
     const primo = g.valori[0].v, ultimo = g.valori[g.valori.length - 1].v;
     const diff = ultimo - primo;
+    const meglio = g.dolore ? diff < 0 : diff > 0;
     const percorso = g.valori.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
     return `
       <div class="grafico" data-g="${gi}">
         <div class="titolo">${esc(g.nome)}</div>
-        <div class="delta">${numero(primo)} → <b>${numero(ultimo)} ${g.unita}</b> ${diff ? `(${diff > 0 ? '+' : ''}${numero(diff)})` : ''} · ${g.valori.length} allenamenti</div>
+        <div class="delta">${numero(primo)} → <b>${numero(ultimo)}${g.unita.startsWith('/') ? '' : ' '}${g.unita}</b> ${diff ? `<span style="color:${meglio ? 'var(--green)' : 'var(--ink-soft)'}">(${diff > 0 ? '+' : ''}${numero(diff)})</span>` : ''} · ${g.valori.length} allenamenti</div>
         <svg viewBox="0 0 ${L} ${H}" role="img" aria-label="${esc(g.nome)}: da ${numero(primo)} a ${numero(ultimo)} ${g.unita}">
           <line class="asse" x1="${sx}" x2="${L - dx}" y1="${H - giu}" y2="${H - giu}"/>
           <path class="linea" d="${percorso}"/>
@@ -633,7 +689,7 @@ async function caricaRisultati(assegnazioneId) {
         profili ( nome, cognome ),
         schede ( nome, indicazioni, scheda_esercizi ( id, giorno, ordine, sezione, serie, ripetizioni, carico, rpe, recupero, note, esercizi ( nome ) ) )`)
       .eq('id', assegnazioneId).single(),
-    sb.from('sessioni').select(`id, giorno, data, completata, note, note_esercizi,
+    sb.from('sessioni').select(`*,
         serie_registrate ( scheda_esercizio_id, numero_serie, ripetizioni, carico_kg, rpe )`)
       .eq('assegnazione_id', assegnazioneId).order('data', { ascending: false }).order('creato_il', { ascending: false })
   ]);
@@ -728,6 +784,8 @@ function htmlPdf({ a, sessioni, commenti }) {
   });
 
   const completate = sessioni.filter(s => s.completata).length;
+  const conDolore = cronologiche.filter(s => s.dolore != null);
+  const blocco = conDolore.length ? `<div class="dol"><b>Dolore a fine allenamento (0-10)</b><br>${conDolore.map(s => `<span class="ch">${dataBreve(s.data)} · G${s.giorno}: <b>${s.dolore}</b></span>`).join(' ')}</div>` : '';
   return `<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8">
 <title>${esc(`Scheda ${paziente} - ${a.schede?.nome || ''}`)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -762,12 +820,15 @@ td.d small { font-size:7.5pt; }
 .gm { background:#ede8e0; border-radius:4px; padding:2px 6px; margin:2px 0; }
 .gm b { color:#d4660e; }
 .vuoto { color:#8a8a8a; font-size:9.5pt; }
+.dol { margin-bottom:10px; font-size:9.5pt; }
+.dol b { font-weight:700; }
 .piede { margin-top:16px; font-size:8pt; color:#8a8a8a; text-align:center; }
 </style></head><body>
 <div class="testa"><img src="${location.origin}/logo.png" alt="fisio·expert"><div class="info">Scheda e risultati<br>stampata il ${dataBreve(new Date().toISOString())}</div></div>
 <h1>${esc(a.schede?.nome)}</h1>
 <p class="sotto"><b>${esc(paziente)}</b> · dal ${dataBreve(a.data_inizio)}${a.data_fine ? ' al ' + dataBreve(a.data_fine) : ''} · ${completate} ${completate === 1 ? 'allenamento completato' : 'allenamenti completati'}</p>
 ${a.schede?.indicazioni ? `<div class="indic">${esc(a.schede.indicazioni)}</div>` : ''}
+${blocco}
 ${corpo}
 <div class="piede">FisioExpert · fisioexpert.it · Documento con dati sanitari: conservalo con cura</div>
 </body></html>`;
@@ -1321,8 +1382,9 @@ function disegnaAnteprima() {
   const nuovi = [...new Set(bozza.righe.map(r => r.nome.trim()).filter(n => n && !nomiLib.has(n.toLowerCase())))];
 
   let corpo = '', g = null;
+  const piede = giorno => `<div class="giorno-piede"><button type="button" class="link" onclick="aggiungiRiga(${giorno})">+ Aggiungi esercizio al Giorno ${giorno}</button></div>`;
   bozza.righe.forEach((r, i) => {
-    if (r.giorno !== g) { g = r.giorno; corpo += `<div class="giorno-testa">Giorno ${g} <button type="button" class="link" onclick="copiaGiorno(${g})">Copia questo giorno in…</button></div>`; }
+    if (r.giorno !== g) { if (g !== null) corpo += piede(g); g = r.giorno; corpo += `<div class="giorno-testa">Giorno ${g} <button type="button" class="link" onclick="copiaGiorno(${g})">Copia questo giorno in…</button></div>`; }
     corpo += `
       <div class="riga-es" data-i="${i}">
         <div class="l1">
@@ -1335,6 +1397,7 @@ function disegnaAnteprima() {
           <div class="riga-tools">
             <button type="button" title="Su" data-az="su">↑</button>
             <button type="button" title="Giù" data-az="giu">↓</button>
+            <button type="button" title="Inserisci un esercizio sotto" data-az="sotto">＋</button>
             <button type="button" title="Elimina" data-az="via">✕</button>
           </div>
         </div>
@@ -1348,6 +1411,7 @@ function disegnaAnteprima() {
       </div>`;
   });
 
+  corpo += piede(g);
   const giorni = new Set(bozza.righe.map(r => r.giorno)).size;
   $('anteprima').innerHTML = `
     <h2>Controlla e correggi</h2>
@@ -1358,7 +1422,7 @@ function disegnaAnteprima() {
     ${disegnaProgressione()}
     <div class="card">
       <div class="righe-ed" id="corpoRighe">${corpo}</div>
-      <button type="button" class="link" onclick="aggiungiRiga()">+ Aggiungi esercizio</button>
+      <button type="button" class="link" onclick="aggiungiGiorno()">+ Aggiungi un giorno</button>
     </div>
     ${nuovi.length ? `<div class="avviso avviso-info"><b>Esercizi nuovi</b> (verranno aggiunti alla libreria): ${nuovi.map(esc).join(', ')}.
       Se uno è già in libreria con un nome diverso, correggilo scegliendolo dal suggerimento.</div>` : ''}
@@ -1381,6 +1445,7 @@ function disegnaAnteprima() {
     const az = e.target.dataset.az; if (!az) return;
     const i = Number(e.target.closest('.riga-es').dataset.i);
     if (az === 'via') bozza.righe.splice(i, 1);
+    if (az === 'sotto') return inserisciRiga(i + 1, bozza.righe[i]);
     if (az === 'su' && i > 0 && bozza.righe[i - 1].giorno === bozza.righe[i].giorno) [bozza.righe[i - 1], bozza.righe[i]] = [bozza.righe[i], bozza.righe[i - 1]];
     if (az === 'giu' && i < bozza.righe.length - 1 && bozza.righe[i + 1].giorno === bozza.righe[i].giorno) [bozza.righe[i + 1], bozza.righe[i]] = [bozza.righe[i], bozza.righe[i + 1]];
     salvaBozza(); disegnaAnteprima();
@@ -1484,11 +1549,28 @@ function copiaGiorno(da) {
   toast(`Giorno ${da} copiato nel Giorno ${verso}. Ricordati di salvare.`);
 }
 
-function aggiungiRiga() {
-  const g = bozza.righe.length ? bozza.righe[bozza.righe.length - 1].giorno : 1;
-  const ultima = bozza.righe[bozza.righe.length - 1];
-  bozza.righe.push({ giorno: g, sezione: ultima?.sezione || '', nome: '', serie: 3, ripetizioni: '10', carico: '', rpe: '', recupero: '', indicazioni: '', note: '' });
+// Inserisce un esercizio vuoto nella posizione indicata, nello stesso giorno e sezione di "modello",
+// e porta il cursore sul nome
+function inserisciRiga(pos, modello) {
+  bozza.righe.splice(pos, 0, { giorno: modello?.giorno || 1, sezione: modello?.sezione || '', nome: '', serie: 3, ripetizioni: '10', carico: '', rpe: '', recupero: '', indicazioni: '', note: '' });
   salvaBozza(); disegnaAnteprima();
+  const campo = document.querySelector(`#corpoRighe .riga-es[data-i="${pos}"] input[data-c="nome"]`);
+  if (campo) { campo.scrollIntoView({ behavior: 'smooth', block: 'center' }); campo.focus({ preventScroll: true }); }
+}
+
+// In fondo al giorno indicato (o all'ultimo giorno)
+function aggiungiRiga(giorno) {
+  const g = giorno ?? (bozza.righe.length ? bozza.righe[bozza.righe.length - 1].giorno : 1);
+  let pos = -1;
+  bozza.righe.forEach((r, i) => { if (r.giorno === g) pos = i; });
+  if (pos < 0) return inserisciRiga(bozza.righe.length, { giorno: g });
+  inserisciRiga(pos + 1, bozza.righe[pos]);
+}
+
+function aggiungiGiorno() {
+  const g = bozza.righe.reduce((m, r) => Math.max(m, r.giorno), 0) + 1;
+  if (g > 7) return toast('Al massimo 7 giorni per scheda.');
+  inserisciRiga(bozza.righe.length, { giorno: g });
 }
 
 // ---------------------------------------------------------------------

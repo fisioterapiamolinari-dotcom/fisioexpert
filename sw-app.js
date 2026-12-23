@@ -11,7 +11,7 @@
 // Cambia VERSIONE solo se modifichi l'elenco dei file qui sotto.
 // =====================================================================
 
-const VERSIONE = 'fx-app-v1';
+const VERSIONE = 'fx-app-v2';
 
 const PAGINE = ['/login.html', '/app.html', '/allenamento.html', '/informativa-app.html'];
 const RISORSE = [

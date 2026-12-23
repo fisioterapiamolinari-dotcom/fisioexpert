@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f8f4ef">
+<meta name="theme-color" content="#0B0D10">
 <title>Allenamento | Fisio Expert</title>
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest-app.json">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Allenamenti">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -76,6 +76,15 @@ h1 { font-family:var(--serif); font-weight:400; font-size:32px; line-height:1.1;
 .nota-es { margin-top:12px; }
 .nota-es textarea { min-height:56px; font-size:16px; }
 .nota-es .etichetta { margin-bottom:6px; }
+
+/* Dolore a fine allenamento */
+.dolore-box { background:var(--white); border:1px solid var(--border); border-radius:16px; padding:16px 14px; margin-top:24px; }
+.dolore-box.scelto { border-color:rgba(46,158,91,.45); }
+.dolore-box h2 { font-family:var(--serif); font-weight:400; font-size:20px; line-height:1.2; margin:0 0 4px; }
+.dolore-box p { font-size:14px; color:var(--ink-soft); margin:0 0 12px; }
+.dolore-scelte { display:grid; grid-template-columns:repeat(11,minmax(0,1fr)); gap:4px; }
+.dolore-scelte button { height:42px; min-width:0; padding:0; border:1px solid var(--border); border-radius:9px; background:var(--white); font-family:var(--mono); font-weight:800; font-size:14px; color:var(--ink); cursor:pointer; }
+.dolore-scelte button.sel { background:var(--accent); border-color:var(--accent); color:var(--white); }
 
 /* RPE dell'esercizio */
 .rpe-box { margin-top:10px; border-top:1px solid var(--border); padding-top:12px; }
@@ -149,6 +158,71 @@ textarea:focus { border-color:var(--accent); }
 .avviso-info { background:var(--accent-light); border:1px solid rgba(244,121,32,0.3); }
 .avviso-errore { background:rgba(192,57,43,0.08); border:1px solid rgba(192,57,43,0.3); color:var(--rosso); }
 .caricamento { text-align:center; color:var(--ink-muted); padding:60px 0; }
+
+/* ===== Tema Carbon (scuro) ===== */
+:root {
+  --ink:#ECEEF1; --ink-soft:#C3C9D1; --ink-muted:#8A93A0;
+  --accent:#FF7A1A; --accent-light:rgba(255,122,26,.14); --accent-dark:#FF9A4D;
+  --warm:#0B0D10; --warm-dark:#1E232A; --white:#13161B; --fondo:#0B0D10;
+  --border:rgba(255,255,255,.08);
+  --green:#3DD68C; --green-light:rgba(61,214,140,.12); --rosso:#FF6B5E;
+  --serif:'Space Grotesk',system-ui,sans-serif;
+  --sans:'Inter',system-ui,sans-serif;
+  --mono:'Inter',system-ui,sans-serif;
+  color-scheme:dark;
+}
+body { -webkit-font-smoothing:antialiased; }
+h1, h2 { font-weight:600; letter-spacing:-.5px; }
+header { background:rgba(11,13,16,.92); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom-color:rgba(255,255,255,.06); }
+.header-logo { filter:invert(1) hue-rotate(180deg); }
+.card { border-radius:20px; }
+.btn { color:#0B0D10; border-radius:14px; }
+.btn:hover { background:#FF8F3F; }
+.btn-sec { background:transparent; color:var(--ink); border:1px solid rgba(255,255,255,.14); }
+.btn-sec:hover { background:var(--warm-dark); }
+input, textarea { background:var(--fondo); border-color:rgba(255,255,255,.1); color:var(--ink); }
+input::placeholder, textarea::placeholder { color:#5C6470; }
+.avviso-errore { background:rgba(255,107,94,.1); border-color:rgba(255,107,94,.35); }
+
+.prog { background:rgba(11,13,16,.94); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+.avanzamento { background:#1E232A; }
+.esercizio { border-radius:20px; }
+.serie-riga input { background:var(--fondo); }
+.serie-riga input::placeholder { color:#6B7480; }
+.spunta { background:var(--fondo); border-color:rgba(255,255,255,.16); }
+.serie-riga.fatta .spunta { color:#0B0D10; }
+.serie-riga.fatta input { background:var(--green-light); }
+.es-chiuso .ok { color:#0B0D10; }
+.timer { background:#1B1F25; color:var(--ink); border-top:1px solid rgba(255,255,255,.08); }
+.timer .testo { color:var(--ink-muted); }
+.timer button { color:var(--ink); border-color:rgba(255,255,255,.2); }
+.completato .icona { color:#0B0D10; }
+.riepilogo b { font-weight:700; }
+.dolore-scelte button { background:var(--fondo); border-color:rgba(255,255,255,.1); }
+.dolore-scelte button.sel { color:#0B0D10; }
+.dolore-box { border-radius:20px; }
+.dolore-box h2 { font-weight:600; }
+/* Manopola RPE */
+.rpe-box { margin-top:14px; border-top:1px solid var(--border); padding-top:14px; text-align:center; }
+.rpe-box.attesa { background:var(--accent-light); border:0; border-radius:16px; padding:14px 10px; }
+.rpe-testa { justify-content:center; flex-wrap:wrap; }
+.manopola { position:relative; width:220px; height:220px; margin:2px auto 0; touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none; outline:none; border-radius:50%; }
+.manopola:active { cursor:grabbing; }
+.manopola:focus-visible { box-shadow:0 0 0 3px var(--accent-light); }
+.manopola svg { position:absolute; inset:0; width:100%; height:100%; }
+.manopola .m-bg { fill:none; stroke:rgba(255,255,255,.08); stroke-width:6; stroke-linecap:round; }
+.manopola .m-obj { fill:none; stroke:rgba(255,122,26,.35); stroke-width:3; stroke-linecap:round; }
+.manopola .m-val { fill:none; stroke:var(--accent); stroke-width:6; stroke-linecap:round; }
+.manopola .m-t { stroke:rgba(255,255,255,.18); stroke-width:2; stroke-linecap:round; }
+.manopola .m-t.on { stroke:var(--accent); }
+.m-pomo { position:absolute; left:50%; top:50%; width:116px; height:116px; margin:-58px 0 0 -58px; border-radius:50%; background:#1B1F25; box-shadow:0 10px 30px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08); }
+.m-pomo i { position:absolute; left:50%; top:9px; width:4px; height:17px; margin-left:-2px; border-radius:2px; background:var(--accent); }
+.m-centro { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; }
+.m-centro b { font-family:var(--serif); font-size:38px; font-weight:600; line-height:1; }
+.m-centro span { font-size:11px; letter-spacing:1px; color:var(--ink-muted); }
+.m-desc { font-weight:600; font-size:15px; margin-top:2px; min-height:22px; }
+.m-btn { display:flex; justify-content:center; gap:12px; margin-top:10px; }
+.m-btn button { width:52px; height:44px; border-radius:12px; border:1px solid rgba(255,255,255,.14); background:transparent; color:var(--ink); font-size:20px; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -291,12 +365,24 @@ function vuota(s) {
 }
 
 // Invia una sessione: crea/aggiorna la sessione, scrive le serie fatte, toglie quelle annullate
+// Il dolore si manda solo se segnato; se il database non ha ancora la colonna si invia il resto
+async function scriviSessione(riga) {
+  let { error } = await sb.from('sessioni').upsert(riga, { onConflict: 'id' });
+  if (error && 'dolore' in riga && /dolore/i.test(error.message || '')) {
+    const { dolore, ...resto } = riga;
+    ({ error } = await sb.from('sessioni').upsert(resto, { onConflict: 'id' }));
+  }
+  return error;
+}
+
 async function inviaSessione(s) {
-  const { error: e1 } = await sb.from('sessioni').upsert({
+  const riga = {
     id: s.id, paziente_id: s.paziente_id, assegnazione_id: s.assegnazione_id,
     giorno: s.giorno, data: s.data, completata: s.completata,
     completata_il: s.completata_il || null, note: s.note || null, note_esercizi: s.note_esercizi || {}
-  }, { onConflict: 'id' });
+  };
+  if (s.dolore != null) riga.dolore = s.dolore;
+  const e1 = await scriviSessione(riga);
   if (e1) throw e1;
 
   const daScrivere = [];
@@ -429,7 +515,7 @@ async function trovaSessione(uid) {
   if (idRichiesto) {
     try {
       const { data } = await sb.from('sessioni')
-        .select('id, paziente_id, assegnazione_id, giorno, data, completata, completata_il, note, note_esercizi, serie_registrate ( scheda_esercizio_id, numero_serie, ripetizioni, carico_kg, rpe, fatta )')
+        .select('*, serie_registrate ( scheda_esercizio_id, numero_serie, ripetizioni, carico_kg, rpe, fatta )')
         .eq('id', idRichiesto).single();
       if (data && !data.completata) {
         const s = { ...data, serie: {} };
@@ -505,13 +591,26 @@ function disegna(nomeScheda) {
     html += `<section class="esercizio" id="es-${r.id}"></section>`;
   });
   html += `
-    <button class="btn" id="btnTermina" onclick="termina()" style="margin-top:24px">Termina allenamento</button>`;
+    <section class="dolore-box" id="doloreBox"></section>
+    <button class="btn" id="btnTermina" onclick="termina()" style="margin-top:16px">Termina allenamento</button>`;
   $('pagina').innerHTML = html;
+  disegnaDolore();
   const alto = document.querySelector('header').offsetHeight;
   $('prog').style.top = alto + 'px';
   document.documentElement.style.setProperty('--sopra', (alto + 70) + 'px');
   righe.forEach(disegnaEsercizio);
   aggiornaAvanzamento();
+}
+
+// Dolore durante l'allenamento, 0-10: facoltativo, toccare di nuovo lo stesso numero lo toglie
+function disegnaDolore() {
+  const v = sessione.dolore;
+  $('doloreBox').className = 'dolore-box' + (v != null ? ' scelto' : '');
+  $('doloreBox').innerHTML = `
+    <h2>Quanto dolore hai sentito oggi?</h2>
+    <p>0 = nessun dolore · 10 = il peggiore che puoi immaginare</p>
+    <div class="dolore-scelte">${Array.from({ length: 11 }, (_, n) =>
+      `<button type="button" data-dolore="${n}"${v === n ? ' class="sel"' : ''} aria-label="Dolore ${n} su 10">${n}</button>`).join('')}</div>`;
 }
 
 function completo(r) { return serieDi(r).every(x => x.fatta); }
@@ -612,12 +711,10 @@ function disegnaEsercizio(r) {
       </div>`;
   });
 
-  // RPE: una volta per esercizio, con i mezzi punti
+  // RPE: una volta per esercizio, con una manopola da girare (mezzi punti)
   const rpe = rpeDi(r);
   const obiettivo = intervalloRpe(r.rpe);
   const da = Math.min(6, obiettivo ? Math.floor(obiettivo[0]) : 6);
-  const valori = [];
-  for (let v = da; v <= 10; v += 0.5) valori.push(v);
   html += `
     <div class="azioni-serie">
       <button type="button" class="link" data-azione="aggiungi" data-riga="${r.id}">+ Aggiungi serie</button>
@@ -626,16 +723,14 @@ function disegnaEsercizio(r) {
     </div>
     <div class="rpe-box${tutte && rpe == null ? ' attesa' : ''}" id="rpe-${r.id}">
       <div class="rpe-testa">
-        <span class="etichetta">${tutte && rpe == null ? 'Quanto è stato faticoso?' : 'Fatica (RPE)'}</span>
+        <span class="etichetta">${tutte && rpe == null ? 'Gira la manopola: quanto è stato faticoso?' : 'Fatica (RPE)'}</span>
         ${obiettivo ? `<span class="obiettivo">Obiettivo ${esc(r.rpe)}</span>` : ''}
       </div>
-      <div class="rpe-scelte" style="grid-template-columns:repeat(${valori.length},minmax(0,1fr))">
-        ${valori.map(v => {
-          const cl = [v % 1 ? 'mezzo' : '', obiettivo && v >= obiettivo[0] && v <= obiettivo[1] ? 'target' : '', rpe === v ? 'sel' : ''].filter(Boolean).join(' ');
-          return `<button type="button" class="${cl}" data-rpe="${v}" data-riga="${r.id}" aria-label="RPE ${numero(v)}">${v % 1 ? numero(v) : v}</button>`;
-        }).join('')}
+      ${htmlManopola(r.id, rpe, da, obiettivo)}
+      <div class="m-btn">
+        <button type="button" data-rpe-passo="-0.5" data-riga="${r.id}" aria-label="Diminuisci RPE">−</button>
+        <button type="button" data-rpe-passo="0.5" data-riga="${r.id}" aria-label="Aumenta RPE">+</button>
       </div>
-      <div class="rpe-scala"><span>${da <= 6 ? '6 · facile' : da + ' · facile'}</span><span>8 · ne avevi 2</span><span>10 · al limite</span></div>
     </div>
     <div class="nota-es">
       <label class="etichetta" for="nota-${r.id}">La tua nota per Gianmarco</label>
@@ -643,6 +738,8 @@ function disegnaEsercizio(r) {
     </div>`;
 
   box.innerHTML = html;
+  const man = box.querySelector('.manopola');
+  if (man) aggiornaManopola(man, rpeDi(r));
 }
 
 function testoUltima(ultima, tempo = false) {
@@ -680,7 +777,7 @@ function vaiAlProssimo(r) {
   const i = righe.indexOf(r);
   const prossimo = righe.slice(i + 1).find(x => !completo(x)) || righe.find(x => !completo(x));
   setTimeout(() => {
-    const el = prossimo ? $('es-' + prossimo.id) : $('btnTermina');
+    const el = prossimo ? $('es-' + prossimo.id) : $('doloreBox');
     el?.scrollIntoView({ behavior: 'smooth', block: prossimo ? 'start' : 'center' });
   }, 60);
 }
@@ -719,8 +816,19 @@ document.addEventListener('click', e => {
     $('es-' + r.id).querySelector('.serie-riga:not(.fatta) [data-campo="carico_kg"]')?.focus();
     return;
   }
-  const btnRpe = e.target.closest('[data-rpe]');
-  if (btnRpe) return scegliRpe(trova(btnRpe.dataset.riga), Number(btnRpe.dataset.rpe));
+  const btnDolore = e.target.closest('[data-dolore]');
+  if (btnDolore) {
+    const n = Number(btnDolore.dataset.dolore);
+    sessione.dolore = sessione.dolore === n ? null : n;
+    if (navigator.vibrate) navigator.vibrate(15);
+    disegnaDolore(); return modificato();
+  }
+  const btnPasso = e.target.closest('[data-rpe-passo]');
+  if (btnPasso) {
+    const r = trova(btnPasso.dataset.riga), ob = intervalloRpe(r.rpe);
+    const base = rpeDi(r) ?? (ob ? ob[0] - Number(btnPasso.dataset.rpePasso) : 7.5 - Number(btnPasso.dataset.rpePasso));
+    return impostaRpe(r, base + Number(btnPasso.dataset.rpePasso), true);
+  }
 
   const azione = e.target.closest('[data-azione]');
   if (!azione) return;
@@ -732,6 +840,105 @@ document.addEventListener('click', e => {
 });
 
 // L'RPE vale per tutto l'esercizio: si scrive su tutte le serie. Toccare di nuovo lo stesso valore lo toglie.
+// ---------------------------------------------------------------------
+// Manopola RPE: da "da" (6 o meno) a 10, arco di 270°
+// ---------------------------------------------------------------------
+const DESC_RPE = { 6: 'Facile, potevi fare molto di più', 6.5: 'Facile', 7: 'Ne avevi ancora 3', 7.5: 'Tra 2 e 3 in riserva',
+  8: 'Ne avevi ancora 2', 8.5: 'Tra 1 e 2 in riserva', 9: 'Ne avevi ancora 1', 9.5: 'Quasi al limite', 10: 'Al limite, nessuna in più' };
+function descRpe(v) { return v == null ? 'Gira per scegliere' : DESC_RPE[v] || (v < 6 ? 'Molto facile' : ''); }
+function angoloRpe(v, da) { return -135 + 270 * (v - da) / (10 - da); }
+function arcoManopola(a0, a1, raggio) {
+  const p = a => [100 + raggio * Math.sin(a * Math.PI / 180), 100 - raggio * Math.cos(a * Math.PI / 180)];
+  const [x0, y0] = p(a0), [x1, y1] = p(a1);
+  return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${raggio} ${raggio} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+}
+function htmlManopola(id, v, da, obiettivo) {
+  const passi = []; for (let x = da; x <= 10; x += 0.5) passi.push(x);
+  const tacche = passi.map(x => {
+    const a = angoloRpe(x, da) * Math.PI / 180, r2 = x % 1 ? 71 : 76;
+    return `<line class="m-t" data-v="${x}" x1="${(100 + 62 * Math.sin(a)).toFixed(1)}" y1="${(100 - 62 * Math.cos(a)).toFixed(1)}" x2="${(100 + r2 * Math.sin(a)).toFixed(1)}" y2="${(100 - r2 * Math.cos(a)).toFixed(1)}"/>`;
+  }).join('');
+  const obj = obiettivo ? `<path class="m-obj" d="${arcoManopola(angoloRpe(Math.max(da, obiettivo[0] - (obiettivo[0] === obiettivo[1] ? 0.25 : 0)), da), angoloRpe(Math.min(10, obiettivo[1] + (obiettivo[0] === obiettivo[1] ? 0.25 : 0)), da) + 0.01, 97)}"/>` : '';
+  return `
+    <div class="manopola" data-man="${id}" data-da="${da}" role="slider" tabindex="0" aria-label="Fatica RPE"
+         aria-valuemin="${da}" aria-valuemax="10" aria-valuenow="${v ?? da}" aria-valuetext="${v == null ? 'non indicata' : numero(v) + ', ' + descRpe(v)}">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <path class="m-bg" d="${arcoManopola(-135, 135, 88)}"/>${obj}
+        <path class="m-val" d=""/>${tacche}
+      </svg>
+      <div class="m-pomo"><i></i></div>
+      <div class="m-centro"><b class="m-num"></b><span>RPE</span></div>
+    </div>
+    <div class="m-desc"></div>`;
+}
+// aggiorna la manopola senza ridisegnare l'esercizio (serve durante il trascinamento)
+function aggiornaManopola(m, v) {
+  const da = Number(m.dataset.da), a = v == null ? -135 : angoloRpe(v, da);
+  m.querySelector('.m-val').setAttribute('d', v == null ? '' : arcoManopola(-135, a + 0.01, 88));
+  m.querySelector('.m-pomo').style.transform = `rotate(${a}deg)`;
+  m.querySelector('.m-num').textContent = v == null ? '–' : numero(v);
+  m.querySelectorAll('.m-t').forEach(t => t.classList.toggle('on', v != null && Number(t.dataset.v) <= v));
+  m.nextElementSibling.textContent = descRpe(v);
+  m.setAttribute('aria-valuenow', v ?? da);
+  m.setAttribute('aria-valuetext', v == null ? 'non indicata' : numero(v) + ', ' + descRpe(v));
+  m.dataset.v = v ?? '';
+}
+
+let trascina = null, timerChiudi = null;
+function valoreDaPuntatore(m, e) {
+  const b = m.getBoundingClientRect(), da = Number(m.dataset.da);
+  let a = Math.atan2(e.clientX - (b.left + b.width / 2), (b.top + b.height / 2) - e.clientY) * 180 / Math.PI;
+  a = Math.max(-135, Math.min(135, a));
+  return Math.round((da + (a + 135) / 270 * (10 - da)) * 2) / 2;
+}
+function muoviManopola(e) {
+  const v = valoreDaPuntatore(trascina.m, e);
+  if (v === trascina.v) return;
+  trascina.v = v;
+  if (navigator.vibrate) navigator.vibrate(8);
+  aggiornaManopola(trascina.m, v);
+}
+document.addEventListener('pointerdown', e => {
+  const m = e.target.closest('.manopola'); if (!m) return;
+  e.preventDefault();
+  clearTimeout(timerChiudi);
+  m.setPointerCapture?.(e.pointerId);
+  trascina = { m, r: righe.find(x => x.id === m.dataset.man), v: m.dataset.v === '' ? null : Number(m.dataset.v) };
+  muoviManopola(e);
+});
+document.addEventListener('pointermove', e => { if (trascina) muoviManopola(e); });
+function finisciTrascina() {
+  if (!trascina) return;
+  const { r, v } = trascina; trascina = null;
+  if (v != null) impostaRpe(r, v);
+}
+document.addEventListener('pointerup', finisciTrascina);
+document.addEventListener('pointercancel', finisciTrascina);
+// da tastiera: frecce sulla manopola selezionata
+document.addEventListener('keydown', e => {
+  const m = e.target.closest?.('.manopola'); if (!m) return;
+  const passo = { ArrowUp: 0.5, ArrowRight: 0.5, ArrowDown: -0.5, ArrowLeft: -0.5 }[e.key]; if (!passo) return;
+  e.preventDefault();
+  const r = righe.find(x => x.id === m.dataset.man);
+  impostaRpe(r, (rpeDi(r) ?? Number(m.dataset.da)) + passo, true);
+});
+
+// Salva l'RPE su tutte le serie; se l'esercizio è finito si chiude poco dopo (così vedi il valore)
+function impostaRpe(r, v, tastiera = false) {
+  const el = $('rpe-' + r.id)?.querySelector('.manopola');
+  v = Math.max(Number(el?.dataset.da ?? 6), Math.min(10, Math.round(v * 2) / 2));
+  serieDi(r).forEach(x => { x.rpe = v; });
+  modificato();
+  if (el) aggiornaManopola(el, v);
+  const box = $('rpe-' + r.id);
+  if (box) { box.classList.remove('attesa'); box.querySelector('.etichetta').textContent = 'Fatica (RPE)'; }
+  clearTimeout(timerChiudi);
+  if (completo(r) && !tastiera) timerChiudi = setTimeout(() => {
+    if (trascina) return;
+    aperti.delete(r.id); disegnaEsercizio(r); vaiAlProssimo(r);
+  }, 1200);
+}
+
 function scegliRpe(r, v) {
   const nuovo = rpeDi(r) === v ? null : v;
   serieDi(r).forEach(x => { x.rpe = nuovo; });
@@ -807,7 +1014,15 @@ function fermaTimer() { clearInterval(intervallo); $('timer').classList.remove('
 // ---------------------------------------------------------------------
 // Fine allenamento
 // ---------------------------------------------------------------------
+let chiestoDolore = false;
 async function termina() {
+  // una volta sola: se il dolore non è segnato lo si ricorda, ma non è obbligatorio
+  if (sessione.dolore == null && !chiestoDolore) {
+    chiestoDolore = true;
+    $('doloreBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('doloreBox').querySelector('p').innerHTML = '<b>Segna il dolore prima di finire</b> (se preferisci non farlo, premi di nuovo Termina).<br>0 = nessun dolore · 10 = il peggiore che puoi immaginare';
+    return;
+  }
   const tot = righe.reduce((n, r) => n + serieDi(r).length, 0);
   const fatte = righe.reduce((n, r) => n + serieDi(r).filter(x => x.fatta).length, 0);
   if (fatte === 0 && !confirm('Non hai segnato nessuna serie. Terminare comunque?')) return;

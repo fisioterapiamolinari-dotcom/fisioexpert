@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://fisioexpert.it/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://fisioexpert.it/blog/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -29,6 +29,96 @@
     <loc>https://fisioexpert.it/policy-cancellazione.html</loc>
     <lastmod>2026-11-09</lastmod>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/strappo-polpaccio.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/frattura-da-stress-tibia.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/artrosi-ginocchio-esercizi.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/lesione-crociato-anteriore.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/sindrome-bandelletta-ileotibiale.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/tendinopatia-rotulea-ginocchio-del-saltatore.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/lesione-quadricipite-retto-femorale.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/sindrome-del-piriforme.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/stiramento-adduttori-calcio.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/artrosi-anca-esercizi.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/conflitto-femoro-acetabolare.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/dolore-sacroiliaco.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/dolore-tra-le-scapole.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/dolore-costale-intercostale.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/tendinite-de-quervain-pollice.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/lussazione-spalla-riabilitazione.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/tendinite-bicipite-spalla.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fisioexpert.it/blog/ernia-cervicale-dolore-braccio.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://fisioexpert.it/blog/riabilitazione-crociato-anteriore.html</loc>

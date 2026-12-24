@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Ads + consenso cookie (Consent Mode v2, modalità base).
+     Blocco identico su tutte le pagine pubbliche: il tag Google Ads (e Tag Manager, dove c'è) si carica SOLO dopo che il visitatore accetta. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
+
+  window.fxCookie = (function () {
+    var ID_ADS = 'AW-18400590631';
+    var CHIAVE = 'fx_consenso_cookie';
+    var DURATA_MS = 182 * 24 * 60 * 60 * 1000; // 6 mesi, poi il banner ricompare
+    var caricato = false;
+
+    function leggi() {
+      try {
+        var v = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
+        if (v && (v.scelta === 'si' || v.scelta === 'no') && (Date.now() - v.data) < DURATA_MS) return v.scelta;
+      } catch (e) {}
+      return null;
+    }
+
+    function salva(scelta) {
+      try { localStorage.setItem(CHIAVE, JSON.stringify({ scelta: scelta, data: Date.now() })); } catch (e) {}
+    }
+
+    // Modalità avanzata del Consent Mode: il tag di Google Ads si carica sempre,
+    // ma finché il visitatore non accetta lavora senza cookie (consenso 'denied')
+    // e invia a Google solo segnali anonimi, che servono a stimare le conversioni.
+    var tagCaricato = false;
+    function caricaTag() {
+      if (tagCaricato) return;
+      tagCaricato = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID_ADS;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', ID_ADS, { send_page_view: false });
+    }
+
+    // Solo misurazione conversioni: niente pubblicità personalizzata, niente Analytics
+    function caricaGoogle() {
+      if (caricato) return;
+      caricato = true;
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+      caricaTag();
+      if (window.fxCaricaGTM) window.fxCaricaGTM();
+    }
+
+    function cancellaCookieGoogle() {
+      var host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var nome = c.split('=')[0].trim();
+        if (/^(_gcl_|_gac_)/.test(nome)) {
+          ['', 'domain=' + host + ';', 'domain=.' + host + ';'].forEach(function (d) {
+            document.cookie = nome + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; ' + d;
+          });
+        }
+      });
+    }
+
+    if (leggi() === 'si') caricaGoogle();
+
+    return {
+      scelta: leggi,
+      accetta: function () { salva('si'); caricaGoogle(); },
+      rifiuta: function () {
+        salva('no');
+        if (caricato) {
+          gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        }
+        cancellaCookieGoogle();
+      },
+      // Usata dai pulsanti WhatsApp e dalla conferma prenotazione. Senza consenso
+      // il tag non è caricato: l'evento resta nel browser e a Google non arriva nulla.
+      conversione: function (etichetta) {
+        if (!etichetta) return;
+        gtag('event', 'conversion', { send_to: ID_ADS + '/' + etichetta });
+      }
+    };
+  })();
+</script>
+<title>Lesione del quadricipite: recupero | Fisio Expert Roma</title>
+<meta name="description" content="Una fitta davanti alla coscia calciando o partendo in scatto: come riconoscere una lesione del quadricipite, cosa fare nei primi giorni e il rientro.">
+<link rel="canonical" href="https://fisioexpert.it/blog/lesione-quadricipite-retto-femorale.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lesione del quadricipite: recupero | Fisio Expert Roma">
+<meta property="og:description" content="Una fitta davanti alla coscia calciando o partendo in scatto: come riconoscere una lesione del quadricipite, cosa fare nei primi giorni e il rientro.">
+<meta property="og:url" content="https://fisioexpert.it/blog/lesione-quadricipite-retto-femorale.html">
+<meta property="og:image" content="https://fisioexpert.it/logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalWebPage","name":"Lesione del quadricipite: recupero","url":"https://fisioexpert.it/blog/lesione-quadricipite-retto-femorale.html","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"it-IT","author":{"@type":"Person","@id":"https://fisioexpert.it/chi-sono.html#gianmarco","name":"Gianmarco Molinari","jobTitle":"Fisioterapista Sportivo","url":"https://fisioexpert.it/chi-sono.html"},"publisher":{"@type":"Physiotherapy","@id":"https://fisioexpert.it/#studio","name":"Fisio Expert Roma","url":"https://fisioexpert.it/"},"mainEntity":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto ci vuole per guarire da uno strappo al quadricipite?","acceptedAnswer":{"@type":"Answer","text":"Dipende da quante fibre sono coinvolte e se è interessato il tendine. Non c'è un tempo valido per tutti. Per il rientro contano le prove: scatto, frenata e tiro senza dolore."}},{"@type":"Question","name":"Posso andare in bicicletta con uno strappo alla coscia?","acceptedAnswer":{"@type":"Answer","text":"Spesso è una delle prime attività che si riprendono, con sella alta e poca resistenza. Va bene se il dolore resta basso mentre pedali e il giorno dopo non è aumentato."}},{"@type":"Question","name":"Posso fare stretching al quadricipite strappato?","acceptedAnswer":{"@type":"Answer","text":"Non nei primi giorni. Un allungamento leggero si può inserire più avanti, quando piegare il ginocchio non fa male. La parte più importante del recupero resta la forza."}},{"@type":"Question","name":"Serve l'intervento?","acceptedAnswer":{"@type":"Answer","text":"Nella maggior parte dei casi no. Si valuta con lo specialista per le rotture complete o i distacchi del tendine, soprattutto in chi fa sport intenso."}}]}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#1a1a1a;--ink-soft:#4a4a4a;--ink-muted:#8a8a8a;--accent:#f47920;--accent-dark:#d4660e;--accent-light:rgba(244,121,32,0.08);--warm:#f8f4ef;--warm-dark:#ede8e0;--white:#ffffff;--border:rgba(26,26,26,0.1);--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'Montserrat',system-ui,sans-serif}
+  body{font-family:var(--sans);background:var(--warm);color:var(--ink);line-height:1.6}
+  nav{position:sticky;top:0;z-index:100;background:rgba(248,244,239,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 4rem;height:64px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:inline-flex;align-items:center;text-decoration:none}
+  .header-logo{height:36px;width:auto;display:block}
+  .logo-fallback{display:none;font-family:var(--mono);font-weight:700;font-size:1rem;color:var(--ink);letter-spacing:-0.01em}
+  .logo-fallback b{color:var(--accent);font-weight:inherit}
+  .nav-back{font-size:0.875rem;color:var(--accent);text-decoration:none;font-weight:500}
+  .nav-back:hover{text-decoration:underline}
+  .article-hero{background:var(--white);border-bottom:1px solid var(--border);padding:4rem 4rem 3rem}
+  .breadcrumb{font-size:0.8rem;color:var(--ink-muted);margin-bottom:1.5rem}
+  .breadcrumb a{color:var(--accent);text-decoration:none}
+  .article-category{display:inline-block;background:var(--accent);color:var(--white);font-size:0.7rem;font-weight:500;padding:4px 12px;border-radius:100px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1.25rem}
+  .article-hero h1{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;color:var(--ink);margin-bottom:1rem;max-width:700px}
+  .article-meta{font-size:0.82rem;color:var(--ink-muted)}
+  .article-meta span{margin-right:1.5rem}
+  .article-layout{display:grid;grid-template-columns:1fr 300px;gap:3rem;max-width:1100px;margin:0 auto;padding:3rem 4rem 5rem;align-items:start}
+  .article-body h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin:2.5rem 0 0.75rem;line-height:1.25}
+  .article-body h3{font-size:1.05rem;font-weight:500;color:var(--ink);margin:1.75rem 0 0.5rem}
+  .article-body p{font-size:1rem;color:var(--ink-soft);line-height:1.8;margin-bottom:1.25rem}
+  .article-body a{color:var(--accent);text-decoration:none}
+  .article-body a:hover{text-decoration:underline}
+  .article-body ul{margin:0.5rem 0 1.25rem;list-style:none;padding:0}
+  .article-body ul li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0 0.3rem 1.25rem;position:relative}
+  .article-body ul li::before{content:'';position:absolute;left:0;top:0.75rem;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .article-body ol{margin:0.5rem 0 1.25rem;padding-left:1.35rem}
+  .article-body ol li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0}
+  .article-body .highlight-box{background:var(--accent-light);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:1.5rem 0}
+  .article-body .highlight-box p{margin:0;color:var(--ink)}
+  .article-body strong{color:var(--ink);font-weight:500}
+  .article-body hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
+  .sidebar{position:sticky;top:80px}
+  .sidebar-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.25rem}
+  .sidebar-card h4{font-family:var(--serif);font-size:1.1rem;color:var(--ink);margin-bottom:0.75rem}
+  .sidebar-card p{font-size:0.875rem;color:var(--ink-muted);line-height:1.6;margin-bottom:1rem}
+  .sidebar-btn{display:block;background:var(--accent);color:var(--white);text-align:center;padding:12px;border-radius:100px;text-decoration:none;font-size:0.875rem;font-weight:500;transition:background 0.2s}
+  .sidebar-btn:hover{background:var(--accent-dark)}
+  .sidebar-btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--border);margin-top:0.5rem;display:flex;align-items:center;justify-content:center;gap:6px}
+  .sidebar-btn.ghost:hover{border-color:var(--accent);background:var(--accent-light)}
+  .toc-title{font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.75rem}
+  .toc a{display:block;font-size:0.85rem;color:var(--ink-soft);text-decoration:none;padding:0.3rem 0;border-left:2px solid var(--border);padding-left:0.75rem;transition:border-color 0.2s,color 0.2s}
+  .toc a:hover{border-color:var(--accent);color:var(--accent)}
+  .faq-section{margin-top:3rem}
+  .faq-section h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin-bottom:1.25rem}
+  .faq-item{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:0.75rem;background:var(--white)}
+  .faq-question{width:100%;text-align:left;background:none;border:none;padding:1.1rem 1.25rem;font-family:var(--sans);font-size:0.97rem;font-weight:500;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color 0.2s}
+  .faq-question:hover{color:var(--accent)}
+  .faq-icon{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:300;line-height:1;transition:transform 0.25s}
+  .faq-item.open .faq-icon{transform:rotate(45deg)}
+  .faq-answer{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.25s;padding:0 1.25rem}
+  .faq-item.open .faq-answer{max-height:400px;padding:0 1.25rem 1.25rem}
+  .faq-answer p{font-size:0.93rem;color:var(--ink-soft);line-height:1.75;margin:0}
+  .article-cta{background:var(--ink);color:var(--white);border-radius:16px;padding:2rem;margin-top:3rem;text-align:center}
+  .article-cta h3{color:var(--white);font-family:var(--serif);font-size:1.4rem;margin-bottom:0.5rem}
+  .article-cta p{font-size:0.9rem;color:rgba(255,255,255,0.7);margin-bottom:1.25rem;line-height:1.6}
+  .article-cta a{display:inline-block;background:var(--accent);color:var(--white);padding:13px 28px;border-radius:100px;text-decoration:none;font-weight:500;font-size:0.95rem;transition:background 0.2s}
+  .article-cta a:hover{background:var(--accent-dark)}
+  .disclaimer{max-width:1100px;margin:0 auto;padding:0 4rem 3rem;font-size:0.78rem;color:var(--ink-muted);line-height:1.7}
+  footer{background:var(--ink);color:rgba(255,255,255,0.5);padding:2.5rem 5rem;font-size:0.82rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+  .footer-logo{display:flex;align-items:center;gap:10px}
+  .footer-logo img{height:24px;width:auto;display:block;filter:invert(1);opacity:0.85}
+  .logo-fallback-footer{display:none;font-family:var(--mono);font-weight:700;font-size:0.95rem;color:rgba(255,255,255,0.8)}
+  .logo-fallback-footer b{color:var(--accent);font-weight:inherit}
+  footer a{color:rgba(255,255,255,0.5);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+  @media(max-width:900px){nav,.article-hero{padding-left:1.5rem;padding-right:1.5rem}.article-layout{grid-template-columns:1fr;padding:2rem 1.5rem;gap:2rem}.sidebar{position:static}.disclaimer{padding:0 1.5rem 2rem}footer{padding:2rem 1.5rem;flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://fisioexpert.it" class="logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert" class="header-logo"
+         onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline';">
+    <span id="logoFallback" class="logo-fallback">fisio<b>·</b>expert</span>
+  </a>
+  <a class="nav-back" href="/blog/">← Blog</a>
+</nav>
+
+<div class="article-hero">
+  <div class="breadcrumb"><a href="/">Home</a> &nbsp;/&nbsp; <a href="/blog/">Blog</a> &nbsp;/&nbsp; Muscoli</div>
+  <span class="article-category">Muscoli</span>
+  <h1>Lesione del quadricipite: la fitta davanti alla coscia quando calci o scatti</h1>
+  <div class="article-meta"><span>Dicembre 2026</span><span>Lettura: 5 minuti</span><span>di <a href="/chi-sono.html" style="color:inherit;text-decoration:underline">Gianmarco Molinari</a>, fisioterapista</span></div>
+</div>
+
+<div class="article-layout">
+  <article class="article-body">
+<!-- CORPO:START -->
+    <div class="highlight-box in-breve"><p><strong>In breve.</strong> La lesione del quadricipite è la rottura di alcune fibre del muscolo davanti alla coscia, più spesso del retto femorale. Succede calciando o scattando e si sente come una fitta improvvisa. Le forme lievi si trattano con carico progressivo, senza chirurgia. Se vedi un avvallamento, non riesci a estendere il ginocchio o la coscia si gonfia molto, serve subito una visita medica.</p></div>
+    <p>Calci un pallone lungo e senti una fitta davanti alla coscia. Oppure succede nei primi metri di uno scatto, quando ancora non hai scaldato bene.</p>
+    <p>Il giorno dopo le scale sono il problema. Vediamo cosa è successo e come si riparte.</p>
+    <h2 id="che-cos-e-il-quadricipite-e-perche-si-lesiona">Che cos'è il quadricipite e perché si lesiona?</h2>
+    <p>Il quadricipite è il grande muscolo davanti alla coscia. È formato da quattro parti e serve a estendere il ginocchio.</p>
+    <p>Una di queste, il <strong>retto femorale</strong>, passa sopra due articolazioni: anca e ginocchio. Quando prepari un tiro, l'anca va indietro e il ginocchio si piega. Il muscolo è allungato al massimo e subito dopo deve contrarsi con forza.</p>
+    <p>In quel passaggio alcune fibre possono cedere. Per questo l'infortunio è tipico di calcio, calcetto e sprint.</p>
+    <h2 id="come-si-riconosce-una-lesione-del-quadricipite">Come si riconosce una lesione del quadricipite?</h2>
+    <p>Senti una fitta in un momento preciso, davanti alla coscia. Poi il dolore torna quando:</p>
+    <ul>
+      <li>calci o acceleri;</li>
+      <li>pieghi molto il ginocchio, per esempio portando il tallone al gluteo;</li>
+      <li>sollevi la gamba tesa;</li>
+      <li>sali le scale o ti alzi da una sedia bassa.</li>
+    </ul>
+    <p>Dopo qualche giorno può comparire un livido, anche più in basso rispetto al punto della lesione. È normale: il sangue scende.</p>
+    <h2 id="lesione-contrattura-o-botta">Lesione, contrattura o botta?</h2>
+    <ul>
+      <li><strong>Lesione:</strong> fitta improvvisa, durante un gesto tuo.</li>
+      <li><strong>Contrattura o sovraccarico:</strong> tensione che cresce, senza un momento preciso.</li>
+      <li><strong>Contusione:</strong> un colpo diretto, per esempio una ginocchiata.</li>
+    </ul>
+    <p>La contusione merita un'attenzione particolare. <strong>Dopo una botta forte non massaggiare e non scaldare la zona nei primi giorni.</strong> In alcuni casi, dentro il muscolo si può formare del tessuto osseo, una complicazione che si chiama miosite ossificante.</p>
+    <h2 id="cosa-fare-nei-primi-giorni">Cosa fare nei primi giorni?</h2>
+    <ul>
+      <li><strong>Fermati</strong> e non provare a &quot;scioglierla&quot; continuando a giocare.</li>
+      <li><strong>Comprimi</strong> con una fascia elastica, senza stringere troppo, e tieni la gamba sollevata quando riposi.</li>
+      <li><strong>Usa il ghiaccio</strong> se ti dà sollievo, per 10-15 minuti con un panno in mezzo.</li>
+      <li><strong>Cammina</strong> appena ci riesci senza zoppicare.</li>
+      <li><strong>Non tirare il muscolo</strong> portando il tallone al gluteo. È il gesto che molti provano subito, ed è quello che disturba di più la riparazione.</li>
+    </ul>
+    <div class="highlight-box"><p>Nei primi giorni proteggi. Poi carica, un po' alla volta. Saltare uno dei due passaggi è il modo più facile per ricominciare da capo.</p></div>
+    <h2 id="quali-esercizi-fare-per-recuperare-il-quadricipite">Quali esercizi fare per recuperare il quadricipite?</h2>
+    <p>Si comincia quando camminare è comodo. Un esempio di progressione, dalla fase iniziale a quella finale:</p>
+    <ul>
+      <li><strong>Isometric quad set o wall sit alto:</strong> contrai la coscia, poi appoggiati al muro con le ginocchia poco piegate. Per esempio: 3 serie da 30 secondi.</li>
+      <li><strong>Leg extension leggera:</strong> estendi il ginocchio e torna piano. Per esempio: 3 serie da 8 ripetizioni.</li>
+      <li><strong>Split squat:</strong> un piede avanti e uno dietro, scendi controllando. Per esempio: 3 serie da 8 ripetizioni per gamba.</li>
+      <li><strong>Reverse nordic:</strong> in ginocchio, porta il busto indietro tenendo l'anca dritta, di pochi gradi all'inizio. Per esempio: 3 serie da 8 ripetizioni, solo nella fase finale.</li>
+    </ul>
+    <p><strong>Serie e ripetizioni vanno decise caso per caso.</strong> Quelle che leggi qui sono solo un esempio: dipendono da quanto dolore hai, da quanto ti alleni e da cosa vuoi tornare a fare. Un fastidio fino a 3 su 10, che il giorno dopo è tornato come prima, di solito è accettabile. Dal 4 in su riduci il carico o l'ampiezza.</p>
+    <p>Poi si torna a correre: prima piano, poi veloce, poi con frenate. Il calcio arriva per ultimo, da passaggi corti a tiri pieni.</p>
+    <h2 id="quando-si-puo-tornare-a-giocare">Quando si può tornare a giocare?</h2>
+    <p>Quando il muscolo supera alcune prove senza dolore e senza paura:</p>
+    <ul>
+      <li>pieghi del tutto il ginocchio, come dall'altro lato;</li>
+      <li>la forza è vicina a quella dell'altra gamba;</li>
+      <li>fai scatti alla massima velocità;</li>
+      <li>calci forte, più volte, anche quando sei stanco;</li>
+      <li>hai completato alcuni allenamenti interi.</li>
+    </ul>
+    <p>I tempi cambiano molto. Una lesione piccola e una che coinvolge il tendine sono due storie diverse, e per questo non ti do un numero di settimane. Se ti sei già fatto male alla coscia, può esserti utile anche l'articolo sullo <a href="/blog/stiramento-ischiocrurali-sprint.html">stiramento dei flessori</a>.</p>
+    <h2 id="quando-preoccuparsi-per-un-dolore-alla-coscia">Quando preoccuparsi per un dolore alla coscia?</h2>
+    <p>Vai al pronto soccorso se:</p>
+    <ul>
+      <li>non riesci a estendere il ginocchio o a sollevare la gamba tesa;</li>
+      <li>senti un vuoto o un gradino nel muscolo;</li>
+      <li>dopo una botta la coscia diventa dura, sempre più dolorosa, o senti formicolio nel piede;</li>
+      <li>la gamba è gonfia, calda e dolente senza un trauma chiaro.</li>
+    </ul>
+    <p>Senti presto il medico se prendi farmaci anticoagulanti e compare un grosso livido, se hai febbre o se il dolore aumenta invece di calare dopo i primi giorni. Le rotture complete e i distacchi del tendine a volte richiedono un intervento, e conviene saperlo presto.</p>
+    <h2 id="quando-farti-valutare-dal-fisioterapista">Quando farti valutare dal fisioterapista?</h2>
+    <p>Nei primi giorni, anche se riesci a camminare. Una valutazione clinica, a volte con ecografia o risonanza, dice quanto è estesa la lesione e se riguarda il tendine.</p>
+    <p>Sono <a href="/chi-sono.html">Gianmarco Molinari</a>, fisioterapista sportivo, e lavoro in Viale Pasteur 56, a Roma EUR. Nella prima visita, che dura 45 minuti, controlliamo forza e movimento della coscia e programmiamo il ritorno a corsa, scatti e tiri con criteri chiari. Non serve la ricetta medica. Puoi <a href="/booking.html">prenotare qui la tua valutazione</a>.</p>
+    <h2 id="fonte">Fonte</h2>
+    <p>Lempainen L e altri. Management of anterior thigh injuries in soccer players: practical guide. BMC Sports Science, Medicine and Rehabilitation, 2022. <a href="https://doi.org/10.1186/s13102-022-00428-y">Leggi lo studio</a>.</p>
+    <p>È una guida pratica basata su una revisione della letteratura. La progressione di esercizi è un mio esempio.</p>
+<!-- CORPO:END -->
+
+    <div class="faq-section">
+      <h2 id="faq">Domande frequenti</h2>
+<!-- FAQ:START -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Quanto ci vuole per guarire da uno strappo al quadricipite?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Dipende da quante fibre sono coinvolte e se è interessato il tendine. Non c'è un tempo valido per tutti. Per il rientro contano le prove: scatto, frenata e tiro senza dolore.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Posso andare in bicicletta con uno strappo alla coscia?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Spesso è una delle prime attività che si riprendono, con sella alta e poca resistenza. Va bene se il dolore resta basso mentre pedali e il giorno dopo non è aumentato.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Posso fare stretching al quadricipite strappato?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Non nei primi giorni. Un allungamento leggero si può inserire più avanti, quando piegare il ginocchio non fa male. La parte più importante del recupero resta la forza.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Serve l'intervento?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Nella maggior parte dei casi no. Si valuta con lo specialista per le rotture complete o i distacchi del tendine, soprattutto in chi fa sport intenso.</p></div>
+      </div>
+<!-- FAQ:END -->
+    </div>
+
+    <div class="article-cta">
+      <h3>Hai bisogno di una valutazione?</h3>
+      <p>Prenota una prima visita: in 45 minuti capiamo da dove nasce il problema e costruiamo insieme un piano di trattamento su misura.</p>
+      <a href="/booking.html">Prenota la prima visita</a>
+    </div>
+  </article>
+
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <h4>Prenota una visita</h4>
+      <p>Prima valutazione completa con piano di trattamento personalizzato.</p>
+      <a href="/booking.html" class="sidebar-btn">Prenota ora</a>
+      <a href="https://wa.me/393282738164" class="sidebar-btn ghost" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+        Scrivici su WhatsApp
+      </a>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">In questo articolo</div>
+      <div class="toc">
+<!-- TOC:START -->
+        <a href="#che-cos-e-il-quadricipite-e-perche-si-lesiona">Che cos'è il quadricipite e perché si lesiona?</a>
+        <a href="#come-si-riconosce-una-lesione-del-quadricipite">Come si riconosce una lesione del quadricipite?</a>
+        <a href="#lesione-contrattura-o-botta">Lesione, contrattura o botta?</a>
+        <a href="#cosa-fare-nei-primi-giorni">Cosa fare nei primi giorni?</a>
+        <a href="#quali-esercizi-fare-per-recuperare-il-quadricipite">Quali esercizi fare per recuperare il quadricipite?</a>
+        <a href="#quando-si-puo-tornare-a-giocare">Quando si può tornare a giocare?</a>
+        <a href="#quando-preoccuparsi-per-un-dolore-alla-coscia">Quando preoccuparsi per un dolore alla coscia?</a>
+        <a href="#quando-farti-valutare-dal-fisioterapista">Quando farti valutare dal fisioterapista?</a>
+        <a href="#fonte">Fonte</a>
+        <a href="#faq">Domande frequenti</a>
+<!-- TOC:END -->
+      </div>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">Articoli correlati</div>
+      <div class="toc">
+<!-- CORRELATI:START -->
+        <a href="/blog/riabilitazione-crociato-anteriore.html">Riabilitazione del crociato anteriore: fasi, ritorno alla corsa e allo sport</a>
+        <a href="/blog/epitrocleite-gomito-del-golfista.html">Gomito del golfista: perché fa male l'interno del gomito e cosa fare</a>
+<!-- CORRELATI:END -->
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="disclaimer">
+  I contenuti di questo articolo hanno scopo informativo e divulgativo e non sostituiscono
+  la valutazione clinica di un professionista sanitario. In caso di dolore o sintomi
+  persistenti, rivolgiti a un fisioterapista o al tuo medico.
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert"
+         onerror="this.style.display='none'; document.getElementById('logoFallbackFooter').style.display='inline';">
+    <span id="logoFallbackFooter" class="logo-fallback-footer">fisio<b>·</b>expert</span>
+  </div>
+  <span>P.IVA 14315091000 &nbsp;·&nbsp; <a href="/privacy-policy.html">Privacy policy</a> &nbsp;·&nbsp; <a href="#" data-preferenze-cookie>Preferenze cookie</a> &nbsp;·&nbsp; Roma</span>
+</footer>
+
+<script>
+  function toggleFaq(btn){var item=btn.closest('.faq-item');var isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(el){el.classList.remove('open')});if(!isOpen)item.classList.add('open')}
+</script>
+<!-- Banner consenso cookie. Blocco identico su tutte le pagine pubbliche. -->
+<style>
+  .cc-banner {
+    position: fixed; right: 20px; bottom: 20px; z-index: 9999;
+    width: calc(100% - 40px); max-width: 380px;
+    background: #ffffff; border: 1px solid rgba(26,26,26,0.1); border-radius: 16px;
+    padding: 20px 22px; box-shadow: 0 12px 40px rgba(26,26,26,0.14);
+    font-family: 'DM Sans', system-ui, sans-serif; color: #1a1a1a; text-align: left;
+  }
+  .cc-banner[hidden] { display: none; }
+  .cc-titolo { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2; margin: 0 36px 6px 0; color: #1a1a1a; }
+  .cc-testo { font-size: 14px; line-height: 1.6; color: #4a4a4a; margin: 0; }
+  .cc-testo a { color: #d4660e; text-decoration: underline; }
+  .cc-chiudi {
+    position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
+    border: none; background: transparent; color: #8a8a8a; font-size: 24px; line-height: 1;
+    cursor: pointer; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .cc-chiudi:hover { background: #f8f4ef; color: #1a1a1a; }
+  .cc-pulsanti { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .cc-btn {
+    font-family: 'DM Sans', system-ui, sans-serif; font-size: 15px; font-weight: 500;
+    height: 46px; border: none; border-radius: 10px; color: #ffffff; cursor: pointer; transition: background 0.2s;
+  }
+  .cc-rifiuta { background: #1a1a1a; }
+  .cc-rifiuta:hover { background: #3a3a3a; }
+  .cc-accetta { background: #f47920; }
+  .cc-accetta:hover { background: #d4660e; }
+  .cc-btn:focus-visible, .cc-chiudi:focus-visible, .cc-testo a:focus-visible { outline: 2px solid #f47920; outline-offset: 2px; }
+  @media (max-width: 600px) {
+    .cc-banner {
+      right: 0; bottom: 0; left: 0; width: 100%; max-width: none;
+      border-radius: 16px 16px 0 0; border-width: 1px 0 0;
+      padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+    }
+    .cc-titolo { font-size: 19px; }
+    .cc-testo { font-size: 13.5px; }
+  }
+</style>
+<div class="cc-banner" id="ccBanner" role="dialog" aria-labelledby="ccTitolo" aria-describedby="ccTesto" hidden>
+  <button type="button" class="cc-chiudi" id="ccChiudi" aria-label="Chiudi e rifiuta">&times;</button>
+  <p class="cc-titolo" id="ccTitolo">Cookie e annunci</p>
+  <p class="cc-testo" id="ccTesto">Uso i cookie di Google Ads solo per capire se gli annunci portano prenotazioni. Si attivano solo se accetti: se rifiuti, il sito funziona uguale. Dettagli nella <a href="/privacy-policy.html#cookie">cookie policy</a>.</p>
+  <div class="cc-pulsanti">
+    <button type="button" class="cc-btn cc-rifiuta" id="ccRifiuta">Rifiuta</button>
+    <button type="button" class="cc-btn cc-accetta" id="ccAccetta">Accetta</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var banner = document.getElementById('ccBanner');
+    if (!banner || !window.fxCookie) return;
+    function mostra() { banner.hidden = false; }
+    function nascondi() { banner.hidden = true; }
+    document.getElementById('ccAccetta').addEventListener('click', function () { fxCookie.accetta(); nascondi(); });
+    document.getElementById('ccRifiuta').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    document.getElementById('ccChiudi').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    // Qualsiasi elemento con data-preferenze-cookie riapre il banner (link nel footer, pulsante in privacy)
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-preferenze-cookie]') : null;
+      if (el) { e.preventDefault(); mostra(); document.getElementById('ccAccetta').focus(); }
+    });
+    if (fxCookie.scelta() === null) mostra();
+  })();
+</script>
+
+</body>
+</html>

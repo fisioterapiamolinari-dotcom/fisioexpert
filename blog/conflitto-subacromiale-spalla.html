@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Ads + consenso cookie (Consent Mode v2, modalità base).
+     Blocco identico su tutte le pagine pubbliche: il tag Google Ads (e Tag Manager, dove c'è) si carica SOLO dopo che il visitatore accetta. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
+
+  window.fxCookie = (function () {
+    var ID_ADS = 'AW-18400590631';
+    var CHIAVE = 'fx_consenso_cookie';
+    var DURATA_MS = 182 * 24 * 60 * 60 * 1000; // 6 mesi, poi il banner ricompare
+    var caricato = false;
+
+    function leggi() {
+      try {
+        var v = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
+        if (v && (v.scelta === 'si' || v.scelta === 'no') && (Date.now() - v.data) < DURATA_MS) return v.scelta;
+      } catch (e) {}
+      return null;
+    }
+
+    function salva(scelta) {
+      try { localStorage.setItem(CHIAVE, JSON.stringify({ scelta: scelta, data: Date.now() })); } catch (e) {}
+    }
+
+    // Modalità avanzata del Consent Mode: il tag di Google Ads si carica sempre,
+    // ma finché il visitatore non accetta lavora senza cookie (consenso 'denied')
+    // e invia a Google solo segnali anonimi, che servono a stimare le conversioni.
+    var tagCaricato = false;
+    function caricaTag() {
+      if (tagCaricato) return;
+      tagCaricato = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID_ADS;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', ID_ADS, { send_page_view: false });
+    }
+
+    // Solo misurazione conversioni: niente pubblicità personalizzata, niente Analytics
+    function caricaGoogle() {
+      if (caricato) return;
+      caricato = true;
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+      caricaTag();
+      if (window.fxCaricaGTM) window.fxCaricaGTM();
+    }
+
+    function cancellaCookieGoogle() {
+      var host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var nome = c.split('=')[0].trim();
+        if (/^(_gcl_|_gac_)/.test(nome)) {
+          ['', 'domain=' + host + ';', 'domain=.' + host + ';'].forEach(function (d) {
+            document.cookie = nome + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; ' + d;
+          });
+        }
+      });
+    }
+
+    if (leggi() === 'si') caricaGoogle();
+
+    return {
+      scelta: leggi,
+      accetta: function () { salva('si'); caricaGoogle(); },
+      rifiuta: function () {
+        salva('no');
+        if (caricato) {
+          gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        }
+        cancellaCookieGoogle();
+      },
+      // Usata dai pulsanti WhatsApp e dalla conferma prenotazione. Senza consenso
+      // il tag non è caricato: l'evento resta nel browser e a Google non arriva nulla.
+      conversione: function (etichetta) {
+        if (!etichetta) return;
+        gtag('event', 'conversion', { send_to: ID_ADS + '/' + etichetta });
+      }
+    };
+  })();
+</script>
+<title>Conflitto subacromiale: sintomi ed esercizi | Fisio Expert Roma</title>
+<meta name="description" content="Conflitto subacromiale: perché la spalla fa male a metà movimento, perché non è solo questione di spazio stretto e quali esercizi aiutano davvero.">
+<link rel="canonical" href="https://fisioexpert.it/blog/conflitto-subacromiale-spalla.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Conflitto subacromiale: sintomi ed esercizi | Fisio Expert Roma">
+<meta property="og:description" content="Conflitto subacromiale: perché la spalla fa male a metà movimento, perché non è solo questione di spazio stretto e quali esercizi aiutano davvero.">
+<meta property="og:url" content="https://fisioexpert.it/blog/conflitto-subacromiale-spalla.html">
+<meta property="og:image" content="https://fisioexpert.it/logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalWebPage","name":"Conflitto subacromiale: sintomi ed esercizi","url":"https://fisioexpert.it/blog/conflitto-subacromiale-spalla.html","datePublished":"2026-12-25","dateModified":"2026-12-25","inLanguage":"it-IT","author":{"@type":"Person","@id":"https://fisioexpert.it/chi-sono.html#gianmarco","name":"Gianmarco Molinari","jobTitle":"Fisioterapista Sportivo","url":"https://fisioexpert.it/chi-sono.html"},"publisher":{"@type":"Physiotherapy","@id":"https://fisioexpert.it/#studio","name":"Fisio Expert Roma","url":"https://fisioexpert.it/"},"mainEntity":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Conflitto subacromiale e tendinite della spalla sono la stessa cosa?","acceptedAnswer":{"@type":"Answer","text":"Sono termini che spesso descrivono lo stesso quadro. Il conflitto subacromiale indica il dolore quando alzi il braccio, mentre tendinite o tendinopatia della cuffia indicano lo stato del tendine coinvolto. Oggi molti clinici usano l'espressione sindrome da dolore subacromiale per comprenderli entrambi."}},{"@type":"Question","name":"Con l'impingement alla spalla posso continuare ad andare in palestra?","acceptedAnswer":{"@type":"Answer","text":"In genere sì, modificando gli esercizi. Conviene ridurre per un periodo distensioni sopra la testa, alzate laterali pesanti e dip, mantenendo gli esercizi che non aumentano il dolore. Un fastidio lieve che il giorno dopo torna come prima è accettabile; un peggioramento il mattino seguente indica che il carico era eccessivo."}},{"@type":"Question","name":"Serve l'operazione per il conflitto subacromiale?","acceptedAnswer":{"@type":"Answer","text":"Nella maggior parte dei casi no. La decompressione chirurgica non ha mostrato vantaggi chiari rispetto all'esercizio per la maggior parte dei pazienti, e le linee guida indicano la fisioterapia come primo trattamento. L'intervento si valuta con l'ortopedico in casi selezionati, come lesioni importanti della cuffia o mancata risposta a un percorso conservativo adeguato."}},{"@type":"Question","name":"Le infiltrazioni di cortisone fanno guarire la spalla?","acceptedAnswer":{"@type":"Answer","text":"Possono ridurre il dolore nel breve periodo e rendere più facile fare gli esercizi. Da sole però non rinforzano il tendine né correggono il sovraccarico che ha causato il problema. La scelta di farle va presa con il medico, e funzionano meglio se inserite in un programma di esercizio progressivo."}}]}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#1a1a1a;--ink-soft:#4a4a4a;--ink-muted:#8a8a8a;--accent:#f47920;--accent-dark:#d4660e;--accent-light:rgba(244,121,32,0.08);--warm:#f8f4ef;--warm-dark:#ede8e0;--white:#ffffff;--border:rgba(26,26,26,0.1);--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'Montserrat',system-ui,sans-serif}
+  body{font-family:var(--sans);background:var(--warm);color:var(--ink);line-height:1.6}
+  nav{position:sticky;top:0;z-index:100;background:rgba(248,244,239,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 4rem;height:64px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:inline-flex;align-items:center;text-decoration:none}
+  .header-logo{height:36px;width:auto;display:block}
+  .logo-fallback{display:none;font-family:var(--mono);font-weight:700;font-size:1rem;color:var(--ink);letter-spacing:-0.01em}
+  .logo-fallback b{color:var(--accent);font-weight:inherit}
+  .nav-back{font-size:0.875rem;color:var(--accent);text-decoration:none;font-weight:500}
+  .nav-back:hover{text-decoration:underline}
+  .article-hero{background:var(--white);border-bottom:1px solid var(--border);padding:4rem 4rem 3rem}
+  .breadcrumb{font-size:0.8rem;color:var(--ink-muted);margin-bottom:1.5rem}
+  .breadcrumb a{color:var(--accent);text-decoration:none}
+  .article-category{display:inline-block;background:var(--accent);color:var(--white);font-size:0.7rem;font-weight:500;padding:4px 12px;border-radius:100px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1.25rem}
+  .article-hero h1{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;color:var(--ink);margin-bottom:1rem;max-width:700px}
+  .article-meta{font-size:0.82rem;color:var(--ink-muted)}
+  .article-meta span{margin-right:1.5rem}
+  .article-layout{display:grid;grid-template-columns:1fr 300px;gap:3rem;max-width:1100px;margin:0 auto;padding:3rem 4rem 5rem;align-items:start}
+  .article-body h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin:2.5rem 0 0.75rem;line-height:1.25}
+  .article-body h3{font-size:1.05rem;font-weight:500;color:var(--ink);margin:1.75rem 0 0.5rem}
+  .article-body p{font-size:1rem;color:var(--ink-soft);line-height:1.8;margin-bottom:1.25rem}
+  .article-body a{color:var(--accent);text-decoration:none}
+  .article-body a:hover{text-decoration:underline}
+  .article-body ul{margin:0.5rem 0 1.25rem;list-style:none;padding:0}
+  .article-body ul li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0 0.3rem 1.25rem;position:relative}
+  .article-body ul li::before{content:'';position:absolute;left:0;top:0.75rem;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .article-body ol{margin:0.5rem 0 1.25rem;padding-left:1.35rem}
+  .article-body ol li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0}
+  .article-body .highlight-box{background:var(--accent-light);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:1.5rem 0}
+  .article-body .highlight-box p{margin:0;color:var(--ink)}
+  .article-body strong{color:var(--ink);font-weight:500}
+  .article-body hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
+  .sidebar{position:sticky;top:80px}
+  .sidebar-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.25rem}
+  .sidebar-card h4{font-family:var(--serif);font-size:1.1rem;color:var(--ink);margin-bottom:0.75rem}
+  .sidebar-card p{font-size:0.875rem;color:var(--ink-muted);line-height:1.6;margin-bottom:1rem}
+  .sidebar-btn{display:block;background:var(--accent);color:var(--white);text-align:center;padding:12px;border-radius:100px;text-decoration:none;font-size:0.875rem;font-weight:500;transition:background 0.2s}
+  .sidebar-btn:hover{background:var(--accent-dark)}
+  .sidebar-btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--border);margin-top:0.5rem;display:flex;align-items:center;justify-content:center;gap:6px}
+  .sidebar-btn.ghost:hover{border-color:var(--accent);background:var(--accent-light)}
+  .toc-title{font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.75rem}
+  .toc a{display:block;font-size:0.85rem;color:var(--ink-soft);text-decoration:none;padding:0.3rem 0;border-left:2px solid var(--border);padding-left:0.75rem;transition:border-color 0.2s,color 0.2s}
+  .toc a:hover{border-color:var(--accent);color:var(--accent)}
+  .faq-section{margin-top:3rem}
+  .faq-section h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin-bottom:1.25rem}
+  .faq-item{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:0.75rem;background:var(--white)}
+  .faq-question{width:100%;text-align:left;background:none;border:none;padding:1.1rem 1.25rem;font-family:var(--sans);font-size:0.97rem;font-weight:500;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color 0.2s}
+  .faq-question:hover{color:var(--accent)}
+  .faq-icon{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:300;line-height:1;transition:transform 0.25s}
+  .faq-item.open .faq-icon{transform:rotate(45deg)}
+  .faq-answer{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.25s;padding:0 1.25rem}
+  .faq-item.open .faq-answer{max-height:400px;padding:0 1.25rem 1.25rem}
+  .faq-answer p{font-size:0.93rem;color:var(--ink-soft);line-height:1.75;margin:0}
+  .article-cta{background:var(--ink);color:var(--white);border-radius:16px;padding:2rem;margin-top:3rem;text-align:center}
+  .article-cta h3{color:var(--white);font-family:var(--serif);font-size:1.4rem;margin-bottom:0.5rem}
+  .article-cta p{font-size:0.9rem;color:rgba(255,255,255,0.7);margin-bottom:1.25rem;line-height:1.6}
+  .article-cta a{display:inline-block;background:var(--accent);color:var(--white);padding:13px 28px;border-radius:100px;text-decoration:none;font-weight:500;font-size:0.95rem;transition:background 0.2s}
+  .article-cta a:hover{background:var(--accent-dark)}
+  .disclaimer{max-width:1100px;margin:0 auto;padding:0 4rem 3rem;font-size:0.78rem;color:var(--ink-muted);line-height:1.7}
+  footer{background:var(--ink);color:rgba(255,255,255,0.5);padding:2.5rem 5rem;font-size:0.82rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+  .footer-logo{display:flex;align-items:center;gap:10px}
+  .footer-logo img{height:24px;width:auto;display:block;filter:invert(1);opacity:0.85}
+  .logo-fallback-footer{display:none;font-family:var(--mono);font-weight:700;font-size:0.95rem;color:rgba(255,255,255,0.8)}
+  .logo-fallback-footer b{color:var(--accent);font-weight:inherit}
+  footer a{color:rgba(255,255,255,0.5);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+  @media(max-width:900px){nav,.article-hero{padding-left:1.5rem;padding-right:1.5rem}.article-layout{grid-template-columns:1fr;padding:2rem 1.5rem;gap:2rem}.sidebar{position:static}.disclaimer{padding:0 1.5rem 2rem}footer{padding:2rem 1.5rem;flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://fisioexpert.it" class="logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert" class="header-logo"
+         onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline';">
+    <span id="logoFallback" class="logo-fallback">fisio<b>·</b>expert</span>
+  </a>
+  <a class="nav-back" href="/blog/">← Blog</a>
+</nav>
+
+<div class="article-hero">
+  <div class="breadcrumb"><a href="/">Home</a> &nbsp;/&nbsp; <a href="/blog/">Blog</a> &nbsp;/&nbsp; Spalla</div>
+  <span class="article-category">Spalla</span>
+  <h1>Conflitto subacromiale: perché la spalla fa male a metà movimento</h1>
+  <div class="article-meta"><span>Dicembre 2026</span><span>Lettura: 10 minuti</span><span>di <a href="/chi-sono.html" style="color:inherit;text-decoration:underline">Gianmarco Molinari</a>, fisioterapista</span></div>
+</div>
+
+<div class="article-layout">
+  <article class="article-body">
+<!-- CORPO:START -->
+    <div class="highlight-box in-breve"><p><strong>In breve.</strong> Il conflitto subacromiale (impingement di spalla, oggi spesso chiamato sindrome da dolore subacromiale) dà dolore quando alzi il braccio di lato o in avanti, soprattutto a metà del movimento: è il cosiddetto arco doloroso. Non dipende solo da uno spazio stretto sotto l'acromion, ma da tendini della cuffia dei rotatori irritati e sovraccaricati. Il trattamento di prima scelta è la fisioterapia con esercizi progressivi di rinforzo e gestione del carico.</p></div>
+    <h2 id="cos-e-il-conflitto-subacromiale-e-perche-fa-male-proprio-a-meta-movimento">Cos'è il conflitto subacromiale e perché fa male proprio a metà movimento?</h2>
+    <p>Il conflitto subacromiale è un dolore nella parte alta ed esterna della spalla che compare quando alzi il braccio, in particolare in una fascia centrale del movimento, più o meno tra l'altezza della vita e poco sopra la spalla. Sotto e sopra quella zona il braccio si muove meglio: per questo si parla di <strong>arco doloroso</strong>.</p>
+    <p>Sotto l'acromion, la parte ossea che forma il &quot;tetto&quot; della spalla, passano i tendini della cuffia dei rotatori (soprattutto il sovraspinato) e una borsa sierosa che fa da cuscinetto. Quando sollevi il braccio, questi tessuti lavorano molto e vengono compressi e tesi proprio nella fascia intermedia del movimento. Se il tendine è irritato, quella è la fase in cui lo senti di più.</p>
+    <p>Il termine inglese è impingement, e in referti e conversazioni trovi anche &quot;tendinite della cuffia&quot;, &quot;tendinopatia del sovraspinato&quot; o &quot;borsite subacromiale&quot;. Sono etichette diverse che descrivono, in buona parte, lo stesso quadro. Oggi molti clinici preferiscono parlare di <strong>sindrome da dolore subacromiale</strong>, perché descrive il sintomo senza presumere un meccanismo che, come vedrai, è più complesso di quanto sembri.</p>
+    <p>È frequente in chi lavora con le braccia sopra la testa, in chi fa sport come nuoto, pallavolo, tennis, padel o palestra, e in chi ha aumentato all'improvviso il carico: più allenamenti, un trasloco, settimane di lavori in casa. Dopo i quarant'anni i tendini tollerano meno bene i picchi di lavoro, e il problema diventa più comune anche in chi non fa sport.</p>
+    <h2 id="il-problema-e-davvero-lo-spazio-stretto-sotto-l-acromion">Il problema è davvero lo &quot;spazio stretto&quot; sotto l'acromion?</h2>
+    <p>Solo in parte. L'idea che l'osso &quot;sfreghi&quot; sul tendine e lo consumi, e che quindi basti allargare lo spazio, oggi è considerata troppo semplice e in gran parte superata.</p>
+    <p>Per anni si è pensato che la forma dell'acromion, a volte più ricurva o con un piccolo becco, fosse la causa principale. Però molte persone con un acromion &quot;sfavorevole&quot; non hanno alcun dolore, e molte persone con dolore hanno un acromion normale. Anche l'intervento di decompressione, che rimuove una parte dell'osso, nei confronti con trattamenti non chirurgici non ha mostrato vantaggi chiari per la maggior parte dei pazienti: per questo le linee guida indicano l'esercizio come primo approccio.</p>
+    <p>Il modello attuale mette al centro il <strong>tendine e la sua capacità di sopportare il carico</strong>. Quando chiedi alla cuffia dei rotatori più lavoro di quello a cui è abituata, il tendine reagisce: diventa più sensibile, a volte si ispessisce un po', la borsa vicina si irrita. A quel punto la stessa compressione che prima non dava fastidio diventa dolorosa. È una questione di equilibrio tra quanto carichi la spalla e quanto è pronta a reggerlo.</p>
+    <p>Altri fattori possono contribuire, anche se il loro peso è dibattuto:</p>
+    <ul>
+      <li>debolezza o scarsa resistenza dei muscoli della cuffia dei rotatori;</li>
+      <li>un movimento della scapola meno controllato o meno ampio quando alzi il braccio, che però si trova anche in molte spalle senza dolore;</li>
+      <li>rigidità della parte posteriore della spalla o della colonna dorsale;</li>
+      <li>aumento brusco di allenamenti, lavori manuali o gesti ripetuti sopra la testa;</li>
+      <li>sonno scarso, stress e periodi di scarso recupero, che rendono i tessuti più sensibili.</li>
+    </ul>
+    <div class="highlight-box"><p>Il conflitto subacromiale non è un osso che &quot;taglia&quot; il tendine: è un tendine che in quel momento non regge il carico che gli chiedi. Per questo la soluzione principale è renderlo di nuovo capace di sopportarlo, con un esercizio dosato bene.</p></div>
+    <p>Questo cambia anche il modo di leggere gli esami. Un'ecografia o una risonanza possono mostrare tendinosi, borsite o piccole lesioni parziali anche in spalle che non fanno male. Il referto va sempre messo insieme a sintomi e valutazione clinica, e non è una condanna.</p>
+    <h2 id="perche-fa-male-di-notte-e-quali-gesti-la-peggiorano">Perché fa male di notte e quali gesti la peggiorano?</h2>
+    <p>Di notte la spalla fa male soprattutto quando ti sdrai sul lato dolente, perché comprimi direttamente i tessuti irritati. Anche dormire con il braccio sopra la testa o piegato sotto il cuscino tende a peggiorare il fastidio.</p>
+    <p>Un tendine sensibilizzato tollera male le posizioni mantenute a lungo, e da sdraiato manca il movimento che di giorno aiuta a &quot;scaricare&quot;. Se vuoi approfondire posizioni e accorgimenti per dormire meglio, trovi una guida dedicata al <a href="/blog/dolore-spalla-notte-cause-soluzioni.html">dolore alla spalla di notte</a>. Un trucco semplice è dormire sul lato sano con un cuscino davanti al petto su cui appoggiare il braccio dolente.</p>
+    <p>Di giorno, i gesti che di solito danno più fastidio sono:</p>
+    <ul>
+      <li>prendere oggetti da uno scaffale alto o stendere i panni;</li>
+      <li>infilare una giacca o allacciare il reggiseno dietro la schiena;</li>
+      <li>sollevare pesi con il braccio lontano dal corpo, come una borsa della spesa tenuta di lato;</li>
+      <li>lanciare, servire a tennis o padel, nuotare a stile libero;</li>
+      <li>in palestra, distensioni sopra la testa, alzate laterali e dip.</li>
+    </ul>
+    <p>In genere il dolore è localizzato davanti o di lato alla spalla e può scendere un po' verso la parte esterna del braccio, senza superare il gomito. Se il dolore arriva fino alla mano, con formicolii, è più probabile che c'entri il collo: in quel caso leggi anche come riconoscere una <a href="/blog/ernia-cervicale-dolore-braccio.html">cervicobrachialgia</a>.</p>
+    <h2 id="quali-esercizi-fare-e-cosa-evitare">Quali esercizi fare e cosa evitare?</h2>
+    <p>Gli esercizi più utili sono quelli di rinforzo progressivo della cuffia dei rotatori e dei muscoli della scapola, fatti con un carico che provoca al massimo un fastidio lieve e accettabile. Il riposo assoluto, invece, di solito non serve: il tendine ha bisogno di carico, ma dosato.</p>
+    <p>Una regola pratica che si usa spesso in fisioterapia: durante l'esercizio un dolore leggero è accettabile, purché non aumenti di sessione in sessione e torni al livello di partenza entro il giorno dopo. Se la spalla è peggiorata il mattino seguente, hai esagerato e devi ridurre carico o volume.</p>
+    <p>Una progressione tipica, da adattare sempre alla tua spalla, parte da esercizi isometrici: spingi il dorso della mano contro un muro, con il gomito piegato e il braccio lungo il fianco, e mantieni la spinta per qualche decina di secondi. Spesso aiutano anche a calmare il dolore nelle fasi più irritabili.</p>
+    <p>Poi si passa alle rotazioni esterne con elastico, con il gomito al fianco e un asciugamano arrotolato sotto il braccio, lente e controllate. Seguono le alzate del braccio nel piano della scapola, cioè leggermente in avanti rispetto al fianco, prima senza peso e in un arco non doloroso, poi con piccoli manubri. Si aggiungono esercizi per i muscoli che stabilizzano la scapola, come le remate con elastico e le spinte contro il muro.</p>
+    <p>Con il tempo il carico cresce, si recupera l'arco completo e si introducono i gesti specifici del tuo lavoro o del tuo sport. <strong>La progressione conta più del singolo esercizio</strong>: lo stesso movimento può essere utile o irritante a seconda di quanto peso usi e di quante volte lo ripeti.</p>
+    <p>Cosa evitare nelle fasi più dolorose:</p>
+    <p>Non serve smettere di usare il braccio, ma conviene ridurre per un periodo i gesti ripetuti sopra la testa e i carichi con il braccio lontano dal corpo. Tenere il braccio immobile al collo per giorni rischia di irrigidire la spalla e indebolire la cuffia. Anche lo stretching aggressivo della spalla dolente, o &quot;forzare&quot; l'arco doloroso nella speranza di sbloccarlo, tende a peggiorare la situazione.</p>
+    <p>Ghiaccio, calore o antinfiammatori possono dare sollievo temporaneo, da valutare con il medico per i farmaci, ma non sostituiscono il lavoro attivo. Le infiltrazioni di cortisone possono ridurre il dolore nel breve periodo e a volte aiutano a riprendere gli esercizi; da sole, però, non ricostruiscono la capacità del tendine. Terapie manuali e tecniche sui tessuti molli possono essere utili per ridurre il dolore e migliorare il movimento, sempre insieme all'esercizio. Se il quadro è più legato al tendine in sé, trovi altri dettagli nell'articolo sulla <a href="/blog/tendinite-cuffia-dei-rotatori.html">tendinite della cuffia dei rotatori</a>.</p>
+    <h2 id="quanto-ci-vuole-a-guarire-e-quando-preoccuparsi">Quanto ci vuole a guarire e quando preoccuparsi?</h2>
+    <p>I tempi sono molto variabili: in molti casi si nota un miglioramento nelle prime settimane di esercizio ben dosato, mentre per un recupero completo, soprattutto se il dolore dura da mesi, possono servire alcuni mesi. Dipende da quanto è irritata la spalla, da quanto tempo c'è il problema e dalle richieste del tuo lavoro o del tuo sport.</p>
+    <p>I tendini si adattano lentamente, e il miglioramento di solito non è lineare: ci sono settimane buone e qualche ricaduta, spesso legata a un picco di carico. È normale. Quello che conta è la tendenza nel tempo. La chirurgia viene presa in considerazione solo in casi selezionati, per esempio quando c'è una lesione importante della cuffia o quando un percorso conservativo ben fatto e sufficientemente lungo non ha dato risultati; la decisione spetta all'ortopedico.</p>
+    <p>Ci sono però situazioni in cui non devi aspettare né affidarti agli esercizi, ma rivolgerti subito al medico o al pronto soccorso:</p>
+    <p>Se dopo una caduta o uno strappo improvviso non riesci più ad alzare il braccio, o la spalla appare deformata, può esserci una lesione acuta della cuffia, una lussazione o una frattura. Se la spalla è calda, arrossata e gonfia, soprattutto con febbre, va esclusa un'infezione. Un dolore alla spalla sinistra o alle spalle che compare con lo sforzo, insieme a dolore al petto, mancanza di fiato, sudorazione o nausea, richiede il 112 senza esitare, perché può essere di origine cardiaca.</p>
+    <p>Anche un dolore costante che non cambia con i movimenti e non ti dà tregua di notte, un calo di peso non spiegato, una precedente storia di tumore, oppure debolezza marcata, formicolii o perdita di sensibilità lungo il braccio sono segnali da far valutare dal medico in tempi brevi. Infine, se la spalla diventa progressivamente rigida in tutte le direzioni, anche quando provi a muoverla con l'altro braccio, potrebbe trattarsi di una <a href="/blog/spalla-congelata-capsulite-adesiva.html">spalla congelata</a>, che richiede un approccio diverso.</p>
+    <h2 id="quando-farsi-valutare-e-come-si-svolge-la-prima-visita">Quando farsi valutare e come si svolge la prima visita?</h2>
+    <p>Conviene farsi valutare se il dolore dura da più di due o tre settimane, se ti sveglia di notte, se ti limita nel lavoro o nello sport, o se hai già provato a riposare senza risultati. Prima si imposta un carico corretto, più è facile evitare che il problema si cronicizzi.</p>
+    <p>Lo scopo della valutazione è capire se si tratta davvero di un quadro subacromiale o se il dolore viene da altro: il collo, l'articolazione acromion-clavicolare, il capo lungo del bicipite, una rigidità della capsula o un'instabilità. Questi problemi possono somigliarsi, ma si trattano in modo diverso.</p>
+    <p>Nello studio di Viale Pasteur 56, a Roma EUR, la prima visita dura 45 minuti. Si parte da un colloquio su come è iniziato il dolore, cosa lo peggiora, che lavoro fai, quali sport pratichi e cosa vuoi tornare a fare. Poi c'è la valutazione funzionale: si osserva come si muove la spalla e la scapola, si misura la forza dei muscoli della cuffia, si eseguono test clinici per capire quali strutture sono coinvolte e si controlla anche il collo. Se i sintomi fanno pensare a qualcosa che richiede esami o un parere medico, te lo dico chiaramente.</p>
+    <p>Alla fine ricevi un piano di trattamento con obiettivi realistici e gli esercizi da fare a casa, spiegati e provati insieme, con le indicazioni su come dosarli e su come modificare temporaneamente allenamenti o attività. Il lavoro si basa sull'esperienza clinica di <a href="/chi-sono.html">Gianmarco Molinari</a>, fisioterapista sportivo in attività dal 2016, con Master in Fisioterapia Sportiva all'Università di Pisa e formazione in Manipolazione Fasciale Stecco.</p>
+    <p>Non serve la ricetta medica per prenotare. Se la spalla ti fa male ogni volta che alzi il braccio, puoi <a href="/booking.html">prenotare la tua valutazione</a> e capire da dove partire.</p>
+<!-- CORPO:END -->
+
+    <div class="faq-section">
+      <h2 id="faq">Domande frequenti</h2>
+<!-- FAQ:START -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Conflitto subacromiale e tendinite della spalla sono la stessa cosa?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Sono termini che spesso descrivono lo stesso quadro. Il conflitto subacromiale indica il dolore quando alzi il braccio, mentre tendinite o tendinopatia della cuffia indicano lo stato del tendine coinvolto. Oggi molti clinici usano l'espressione sindrome da dolore subacromiale per comprenderli entrambi.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Con l'impingement alla spalla posso continuare ad andare in palestra?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>In genere sì, modificando gli esercizi. Conviene ridurre per un periodo distensioni sopra la testa, alzate laterali pesanti e dip, mantenendo gli esercizi che non aumentano il dolore. Un fastidio lieve che il giorno dopo torna come prima è accettabile; un peggioramento il mattino seguente indica che il carico era eccessivo.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Serve l'operazione per il conflitto subacromiale?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Nella maggior parte dei casi no. La decompressione chirurgica non ha mostrato vantaggi chiari rispetto all'esercizio per la maggior parte dei pazienti, e le linee guida indicano la fisioterapia come primo trattamento. L'intervento si valuta con l'ortopedico in casi selezionati, come lesioni importanti della cuffia o mancata risposta a un percorso conservativo adeguato.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Le infiltrazioni di cortisone fanno guarire la spalla?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Possono ridurre il dolore nel breve periodo e rendere più facile fare gli esercizi. Da sole però non rinforzano il tendine né correggono il sovraccarico che ha causato il problema. La scelta di farle va presa con il medico, e funzionano meglio se inserite in un programma di esercizio progressivo.</p></div>
+      </div>
+<!-- FAQ:END -->
+    </div>
+
+    <div class="article-cta">
+      <h3>Hai bisogno di una valutazione?</h3>
+      <p>Prenota una prima visita: in 45 minuti capiamo da dove nasce il problema e costruiamo insieme un piano di trattamento su misura.</p>
+      <a href="/booking.html">Prenota la prima visita</a>
+    </div>
+  </article>
+
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <h4>Prenota una visita</h4>
+      <p>Prima valutazione completa con piano di trattamento personalizzato.</p>
+      <a href="/booking.html" class="sidebar-btn">Prenota ora</a>
+      <a href="https://wa.me/393282738164" class="sidebar-btn ghost" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+        Scrivici su WhatsApp
+      </a>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">In questo articolo</div>
+      <div class="toc">
+<!-- TOC:START -->
+        <a href="#cos-e-il-conflitto-subacromiale-e-perche-fa-male-proprio-a-meta-movimento">Cos'è il conflitto subacromiale e perché fa male proprio a metà movimento?</a>
+        <a href="#il-problema-e-davvero-lo-spazio-stretto-sotto-l-acromion">Il problema è davvero lo &quot;spazio stretto&quot; sotto l'acromion?</a>
+        <a href="#perche-fa-male-di-notte-e-quali-gesti-la-peggiorano">Perché fa male di notte e quali gesti la peggiorano?</a>
+        <a href="#quali-esercizi-fare-e-cosa-evitare">Quali esercizi fare e cosa evitare?</a>
+        <a href="#quanto-ci-vuole-a-guarire-e-quando-preoccuparsi">Quanto ci vuole a guarire e quando preoccuparsi?</a>
+        <a href="#quando-farsi-valutare-e-come-si-svolge-la-prima-visita">Quando farsi valutare e come si svolge la prima visita?</a>
+        <a href="#faq">Domande frequenti</a>
+<!-- TOC:END -->
+      </div>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">Articoli correlati</div>
+      <div class="toc">
+<!-- CORRELATI:START -->
+        <a href="/blog/strappo-polpaccio.html">Stiramento del polpaccio: quando sembra una sassata dietro la gamba</a>
+        <a href="/blog/frattura-da-stress-tibia.html">Frattura da stress della tibia: quel punto preciso che fa male anche a riposo</a>
+<!-- CORRELATI:END -->
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="disclaimer">
+  I contenuti di questo articolo hanno scopo informativo e divulgativo e non sostituiscono
+  la valutazione clinica di un professionista sanitario. In caso di dolore o sintomi
+  persistenti, rivolgiti a un fisioterapista o al tuo medico.
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert"
+         onerror="this.style.display='none'; document.getElementById('logoFallbackFooter').style.display='inline';">
+    <span id="logoFallbackFooter" class="logo-fallback-footer">fisio<b>·</b>expert</span>
+  </div>
+  <span>P.IVA 14315091000 &nbsp;·&nbsp; <a href="/privacy-policy.html">Privacy policy</a> &nbsp;·&nbsp; <a href="#" data-preferenze-cookie>Preferenze cookie</a> &nbsp;·&nbsp; Roma</span>
+</footer>
+
+<script>
+  function toggleFaq(btn){var item=btn.closest('.faq-item');var isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(el){el.classList.remove('open')});if(!isOpen)item.classList.add('open')}
+</script>
+<!-- Banner consenso cookie. Blocco identico su tutte le pagine pubbliche. -->
+<style>
+  .cc-banner {
+    position: fixed; right: 20px; bottom: 20px; z-index: 9999;
+    width: calc(100% - 40px); max-width: 380px;
+    background: #ffffff; border: 1px solid rgba(26,26,26,0.1); border-radius: 16px;
+    padding: 20px 22px; box-shadow: 0 12px 40px rgba(26,26,26,0.14);
+    font-family: 'DM Sans', system-ui, sans-serif; color: #1a1a1a; text-align: left;
+  }
+  .cc-banner[hidden] { display: none; }
+  .cc-titolo { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2; margin: 0 36px 6px 0; color: #1a1a1a; }
+  .cc-testo { font-size: 14px; line-height: 1.6; color: #4a4a4a; margin: 0; }
+  .cc-testo a { color: #d4660e; text-decoration: underline; }
+  .cc-chiudi {
+    position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
+    border: none; background: transparent; color: #8a8a8a; font-size: 24px; line-height: 1;
+    cursor: pointer; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .cc-chiudi:hover { background: #f8f4ef; color: #1a1a1a; }
+  .cc-pulsanti { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .cc-btn {
+    font-family: 'DM Sans', system-ui, sans-serif; font-size: 15px; font-weight: 500;
+    height: 46px; border: none; border-radius: 10px; color: #ffffff; cursor: pointer; transition: background 0.2s;
+  }
+  .cc-rifiuta { background: #1a1a1a; }
+  .cc-rifiuta:hover { background: #3a3a3a; }
+  .cc-accetta { background: #f47920; }
+  .cc-accetta:hover { background: #d4660e; }
+  .cc-btn:focus-visible, .cc-chiudi:focus-visible, .cc-testo a:focus-visible { outline: 2px solid #f47920; outline-offset: 2px; }
+  @media (max-width: 600px) {
+    .cc-banner {
+      right: 0; bottom: 0; left: 0; width: 100%; max-width: none;
+      border-radius: 16px 16px 0 0; border-width: 1px 0 0;
+      padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+    }
+    .cc-titolo { font-size: 19px; }
+    .cc-testo { font-size: 13.5px; }
+  }
+</style>
+<div class="cc-banner" id="ccBanner" role="dialog" aria-labelledby="ccTitolo" aria-describedby="ccTesto" hidden>
+  <button type="button" class="cc-chiudi" id="ccChiudi" aria-label="Chiudi e rifiuta">&times;</button>
+  <p class="cc-titolo" id="ccTitolo">Cookie e annunci</p>
+  <p class="cc-testo" id="ccTesto">Uso i cookie di Google Ads solo per capire se gli annunci portano prenotazioni. Si attivano solo se accetti: se rifiuti, il sito funziona uguale. Dettagli nella <a href="/privacy-policy.html#cookie">cookie policy</a>.</p>
+  <div class="cc-pulsanti">
+    <button type="button" class="cc-btn cc-rifiuta" id="ccRifiuta">Rifiuta</button>
+    <button type="button" class="cc-btn cc-accetta" id="ccAccetta">Accetta</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var banner = document.getElementById('ccBanner');
+    if (!banner || !window.fxCookie) return;
+    function mostra() { banner.hidden = false; }
+    function nascondi() { banner.hidden = true; }
+    document.getElementById('ccAccetta').addEventListener('click', function () { fxCookie.accetta(); nascondi(); });
+    document.getElementById('ccRifiuta').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    document.getElementById('ccChiudi').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    // Qualsiasi elemento con data-preferenze-cookie riapre il banner (link nel footer, pulsante in privacy)
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-preferenze-cookie]') : null;
+      if (el) { e.preventDefault(); mostra(); document.getElementById('ccAccetta').focus(); }
+    });
+    if (fxCookie.scelta() === null) mostra();
+  })();
+</script>
+
+</body>
+</html>

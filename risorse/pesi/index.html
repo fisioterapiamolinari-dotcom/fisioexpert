@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Ads + consenso cookie (Consent Mode v2, modalità base).
+     Blocco identico su tutte le pagine pubbliche: il tag Google Ads (e Tag Manager, dove c'è) si carica SOLO dopo che il visitatore accetta. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
+
+  window.fxCookie = (function () {
+    var ID_ADS = 'AW-18400590631';
+    var CHIAVE = 'fx_consenso_cookie';
+    var DURATA_MS = 182 * 24 * 60 * 60 * 1000; // 6 mesi, poi il banner ricompare
+    var caricato = false;
+
+    function leggi() {
+      try {
+        var v = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
+        if (v && (v.scelta === 'si' || v.scelta === 'no') && (Date.now() - v.data) < DURATA_MS) return v.scelta;
+      } catch (e) {}
+      return null;
+    }
+
+    function salva(scelta) {
+      try { localStorage.setItem(CHIAVE, JSON.stringify({ scelta: scelta, data: Date.now() })); } catch (e) {}
+    }
+
+    // Modalità avanzata del Consent Mode: il tag di Google Ads si carica sempre,
+    // ma finché il visitatore non accetta lavora senza cookie (consenso 'denied')
+    // e invia a Google solo segnali anonimi, che servono a stimare le conversioni.
+    var tagCaricato = false;
+    function caricaTag() {
+      if (tagCaricato) return;
+      tagCaricato = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID_ADS;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', ID_ADS, { send_page_view: false });
+    }
+
+    // Solo misurazione conversioni: niente pubblicità personalizzata, niente Analytics
+    function caricaGoogle() {
+      if (caricato) return;
+      caricato = true;
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+      caricaTag();
+      if (window.fxCaricaGTM) window.fxCaricaGTM();
+    }
+
+    function cancellaCookieGoogle() {
+      var host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var nome = c.split('=')[0].trim();
+        if (/^(_gcl_|_gac_)/.test(nome)) {
+          ['', 'domain=' + host + ';', 'domain=.' + host + ';'].forEach(function (d) {
+            document.cookie = nome + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; ' + d;
+          });
+        }
+      });
+    }
+
+    if (leggi() === 'si') caricaGoogle();
+
+    return {
+      scelta: leggi,
+      accetta: function () { salva('si'); caricaGoogle(); },
+      rifiuta: function () {
+        salva('no');
+        if (caricato) {
+          gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        }
+        cancellaCookieGoogle();
+      },
+      // Usata dai pulsanti WhatsApp e dalla conferma prenotazione. Senza consenso
+      // il tag non è caricato: l'evento resta nel browser e a Google non arriva nulla.
+      conversione: function (etichetta) {
+        if (!etichetta) return;
+        gtag('event', 'conversion', { send_to: ID_ADS + '/' + etichetta });
+      }
+    };
+  })();
+</script>
+
+<!-- Google Tag Manager -->
+<!-- Caricato solo dopo il consenso cookie (vedi fxCookie qui sopra). -->
+<script>
+window.fxCaricaGTM = function () {
+  if (window.fxGTMCaricato) return; window.fxGTMCaricato = true;
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NZR859PL');
+};
+if (window.fxCookie && window.fxCookie.scelta() === 'si') window.fxCaricaGTM();
+</script>
+<!-- End Google Tag Manager -->
+<title>Sei rigido? Usa i pesi · Fisio Expert</title>
+<!-- pagina per chi commenta PESI: non deve uscire su Google -->
+<meta name="robots" content="noindex">
+<meta name="description" content="Tre test, tre esercizi, 5 settimane.">
+<meta property="og:title" content="Sei rigido? Usa i pesi.">
+<meta property="og:description" content="Tre test, tre esercizi, 5 settimane.">
+<meta property="og:image" content="https://fisioexpert.it/risorse/pesi/copertina.jpg">
+<link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=DM+Serif+Display:ital@0;1&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f8f4ef;color:#1a1a1a;font:400 18px/1.55 "DM Sans",system-ui,sans-serif}
+header,main,footer{max-width:980px;margin:0 auto;padding:0 24px}
+header{padding-top:24px;padding-bottom:24px}
+header img{height:36px;width:auto;display:block}
+main{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:center;padding-top:24px;padding-bottom:56px}
+.et{font:700 13px/1.3 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d4660e}
+h1{font:400 clamp(40px,7vw,62px)/1.04 "DM Serif Display",Georgia,serif;margin:14px 0 18px}
+h1 em{color:#f47920;display:block}
+.prom{font-size:22px;font-weight:600}
+.per{color:#5e5852;margin:6px 0 28px}
+.pul{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:12px 24px;border-radius:40px;font-weight:700;text-decoration:none;color:#1a1a1a;border:2px solid #f47920}
+.pul.pieno{background:#f47920}
+.pul:hover{background:#d4660e;border-color:#d4660e;color:#fff}
+.pul:focus-visible,footer a:focus-visible{outline:3px solid #1a1a1a;outline-offset:3px}
+.dopo{border-top:1px solid rgba(26,26,26,.1);margin-top:32px;padding-top:24px}
+.dopo p{font-weight:600;margin-bottom:14px}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cop{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 18px 44px rgba(26,26,26,.18)}
+footer{border-top:1px solid rgba(26,26,26,.1);padding-top:22px;padding-bottom:90px;font-size:15px;color:#5e5852}
+footer a{color:#5e5852}
+@media(max-width:800px){main{grid-template-columns:1fr;gap:36px;padding-top:4px}.cop{max-width:300px;margin:0 auto}}
+@media(max-width:460px){.due{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a href="/"><img src="/logo.png" width="671" height="135" alt="Fisio Expert"></a></header>
+<main>
+  <div>
+    <p class="et">Mobilità</p>
+    <h1>Sei rigido? <em>Usa i pesi.</em></h1>
+    <p class="prom">Tre test, tre esercizi, 5 settimane.</p>
+    <p class="per">Quanto peso? Dipende da persona a persona.</p>
+    <a class="pul pieno" href="programma-pesi.pdf">Apri il PDF</a>
+    <div class="dopo">
+      <div class="due">
+        <a class="pul" href="/booking.html">Prenota una valutazione</a>
+        <a class="pul" href="https://wa.me/393282738164?text=Ciao%2C%20ho%20scaricato%20il%20programma%20con%20i%20pesi%20e%20vorrei%20prenotare%20una%20valutazione" target="_blank" rel="noopener" onclick="if(window.fxCookie)fxCookie.conversione('zlSVCIeyqoEdEKf2isZE')">Scrivimi su WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <img class="cop" src="copertina.jpg" width="745" height="1053" alt="Anteprima del PDF">
+</main>
+<footer>
+  <p><b>Prima di iniziare.</b> Questo è un consiglio generale per adulti e non sostituisce una valutazione fatta su di te. Fatti valutare prima se hai dolore, se hai avuto un infortunio negli ultimi 3 mesi, se sei stato operato o se hai un problema di salute noto. Se il fastidio supera 2 su 10, fermati. Se non sei sicuro dell'esecuzione, fattela controllare di persona. I risultati cambiano da persona a persona e non sono garantiti.</p>
+  <p style="margin-top:8px">Fisio Expert Roma · P.IVA 14315091000 · <a href="/privacy-policy.html">Privacy policy</a> · <a href="#" data-preferenze-cookie>Preferenze cookie</a></p>
+</footer>
+<!-- Banner consenso cookie. Blocco identico su tutte le pagine pubbliche. -->
+<style>
+  .cc-banner {
+    position: fixed; right: 20px; bottom: 20px; z-index: 9999;
+    width: calc(100% - 40px); max-width: 380px;
+    background: #ffffff; border: 1px solid rgba(26,26,26,0.1); border-radius: 16px;
+    padding: 20px 22px; box-shadow: 0 12px 40px rgba(26,26,26,0.14);
+    font-family: 'DM Sans', system-ui, sans-serif; color: #1a1a1a; text-align: left;
+  }
+  .cc-banner[hidden] { display: none; }
+  .cc-titolo { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2; margin: 0 36px 6px 0; color: #1a1a1a; }
+  .cc-testo { font-size: 14px; line-height: 1.6; color: #4a4a4a; margin: 0; }
+  .cc-testo a { color: #d4660e; text-decoration: underline; }
+  .cc-chiudi {
+    position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
+    border: none; background: transparent; color: #8a8a8a; font-size: 24px; line-height: 1;
+    cursor: pointer; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .cc-chiudi:hover { background: #f8f4ef; color: #1a1a1a; }
+  .cc-pulsanti { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .cc-btn {
+    font-family: 'DM Sans', system-ui, sans-serif; font-size: 15px; font-weight: 500;
+    height: 46px; border: none; border-radius: 10px; color: #ffffff; cursor: pointer; transition: background 0.2s;
+  }
+  .cc-rifiuta { background: #1a1a1a; }
+  .cc-rifiuta:hover { background: #3a3a3a; }
+  .cc-accetta { background: #f47920; }
+  .cc-accetta:hover { background: #d4660e; }
+  .cc-btn:focus-visible, .cc-chiudi:focus-visible, .cc-testo a:focus-visible { outline: 2px solid #f47920; outline-offset: 2px; }
+  @media (max-width: 600px) {
+    .cc-banner {
+      right: 0; bottom: 0; left: 0; width: 100%; max-width: none;
+      border-radius: 16px 16px 0 0; border-width: 1px 0 0;
+      padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+    }
+    .cc-titolo { font-size: 19px; }
+    .cc-testo { font-size: 13.5px; }
+  }
+</style>
+<div class="cc-banner" id="ccBanner" role="dialog" aria-labelledby="ccTitolo" aria-describedby="ccTesto" hidden>
+  <button type="button" class="cc-chiudi" id="ccChiudi" aria-label="Chiudi e rifiuta">&times;</button>
+  <p class="cc-titolo" id="ccTitolo">Cookie e annunci</p>
+  <p class="cc-testo" id="ccTesto">Uso i cookie di Google Ads solo per capire se gli annunci portano prenotazioni. Si attivano solo se accetti: se rifiuti, il sito funziona uguale. Dettagli nella <a href="/privacy-policy.html#cookie">cookie policy</a>.</p>
+  <div class="cc-pulsanti">
+    <button type="button" class="cc-btn cc-rifiuta" id="ccRifiuta">Rifiuta</button>
+    <button type="button" class="cc-btn cc-accetta" id="ccAccetta">Accetta</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var banner = document.getElementById('ccBanner');
+    if (!banner || !window.fxCookie) return;
+    function mostra() { banner.hidden = false; }
+    function nascondi() { banner.hidden = true; }
+    document.getElementById('ccAccetta').addEventListener('click', function () { fxCookie.accetta(); nascondi(); });
+    document.getElementById('ccRifiuta').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    document.getElementById('ccChiudi').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    // Qualsiasi elemento con data-preferenze-cookie riapre il banner (link nel footer, pulsante in privacy)
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-preferenze-cookie]') : null;
+      if (el) { e.preventDefault(); mostra(); document.getElementById('ccAccetta').focus(); }
+    });
+    if (fxCookie.scelta() === null) mostra();
+  })();
+</script>
+
+</body>
+</html>

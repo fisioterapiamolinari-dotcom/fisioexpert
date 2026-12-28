@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Ads + consenso cookie (Consent Mode v2, modalità base).
+     Blocco identico su tutte le pagine pubbliche: il tag Google Ads (e Tag Manager, dove c'è) si carica SOLO dopo che il visitatore accetta. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
+
+  window.fxCookie = (function () {
+    var ID_ADS = 'AW-18400590631';
+    var CHIAVE = 'fx_consenso_cookie';
+    var DURATA_MS = 182 * 24 * 60 * 60 * 1000; // 6 mesi, poi il banner ricompare
+    var caricato = false;
+
+    function leggi() {
+      try {
+        var v = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
+        if (v && (v.scelta === 'si' || v.scelta === 'no') && (Date.now() - v.data) < DURATA_MS) return v.scelta;
+      } catch (e) {}
+      return null;
+    }
+
+    function salva(scelta) {
+      try { localStorage.setItem(CHIAVE, JSON.stringify({ scelta: scelta, data: Date.now() })); } catch (e) {}
+    }
+
+    // Modalità avanzata del Consent Mode: il tag di Google Ads si carica sempre,
+    // ma finché il visitatore non accetta lavora senza cookie (consenso 'denied')
+    // e invia a Google solo segnali anonimi, che servono a stimare le conversioni.
+    var tagCaricato = false;
+    function caricaTag() {
+      if (tagCaricato) return;
+      tagCaricato = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID_ADS;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', ID_ADS, { send_page_view: false });
+    }
+
+    // Solo misurazione conversioni: niente pubblicità personalizzata, niente Analytics
+    function caricaGoogle() {
+      if (caricato) return;
+      caricato = true;
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+      caricaTag();
+      if (window.fxCaricaGTM) window.fxCaricaGTM();
+    }
+
+    function cancellaCookieGoogle() {
+      var host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var nome = c.split('=')[0].trim();
+        if (/^(_gcl_|_gac_)/.test(nome)) {
+          ['', 'domain=' + host + ';', 'domain=.' + host + ';'].forEach(function (d) {
+            document.cookie = nome + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; ' + d;
+          });
+        }
+      });
+    }
+
+    if (leggi() === 'si') caricaGoogle();
+
+    return {
+      scelta: leggi,
+      accetta: function () { salva('si'); caricaGoogle(); },
+      rifiuta: function () {
+        salva('no');
+        if (caricato) {
+          gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        }
+        cancellaCookieGoogle();
+      },
+      // Usata dai pulsanti WhatsApp e dalla conferma prenotazione. Senza consenso
+      // il tag non è caricato: l'evento resta nel browser e a Google non arriva nulla.
+      conversione: function (etichetta) {
+        if (!etichetta) return;
+        gtag('event', 'conversion', { send_to: ID_ADS + '/' + etichetta });
+      }
+    };
+  })();
+</script>
+<title>Contrattura o stiramento: le differenze | Fisio Expert Roma</title>
+<meta name="description" content="Contrattura o stiramento? Fitta improvvisa o indurimento graduale, gradi della lesione muscolare e quando fermarsi: come riconoscerli e cosa fare.">
+<link rel="canonical" href="https://fisioexpert.it/blog/contrattura-o-stiramento-differenze.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Contrattura o stiramento: le differenze | Fisio Expert Roma">
+<meta property="og:description" content="Contrattura o stiramento? Fitta improvvisa o indurimento graduale, gradi della lesione muscolare e quando fermarsi: come riconoscerli e cosa fare.">
+<meta property="og:url" content="https://fisioexpert.it/blog/contrattura-o-stiramento-differenze.html">
+<meta property="og:image" content="https://fisioexpert.it/logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalWebPage","name":"Contrattura o stiramento: le differenze","url":"https://fisioexpert.it/blog/contrattura-o-stiramento-differenze.html","datePublished":"2026-12-28","dateModified":"2026-12-28","inLanguage":"it-IT","author":{"@type":"Person","@id":"https://fisioexpert.it/chi-sono.html#gianmarco","name":"Gianmarco Molinari","jobTitle":"Fisioterapista Sportivo","url":"https://fisioexpert.it/chi-sono.html"},"publisher":{"@type":"Physiotherapy","@id":"https://fisioexpert.it/#studio","name":"Fisio Expert Roma","url":"https://fisioexpert.it/"},"mainEntity":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Con uno stiramento si può camminare?","acceptedAnswer":{"@type":"Answer","text":"Spesso sì: in uno stiramento di primo grado camminare è di solito possibile, mentre fanno male scatti, allunghi e contrazioni intense. Se invece zoppichi in modo evidente o non riesci a caricare la gamba, è probabile che la lesione sia più estesa. In entrambi i casi è utile una valutazione prima di riprendere lo sport."}},{"@type":"Question","name":"Meglio caldo o freddo su una contrattura?","acceptedAnswer":{"@type":"Answer","text":"Sulla contrattura il calore è in genere ben tollerato perché aiuta il muscolo a rilassarsi, insieme a movimento leggero. Se invece sospetti uno stiramento, nei primi giorni è meglio evitare calore intenso sulla zona. Il ghiaccio può ridurre il dolore, ma il suo effetto sulla guarigione è ancora discusso."}},{"@type":"Question","name":"Posso fare stretching se ho uno stiramento?","acceptedAnswer":{"@type":"Answer","text":"Nei primi giorni dopo uno stiramento lo stretching intenso sul muscolo dolente è sconsigliato, perché sollecita proprio le fibre danneggiate. Movimenti dolci entro il limite del dolore sono invece utili. L'allungamento si reintroduce in modo graduale, all'interno di un programma di carico progressivo."}},{"@type":"Question","name":"Serve l'ecografia per capire se è uno stiramento?","acceptedAnswer":{"@type":"Answer","text":"Non sempre: in molti casi la storia del trauma e la valutazione clinica bastano a orientarsi. L'ecografia o la risonanza diventano utili quando si sospetta una lesione di secondo o terzo grado, quando il recupero non procede o quando serve definire con precisione i tempi di rientro in uno sportivo. La prescrizione degli esami spetta al medico."}}]}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#1a1a1a;--ink-soft:#4a4a4a;--ink-muted:#8a8a8a;--accent:#f47920;--accent-dark:#d4660e;--accent-light:rgba(244,121,32,0.08);--warm:#f8f4ef;--warm-dark:#ede8e0;--white:#ffffff;--border:rgba(26,26,26,0.1);--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'Montserrat',system-ui,sans-serif}
+  body{font-family:var(--sans);background:var(--warm);color:var(--ink);line-height:1.6}
+  nav{position:sticky;top:0;z-index:100;background:rgba(248,244,239,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 4rem;height:64px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:inline-flex;align-items:center;text-decoration:none}
+  .header-logo{height:36px;width:auto;display:block}
+  .logo-fallback{display:none;font-family:var(--mono);font-weight:700;font-size:1rem;color:var(--ink);letter-spacing:-0.01em}
+  .logo-fallback b{color:var(--accent);font-weight:inherit}
+  .nav-back{font-size:0.875rem;color:var(--accent);text-decoration:none;font-weight:500}
+  .nav-back:hover{text-decoration:underline}
+  .article-hero{background:var(--white);border-bottom:1px solid var(--border);padding:4rem 4rem 3rem}
+  .breadcrumb{font-size:0.8rem;color:var(--ink-muted);margin-bottom:1.5rem}
+  .breadcrumb a{color:var(--accent);text-decoration:none}
+  .article-category{display:inline-block;background:var(--accent);color:var(--white);font-size:0.7rem;font-weight:500;padding:4px 12px;border-radius:100px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1.25rem}
+  .article-hero h1{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;color:var(--ink);margin-bottom:1rem;max-width:700px}
+  .article-meta{font-size:0.82rem;color:var(--ink-muted)}
+  .article-meta span{margin-right:1.5rem}
+  .article-layout{display:grid;grid-template-columns:1fr 300px;gap:3rem;max-width:1100px;margin:0 auto;padding:3rem 4rem 5rem;align-items:start}
+  .article-body h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin:2.5rem 0 0.75rem;line-height:1.25}
+  .article-body h3{font-size:1.05rem;font-weight:500;color:var(--ink);margin:1.75rem 0 0.5rem}
+  .article-body p{font-size:1rem;color:var(--ink-soft);line-height:1.8;margin-bottom:1.25rem}
+  .article-body a{color:var(--accent);text-decoration:none}
+  .article-body a:hover{text-decoration:underline}
+  .article-body ul{margin:0.5rem 0 1.25rem;list-style:none;padding:0}
+  .article-body ul li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0 0.3rem 1.25rem;position:relative}
+  .article-body ul li::before{content:'';position:absolute;left:0;top:0.75rem;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .article-body ol{margin:0.5rem 0 1.25rem;padding-left:1.35rem}
+  .article-body ol li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0}
+  .article-body .highlight-box{background:var(--accent-light);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:1.5rem 0}
+  .article-body .highlight-box p{margin:0;color:var(--ink)}
+  .article-body strong{color:var(--ink);font-weight:500}
+  .article-body hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
+  .sidebar{position:sticky;top:80px}
+  .sidebar-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.25rem}
+  .sidebar-card h4{font-family:var(--serif);font-size:1.1rem;color:var(--ink);margin-bottom:0.75rem}
+  .sidebar-card p{font-size:0.875rem;color:var(--ink-muted);line-height:1.6;margin-bottom:1rem}
+  .sidebar-btn{display:block;background:var(--accent);color:var(--white);text-align:center;padding:12px;border-radius:100px;text-decoration:none;font-size:0.875rem;font-weight:500;transition:background 0.2s}
+  .sidebar-btn:hover{background:var(--accent-dark)}
+  .sidebar-btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--border);margin-top:0.5rem;display:flex;align-items:center;justify-content:center;gap:6px}
+  .sidebar-btn.ghost:hover{border-color:var(--accent);background:var(--accent-light)}
+  .toc-title{font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.75rem}
+  .toc a{display:block;font-size:0.85rem;color:var(--ink-soft);text-decoration:none;padding:0.3rem 0;border-left:2px solid var(--border);padding-left:0.75rem;transition:border-color 0.2s,color 0.2s}
+  .toc a:hover{border-color:var(--accent);color:var(--accent)}
+  .faq-section{margin-top:3rem}
+  .faq-section h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin-bottom:1.25rem}
+  .faq-item{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:0.75rem;background:var(--white)}
+  .faq-question{width:100%;text-align:left;background:none;border:none;padding:1.1rem 1.25rem;font-family:var(--sans);font-size:0.97rem;font-weight:500;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color 0.2s}
+  .faq-question:hover{color:var(--accent)}
+  .faq-icon{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:300;line-height:1;transition:transform 0.25s}
+  .faq-item.open .faq-icon{transform:rotate(45deg)}
+  .faq-answer{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.25s;padding:0 1.25rem}
+  .faq-item.open .faq-answer{max-height:400px;padding:0 1.25rem 1.25rem}
+  .faq-answer p{font-size:0.93rem;color:var(--ink-soft);line-height:1.75;margin:0}
+  .article-cta{background:var(--ink);color:var(--white);border-radius:16px;padding:2rem;margin-top:3rem;text-align:center}
+  .article-cta h3{color:var(--white);font-family:var(--serif);font-size:1.4rem;margin-bottom:0.5rem}
+  .article-cta p{font-size:0.9rem;color:rgba(255,255,255,0.7);margin-bottom:1.25rem;line-height:1.6}
+  .article-cta a{display:inline-block;background:var(--accent);color:var(--white);padding:13px 28px;border-radius:100px;text-decoration:none;font-weight:500;font-size:0.95rem;transition:background 0.2s}
+  .article-cta a:hover{background:var(--accent-dark)}
+  .disclaimer{max-width:1100px;margin:0 auto;padding:0 4rem 3rem;font-size:0.78rem;color:var(--ink-muted);line-height:1.7}
+  footer{background:var(--ink);color:rgba(255,255,255,0.5);padding:2.5rem 5rem;font-size:0.82rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+  .footer-logo{display:flex;align-items:center;gap:10px}
+  .footer-logo img{height:24px;width:auto;display:block;filter:invert(1);opacity:0.85}
+  .logo-fallback-footer{display:none;font-family:var(--mono);font-weight:700;font-size:0.95rem;color:rgba(255,255,255,0.8)}
+  .logo-fallback-footer b{color:var(--accent);font-weight:inherit}
+  footer a{color:rgba(255,255,255,0.5);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+  @media(max-width:900px){nav,.article-hero{padding-left:1.5rem;padding-right:1.5rem}.article-layout{grid-template-columns:1fr;padding:2rem 1.5rem;gap:2rem}.sidebar{position:static}.disclaimer{padding:0 1.5rem 2rem}footer{padding:2rem 1.5rem;flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://fisioexpert.it" class="logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert" class="header-logo"
+         onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline';">
+    <span id="logoFallback" class="logo-fallback">fisio<b>·</b>expert</span>
+  </a>
+  <a class="nav-back" href="/blog/">← Blog</a>
+</nav>
+
+<div class="article-hero">
+  <div class="breadcrumb"><a href="/">Home</a> &nbsp;/&nbsp; <a href="/blog/">Blog</a> &nbsp;/&nbsp; Muscoli</div>
+  <span class="article-category">Muscoli</span>
+  <h1>Contrattura o stiramento? Come capire la differenza e quando fermarti</h1>
+  <div class="article-meta"><span>Dicembre 2026</span><span>Lettura: 9 minuti</span><span>di <a href="/chi-sono.html" style="color:inherit;text-decoration:underline">Gianmarco Molinari</a>, fisioterapista</span></div>
+</div>
+
+<div class="article-layout">
+  <article class="article-body">
+<!-- CORPO:START -->
+    <div class="highlight-box in-breve"><p><strong>In breve.</strong> La contrattura muscolare è un indurimento doloroso del muscolo che compare in modo progressivo, senza rottura delle fibre. Lo stiramento, cioè una lesione muscolare di primo grado, è invece un piccolo danno alle fibre che si avverte come una fitta improvvisa e localizzata durante uno scatto, un calcio o un allungamento brusco. Se senti una fitta netta che peggiora contraendo il muscolo, fermati subito: continuare può trasformare uno stiramento in uno strappo.</p></div>
+    <h2 id="qual-e-la-differenza-tra-contrattura-e-stiramento">Qual è la differenza tra contrattura e stiramento?</h2>
+    <p>La differenza principale è che nella contrattura le fibre muscolari sono integre, mentre nello stiramento c'è un piccolo danno strutturale. La contrattura è un problema di funzione del muscolo; lo stiramento è già una lesione, anche se lieve.</p>
+    <p>La <strong>contrattura muscolare</strong> è un aumento di tensione del muscolo, che diventa duro, dolente e meno elastico. Di solito nasce da affaticamento, da un carico a cui il muscolo non era abituato o da una risposta di protezione: il sistema nervoso aumenta il tono di un muscolo per difendere una zona che percepisce come vulnerabile. Non si vede un danno alle fibre, e per questo l'ecografia di solito risulta normale.</p>
+    <p>Lo <strong>stiramento</strong>, nel linguaggio medico, corrisponde a una lesione muscolare di primo grado: un numero limitato di fibre si danneggia, spesso nel punto in cui il muscolo si unisce al tessuto connettivo che lo avvolge e lo collega al tendine. Quando il danno è più esteso si parla di <strong>strappo muscolare</strong>, cioè di una lesione di secondo o terzo grado.</p>
+    <p>Va detto che i termini non sono usati da tutti allo stesso modo. Nella lingua comune stiramento e strappo si confondono spesso, e le classificazioni più recenti usate in medicina dello sport preferiscono distinguere tra disturbi funzionali, senza danno visibile, e lesioni strutturali, con danno alle fibre. La contrattura rientra nei primi; stiramento e strappo nelle seconde.</p>
+    <h2 id="come-capisco-se-e-una-contrattura-o-uno-stiramento">Come capisco se è una contrattura o uno stiramento?</h2>
+    <p>Il segnale più utile è il modo in cui il dolore è comparso: <strong>una fitta improvvisa, in un momento preciso, fa pensare a una lesione; un indurimento che cresce poco a poco fa pensare a una contrattura.</strong> Poi contano la localizzazione del dolore e la risposta del muscolo quando lo usi.</p>
+    <p>Nella contrattura ti accorgi del problema in modo graduale, magari verso la fine dell'allenamento o il giorno dopo. Il dolore è diffuso, simile a un crampo che non si scioglie del tutto, e sotto le dita senti il muscolo teso come una corda. Riesci di solito a camminare e a muoverti, anche se con fastidio.</p>
+    <p>Nello stiramento ricordi esattamente il momento: lo scatto, il cambio di direzione, il calcio, la ripartenza. Senti una fitta netta, a volte descritta come una puntura o una sassata, in un punto che sai indicare con un dito. Nello strappo vero e proprio la sensazione è più violenta, spesso non riesci a continuare e nei giorni successivi può comparire un livido.</p>
+    <p>Alcuni elementi aiutano a orientarti:</p>
+    <ul>
+      <li>Esordio: graduale nella contrattura, improvviso nello stiramento e nello strappo.</li>
+      <li>Dolore: diffuso nella contrattura, puntiforme e localizzato nella lesione.</li>
+      <li>Contrazione contro resistenza: fastidiosa nella contrattura, chiaramente dolorosa nella lesione.</li>
+      <li>Allungamento: tirare il muscolo dà sollievo o tensione sopportabile nella contrattura, provoca dolore netto nella lesione.</li>
+      <li>Livido: assente nella contrattura, possibile nelle lesioni più importanti, spesso qualche centimetro più in basso del punto dolente per effetto della gravità.</li>
+      <li>Funzione: nella contrattura riesci quasi sempre a camminare normalmente; nello strappo zoppichi o non riesci a usare il muscolo.</li>
+    </ul>
+    <p>Nessuno di questi criteri da solo basta per una diagnosi. Esistono contratture molto dolorose e piccole lesioni che all'inizio sembrano poca cosa. Da non confondere anche con i DOMS, l'indolenzimento che compare uno o due giorni dopo un allenamento intenso o nuovo: è diffuso, simmetrico e si attenua da solo in pochi giorni.</p>
+    <h2 id="quali-sono-i-gradi-di-una-lesione-muscolare">Quali sono i gradi di una lesione muscolare?</h2>
+    <p>Nella classificazione più usata le lesioni muscolari si dividono in tre gradi, dal danno minimo alla rottura completa. Il grado conta perché orienta i tempi di recupero e il modo in cui si imposta la riabilitazione.</p>
+    <p>Il <strong>primo grado</strong> è lo stiramento: poche fibre danneggiate, dolore localizzato, forza poco ridotta. Spesso riesci a camminare senza difficoltà, ma scatti e allunghi fanno male.</p>
+    <p>Il <strong>secondo grado</strong> è una lesione parziale più estesa, lo strappo nel senso comune: dolore intenso, perdita di forza evidente, difficoltà a camminare, a volte una piccola depressione palpabile e un livido nei giorni successivi.</p>
+    <p>Il <strong>terzo grado</strong> è la rottura completa del muscolo o il distacco del tendine dall'osso. È raro, ma va riconosciuto in fretta: il muscolo non funziona, si può vedere o sentire un avvallamento evidente e, in alcune sedi come i flessori vicino al gluteo, può essere necessaria una valutazione chirurgica.</p>
+    <p>I tempi di recupero sono solo indicativi e cambiano molto in base al muscolo, alla sede precisa della lesione, allo sport che pratichi e a come viene gestito il carico. In generale una contrattura si risolve in pochi giorni; uno stiramento richiede da una a qualche settimana; una lesione di secondo grado diverse settimane; un terzo grado anche mesi. Le lesioni che coinvolgono il tendine interno al muscolo tendono a richiedere più tempo e più cautela.</p>
+    <p>I muscoli più colpiti sono quelli che lavorano allungandosi sotto carico: flessori della coscia, polpaccio, adduttori, quadricipite. Se il problema è dietro la coscia durante uno sprint, trovi un approfondimento sullo <a href="/blog/stiramento-ischiocrurali-sprint.html">stiramento dei flessori</a>; se la fitta è arrivata nel polpaccio, leggi l'articolo sullo <a href="/blog/strappo-polpaccio.html">stiramento del polpaccio</a>.</p>
+    <h2 id="devo-fermarmi-subito-cosa-fare-nei-primi-giorni">Devo fermarmi subito? Cosa fare nei primi giorni</h2>
+    <p>Se senti una fitta improvvisa e localizzata, sì: fermati subito e non provare a vedere se passa. Con una contrattura puoi spesso continuare a muoverti con prudenza, ma se il dolore aumenta durante l'attività la regola è la stessa.</p>
+    <p>Il motivo è semplice: un muscolo con alcune fibre danneggiate è più debole e meno coordinato. Continuare a scattare o calciare lo espone a sollecitazioni che non riesce più a sopportare, e uno stiramento può diventare uno strappo nel giro di pochi minuti.</p>
+    <div class="highlight-box"><p>Fitta netta durante un gesto preciso: smetti subito. Indurimento graduale e sopportabile: rallenta, ascolta il muscolo e non forzare. Nel dubbio, trattalo come una lesione finché non viene valutato.</p></div>
+    <p>Nei primi giorni dopo una sospetta lesione l'obiettivo è proteggere il muscolo senza immobilizzarlo. Riposo relativo significa evitare i gesti che provocano dolore, ma continuare a camminare e a muoverti se non fa male. Il ghiaccio può dare sollievo sul dolore; il suo effetto sulla guarigione è invece dibattuto, quindi usalo se ti fa stare meglio, senza aspettarti che acceleri il recupero. Anche l'uso degli antinfiammatori nelle prime fasi è discusso: valutalo con il medico.</p>
+    <p>Ci sono poi cose da evitare nei primi giorni di una lesione: stretching aggressivo sul muscolo dolente, massaggi profondi nel punto della lesione, calore intenso, alcol, e soprattutto i test fai da te in cui provi a correre o scattare per capire se va meglio. Sulla contrattura, invece, movimento leggero, calore e un lavoro manuale delicato sono in genere ben tollerati.</p>
+    <p>In fisioterapia la lesione muscolare non si cura con il riposo assoluto ma con il <strong>carico progressivo</strong>. Si parte da esercizi isometrici, cioè contrazioni senza movimento, dosati in base al dolore; poi si passa a esercizi con movimento, al lavoro eccentrico, in cui il muscolo si allunga mentre è in tensione, e infine alla corsa, agli allunghi, agli scatti e ai gesti dello sport. Ogni passaggio si fa quando il precedente è tollerato bene, non a calendario. Il ritorno allo sport si decide con test di forza, di mobilità e di gesto specifico: tornare appena il dolore sparisce è una delle cause più frequenti di ricaduta.</p>
+    <p>Nella contrattura si lavora soprattutto sulla causa: carichi di allenamento cresciuti troppo in fretta, recupero insufficiente, un muscolo che si irrigidisce per proteggere un'altra zona. Il trattamento manuale può ridurre la tensione, ma senza correggere la causa la contrattura tende a ripresentarsi.</p>
+    <h2 id="quando-preoccuparsi-e-andare-dal-medico">Quando preoccuparsi e andare dal medico?</h2>
+    <p>La maggior parte delle contratture e degli stiramenti si gestisce con la fisioterapia, ma alcuni segnali richiedono una valutazione medica rapida o il pronto soccorso.</p>
+    <ul>
+      <li>Hai sentito uno schiocco netto e ora c'è un avvallamento visibile o palpabile nel muscolo, oppure il muscolo non riesce più a contrarsi.</li>
+      <li>Gonfiore che aumenta rapidamente, molto teso, con dolore sproporzionato, formicolio o perdita di sensibilità: può indicare un ematoma importante o una sindrome compartimentale.</li>
+      <li>Dolore al polpaccio comparso senza un trauma chiaro, con gonfiore, calore e arrossamento, soprattutto dopo un viaggio lungo, un intervento, un periodo di immobilità o in terapia ormonale: va esclusa una trombosi venosa.</li>
+      <li>Dolori muscolari diffusi e intensi dopo uno sforzo estremo, con urine scure color tè o coca cola e grande debolezza: possibile rabdomiolisi, che richiede il pronto soccorso.</li>
+      <li>Livido esteso e in crescita se prendi anticoagulanti.</li>
+      <li>Dolore dopo una caduta o un colpo violento, con il sospetto di una frattura, oppure febbre e malessere generale associati al dolore muscolare.</li>
+    </ul>
+    <p>Se nessuno di questi segnali è presente ma il dolore non migliora nei giorni successivi, zoppichi ancora o non riesci a riprendere le attività quotidiane, è il momento di farti valutare. In caso di sospetta lesione di secondo o terzo grado, il medico può prescrivere un'ecografia o una risonanza magnetica per definirne estensione e sede.</p>
+    <h2 id="quando-farsi-valutare-e-come-si-svolge-la-visita">Quando farsi valutare e come si svolge la visita?</h2>
+    <p>Conviene farsi valutare quando hai sentito una fitta improvvisa durante l'attività, quando una contrattura si ripresenta sempre nello stesso muscolo o quando devi tornare a correre e giocare e non sai se il muscolo è pronto.</p>
+    <p>Nello studio di Viale Pasteur 56, a Roma EUR, la prima visita dura 45 minuti. Si parte dal colloquio: come e quando è comparso il dolore, che gesto stavi facendo, come sono stati i tuoi carichi di allenamento nelle settimane precedenti. Segue la valutazione funzionale, con palpazione del muscolo, test di contrazione contro resistenza, test di allungamento e prove di movimento adatte alla fase in cui ti trovi, per distinguere una contrattura da una lesione e capire quanto è coinvolto il muscolo.</p>
+    <p>Se emergono segnali che richiedono esami o un parere medico, te lo dico chiaramente. Altrimenti si imposta un piano di trattamento con obiettivi e criteri di progressione, e già alla prima visita ricevi gli esercizi da fare a casa. Non serve la ricetta medica per prenotare.</p>
+    <p>L'esperienza clinica alla base di questo articolo è quella di <a href="/chi-sono.html">Gianmarco Molinari</a>, fisioterapista sportivo in attività dal 2016, con Master in Fisioterapia Sportiva all'Università di Pisa e formazione in Manipolazione Fasciale Stecco. Se hai sentito quella fitta e vuoi capire cosa è successo e come tornare a muoverti, puoi <a href="/booking.html">prenotare la valutazione</a>.</p>
+<!-- CORPO:END -->
+
+    <div class="faq-section">
+      <h2 id="faq">Domande frequenti</h2>
+<!-- FAQ:START -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Con uno stiramento si può camminare?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Spesso sì: in uno stiramento di primo grado camminare è di solito possibile, mentre fanno male scatti, allunghi e contrazioni intense. Se invece zoppichi in modo evidente o non riesci a caricare la gamba, è probabile che la lesione sia più estesa. In entrambi i casi è utile una valutazione prima di riprendere lo sport.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Meglio caldo o freddo su una contrattura?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Sulla contrattura il calore è in genere ben tollerato perché aiuta il muscolo a rilassarsi, insieme a movimento leggero. Se invece sospetti uno stiramento, nei primi giorni è meglio evitare calore intenso sulla zona. Il ghiaccio può ridurre il dolore, ma il suo effetto sulla guarigione è ancora discusso.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Posso fare stretching se ho uno stiramento?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Nei primi giorni dopo uno stiramento lo stretching intenso sul muscolo dolente è sconsigliato, perché sollecita proprio le fibre danneggiate. Movimenti dolci entro il limite del dolore sono invece utili. L'allungamento si reintroduce in modo graduale, all'interno di un programma di carico progressivo.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Serve l'ecografia per capire se è uno stiramento?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Non sempre: in molti casi la storia del trauma e la valutazione clinica bastano a orientarsi. L'ecografia o la risonanza diventano utili quando si sospetta una lesione di secondo o terzo grado, quando il recupero non procede o quando serve definire con precisione i tempi di rientro in uno sportivo. La prescrizione degli esami spetta al medico.</p></div>
+      </div>
+<!-- FAQ:END -->
+    </div>
+
+    <div class="article-cta">
+      <h3>Hai bisogno di una valutazione?</h3>
+      <p>Prenota una prima visita: in 45 minuti capiamo da dove nasce il problema e costruiamo insieme un piano di trattamento su misura.</p>
+      <a href="/booking.html">Prenota la prima visita</a>
+    </div>
+  </article>
+
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <h4>Prenota una visita</h4>
+      <p>Prima valutazione completa con piano di trattamento personalizzato.</p>
+      <a href="/booking.html" class="sidebar-btn">Prenota ora</a>
+      <a href="https://wa.me/393282738164" class="sidebar-btn ghost" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+        Scrivici su WhatsApp
+      </a>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">In questo articolo</div>
+      <div class="toc">
+<!-- TOC:START -->
+        <a href="#qual-e-la-differenza-tra-contrattura-e-stiramento">Qual è la differenza tra contrattura e stiramento?</a>
+        <a href="#come-capisco-se-e-una-contrattura-o-uno-stiramento">Come capisco se è una contrattura o uno stiramento?</a>
+        <a href="#quali-sono-i-gradi-di-una-lesione-muscolare">Quali sono i gradi di una lesione muscolare?</a>
+        <a href="#devo-fermarmi-subito-cosa-fare-nei-primi-giorni">Devo fermarmi subito? Cosa fare nei primi giorni</a>
+        <a href="#quando-preoccuparsi-e-andare-dal-medico">Quando preoccuparsi e andare dal medico?</a>
+        <a href="#quando-farsi-valutare-e-come-si-svolge-la-visita">Quando farsi valutare e come si svolge la visita?</a>
+        <a href="#faq">Domande frequenti</a>
+<!-- TOC:END -->
+      </div>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">Articoli correlati</div>
+      <div class="toc">
+<!-- CORRELATI:START -->
+        <a href="/blog/conflitto-subacromiale-spalla.html">Conflitto subacromiale: perché la spalla fa male a metà movimento</a>
+        <a href="/blog/strappo-polpaccio.html">Stiramento del polpaccio: quando sembra una sassata dietro la gamba</a>
+<!-- CORRELATI:END -->
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="disclaimer">
+  I contenuti di questo articolo hanno scopo informativo e divulgativo e non sostituiscono
+  la valutazione clinica di un professionista sanitario. In caso di dolore o sintomi
+  persistenti, rivolgiti a un fisioterapista o al tuo medico.
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert"
+         onerror="this.style.display='none'; document.getElementById('logoFallbackFooter').style.display='inline';">
+    <span id="logoFallbackFooter" class="logo-fallback-footer">fisio<b>·</b>expert</span>
+  </div>
+  <span>P.IVA 14315091000 &nbsp;·&nbsp; <a href="/privacy-policy.html">Privacy policy</a> &nbsp;·&nbsp; <a href="#" data-preferenze-cookie>Preferenze cookie</a> &nbsp;·&nbsp; Roma</span>
+</footer>
+
+<script>
+  function toggleFaq(btn){var item=btn.closest('.faq-item');var isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(el){el.classList.remove('open')});if(!isOpen)item.classList.add('open')}
+</script>
+<!-- Banner consenso cookie. Blocco identico su tutte le pagine pubbliche. -->
+<style>
+  .cc-banner {
+    position: fixed; right: 20px; bottom: 20px; z-index: 9999;
+    width: calc(100% - 40px); max-width: 380px;
+    background: #ffffff; border: 1px solid rgba(26,26,26,0.1); border-radius: 16px;
+    padding: 20px 22px; box-shadow: 0 12px 40px rgba(26,26,26,0.14);
+    font-family: 'DM Sans', system-ui, sans-serif; color: #1a1a1a; text-align: left;
+  }
+  .cc-banner[hidden] { display: none; }
+  .cc-titolo { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2; margin: 0 36px 6px 0; color: #1a1a1a; }
+  .cc-testo { font-size: 14px; line-height: 1.6; color: #4a4a4a; margin: 0; }
+  .cc-testo a { color: #d4660e; text-decoration: underline; }
+  .cc-chiudi {
+    position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
+    border: none; background: transparent; color: #8a8a8a; font-size: 24px; line-height: 1;
+    cursor: pointer; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .cc-chiudi:hover { background: #f8f4ef; color: #1a1a1a; }
+  .cc-pulsanti { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .cc-btn {
+    font-family: 'DM Sans', system-ui, sans-serif; font-size: 15px; font-weight: 500;
+    height: 46px; border: none; border-radius: 10px; color: #ffffff; cursor: pointer; transition: background 0.2s;
+  }
+  .cc-rifiuta { background: #1a1a1a; }
+  .cc-rifiuta:hover { background: #3a3a3a; }
+  .cc-accetta { background: #f47920; }
+  .cc-accetta:hover { background: #d4660e; }
+  .cc-btn:focus-visible, .cc-chiudi:focus-visible, .cc-testo a:focus-visible { outline: 2px solid #f47920; outline-offset: 2px; }
+  @media (max-width: 600px) {
+    .cc-banner {
+      right: 0; bottom: 0; left: 0; width: 100%; max-width: none;
+      border-radius: 16px 16px 0 0; border-width: 1px 0 0;
+      padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+    }
+    .cc-titolo { font-size: 19px; }
+    .cc-testo { font-size: 13.5px; }
+  }
+</style>
+<div class="cc-banner" id="ccBanner" role="dialog" aria-labelledby="ccTitolo" aria-describedby="ccTesto" hidden>
+  <button type="button" class="cc-chiudi" id="ccChiudi" aria-label="Chiudi e rifiuta">&times;</button>
+  <p class="cc-titolo" id="ccTitolo">Cookie e annunci</p>
+  <p class="cc-testo" id="ccTesto">Uso i cookie di Google Ads solo per capire se gli annunci portano prenotazioni. Si attivano solo se accetti: se rifiuti, il sito funziona uguale. Dettagli nella <a href="/privacy-policy.html#cookie">cookie policy</a>.</p>
+  <div class="cc-pulsanti">
+    <button type="button" class="cc-btn cc-rifiuta" id="ccRifiuta">Rifiuta</button>
+    <button type="button" class="cc-btn cc-accetta" id="ccAccetta">Accetta</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var banner = document.getElementById('ccBanner');
+    if (!banner || !window.fxCookie) return;
+    function mostra() { banner.hidden = false; }
+    function nascondi() { banner.hidden = true; }
+    document.getElementById('ccAccetta').addEventListener('click', function () { fxCookie.accetta(); nascondi(); });
+    document.getElementById('ccRifiuta').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    document.getElementById('ccChiudi').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    // Qualsiasi elemento con data-preferenze-cookie riapre il banner (link nel footer, pulsante in privacy)
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-preferenze-cookie]') : null;
+      if (el) { e.preventDefault(); mostra(); document.getElementById('ccAccetta').focus(); }
+    });
+    if (fxCookie.scelta() === null) mostra();
+  })();
+</script>
+
+</body>
+</html>

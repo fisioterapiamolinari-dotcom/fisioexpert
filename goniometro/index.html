@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- connect-src 'self': la pagina non può inviare nulla fuori da questo sito, nemmeno le statistiche della libreria. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#14171a">
+<title>Goniometro | Fisio Expert</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/icona-app-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Goniometro">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--fondo:#14171a;--piano:#1f2428;--bordo:#383f45;--testo:#f5f2ee;--tenue:#aab1b7;--accento:#f47920;--sul:#1a1000;--verde:#6fd39a;--rosso:#ff8a7a;color-scheme:dark}
+html,body{height:100%}
+body{font:16px/1.45 system-ui,-apple-system,sans-serif;background:var(--fondo);color:var(--testo);overflow:hidden}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #ffc496;outline-offset:2px}
+[hidden]{display:none!important}
+.app{height:100dvh;max-width:720px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.schede{display:flex;gap:4px;padding:8px 12px 0}
+.schede button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:10px;font-weight:600;color:var(--tenue)}
+.schede [aria-selected=true]{color:var(--testo);border-color:var(--accento)}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+.campi{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 12px}
+.campi select{grid-row:2;grid-column:1/-1}
+.campi>*{min-width:0}
+input,select,textarea{width:100%;min-height:44px;background:var(--piano);border:1px solid var(--bordo);border-radius:10px;padding:8px 10px}
+.lato{display:flex;border:1px solid var(--bordo);border-radius:10px;overflow:hidden}
+.lato button{min-width:44px;min-height:44px;border:0;background:var(--piano);font-weight:700}
+.lato [aria-pressed=true]{background:var(--testo);color:var(--fondo)}
+.palco{position:relative;flex:1;min-height:0;background:#000;overflow:hidden}
+.palco canvas{width:100%;height:100%;object-fit:contain;display:block}
+.palco video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.valore{position:absolute;left:12px;top:10px;background:rgba(10,12,14,.78);border-radius:14px;padding:8px 14px;pointer-events:none}
+.valore b{display:block;font-size:54px;line-height:1;font-variant-numeric:tabular-nums}
+.valore span{font-size:13px;color:#d6dadd}
+.avviso{position:absolute;left:12px;right:12px;bottom:10px;background:rgba(10,12,14,.82);border-radius:10px;padding:9px 12px;font-size:14px;text-align:center}
+.rapidi{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}
+.rapidi button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.28);background:rgba(10,12,14,.72);font-size:13px;font-weight:600}
+.avvio{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px;background:var(--fondo);overflow:auto}
+.avvio h1{font-size:26px;line-height:1.15;text-wrap:balance}
+.avvio p{color:var(--tenue);max-width:46ch}
+.btn{min-height:50px;border-radius:12px;border:1px solid var(--bordo);background:var(--piano);padding:10px 16px;font-weight:650}
+.btn.primo{background:var(--accento);border-color:var(--accento);color:var(--sul)}
+.btn.rosso{color:var(--rosso)}
+.comandi{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px;padding:10px 12px}
+.comandi .attivo{background:#b3261e;border-color:#b3261e;color:#fff}
+.storico{overflow:auto;padding:14px 16px 32px;gap:12px}
+.storico h2{font-size:20px;margin-top:14px}
+.storico h3{font-size:16px;margin-bottom:6px}
+.vuoto,.piccolo{color:var(--tenue);font-size:14px}
+.gruppo{border-top:1px solid var(--bordo);padding:14px 0}
+.confronto{background:var(--piano);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:15px}
+.riga{display:flex;align-items:center;gap:10px;width:100%;padding:8px 0;background:none;border:0;text-align:left;min-height:52px}
+.riga img,.riga i{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--piano);flex:none}
+.riga div{flex:1;min-width:0}
+.riga b{font-size:20px;font-variant-numeric:tabular-nums}
+.su{color:var(--verde)}.giu{color:var(--rosso)}
+.fila{display:flex;flex-wrap:wrap;gap:8px}
+.fila .btn{flex:1 1 130px}
+dialog{width:100%;max-width:720px;height:100dvh;max-height:none;margin:0 auto;border:0;background:var(--fondo);color:var(--testo);padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+dialog[open]{display:flex;flex-direction:column;gap:10px}
+dialog .foto{flex:1;min-height:160px;background:#000;border-radius:12px;overflow:hidden}
+dialog canvas,dialog video{width:100%;height:100%;object-fit:contain;display:block}
+#edCanvas{touch-action:none;cursor:grab}
+.esito{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.esito b{font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--testo);color:var(--fondo);padding:10px 16px;border-radius:10px;font-weight:600;max-width:90vw;z-index:9}
+@media (orientation:landscape) and (max-height:520px){.campi{grid-template-columns:1fr 1.5fr auto}.campi select{grid-row:1;grid-column:2}.campi,.comandi{padding-block:5px}.schede{padding-top:0}.schede button{padding:5px}.valore b{font-size:38px}.rapidi{flex-direction:row}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="schede" role="tablist">
+    <button role="tab" id="tabMisura" aria-selected="true">Misura</button>
+    <button role="tab" id="tabStorico" aria-selected="false">Storico</button>
+  </div>
+
+  <main id="vMisura">
+    <div class="campi">
+      <input id="codice" list="codici" placeholder="Codice paziente" aria-label="Codice paziente" autocomplete="off" autocapitalize="characters" maxlength="30">
+      <datalist id="codici"></datalist>
+      <select id="movimento" aria-label="Movimento"></select>
+      <div class="lato" role="group" aria-label="Lato">
+        <button data-lato="dx" aria-pressed="true">DX</button><button data-lato="sx" aria-pressed="false">SX</button>
+      </div>
+    </div>
+    <div class="palco">
+      <video id="video" playsinline muted></video>
+      <canvas id="canvas" width="720" height="960"></canvas>
+      <div class="valore" id="boxValore" hidden><b id="valore">–</b><span id="sotto"></span></div>
+      <div class="rapidi" id="rapidi" hidden>
+        <button id="zero">Imposta zero</button>
+        <button id="inverti">Inverti ±</button>
+        <button id="gira">Gira camera</button>
+        <button id="galleria">Da galleria</button>
+        <button id="chiudiVideo" hidden>Torna alla camera</button>
+      </div>
+      <div class="avviso" id="avviso" role="status" hidden></div>
+      <div class="avvio" id="avvio">
+        <h1>Misura i gradi con la fotocamera</h1>
+        <p>Telefono fermo e dritto, a circa 3 metri, all'altezza dell'articolazione. Inquadra il paziente intero, di lato o di fronte come indicato.</p>
+        <p>Foto, video e misure restano su questo telefono.</p>
+        <button class="btn primo" id="apri">Apri la fotocamera</button>
+        <button class="btn" id="importa">Usa una foto o un video già fatto</button>
+        <p id="errore" role="alert"></p>
+      </div>
+      <input type="file" id="file" accept="image/*,video/*" hidden>
+    </div>
+    <div class="comandi">
+      <button class="btn" id="foto" disabled>Foto</button>
+      <button class="btn primo" id="misura" disabled>Inizia misura</button>
+      <button class="btn" id="rec" disabled>Video</button>
+    </div>
+  </main>
+
+  <main id="vStorico" class="storico" hidden>
+    <select id="filtro" aria-label="Paziente"></select>
+    <div id="elenco"></div>
+    <h2>Copia di sicurezza</h2>
+    <p class="piccolo">Le misure sono solo su questo telefono: se cancelli i dati del browser o cambi telefono, si perdono. Salva una copia ogni tanto e conservala in un posto protetto.</p>
+    <div class="fila">
+      <button class="btn" id="esporta">Salva copia</button>
+      <button class="btn" id="ripristina">Ripristina copia</button>
+      <button class="btn" id="csv">Tabella per Excel</button>
+    </div>
+    <input type="file" id="fileCopia" accept=".json,application/json" hidden>
+    <h2>Quanto è precisa</h2>
+    <p class="piccolo">È una stima su immagine piana, non sostituisce il goniometro. Differenze di pochi gradi possono dipendere dall'inquadratura: confronta misure fatte dalla stessa distanza e angolazione. Le rotazioni non si misurano. Per la caviglia controlla sempre i punti a mano.</p>
+  </main>
+</div>
+
+<dialog id="editor" aria-labelledby="edTitolo">
+  <h2 id="edTitolo" tabindex="-1" autofocus style="font-size:18px;outline:0"></h2>
+  <div class="foto"><canvas id="edCanvas"></canvas></div>
+  <div class="esito"><b id="edValore"></b><span id="edDettaglio"></span></div>
+  <p class="piccolo" id="edAiuto">Se un punto non è sull'articolazione, trascinalo: i gradi si aggiornano.</p>
+  <input id="edNota" placeholder="Nota (facoltativa)" aria-label="Nota" maxlength="200">
+  <div class="fila">
+    <button class="btn primo" id="edSalva">Salva misura</button>
+    <button class="btn" id="edCondividi">Salva o invia foto</button>
+    <button class="btn rosso" id="edElimina">Elimina</button>
+    <button class="btn" id="edChiudi">Chiudi</button>
+  </div>
+</dialog>
+
+<dialog id="dlgVideo" aria-label="Video registrato">
+  <div class="foto"><video id="vidAnteprima" controls playsinline></video></div>
+  <p class="piccolo">Il video non viene conservato nell'app: salvalo adesso sul telefono.</p>
+  <div class="fila">
+    <button class="btn primo" id="vidSalva">Salva o invia video</button>
+    <button class="btn rosso" id="vidChiudi">Scarta</button>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

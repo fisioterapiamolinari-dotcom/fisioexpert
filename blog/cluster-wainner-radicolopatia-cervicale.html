@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Ads + consenso cookie (Consent Mode v2, modalità base).
+     Blocco identico su tutte le pagine pubbliche: il tag Google Ads (e Tag Manager, dove c'è) si carica SOLO dopo che il visitatore accetta. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
+
+  window.fxCookie = (function () {
+    var ID_ADS = 'AW-18400590631';
+    var CHIAVE = 'fx_consenso_cookie';
+    var DURATA_MS = 182 * 24 * 60 * 60 * 1000; // 6 mesi, poi il banner ricompare
+    var caricato = false;
+
+    function leggi() {
+      try {
+        var v = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
+        if (v && (v.scelta === 'si' || v.scelta === 'no') && (Date.now() - v.data) < DURATA_MS) return v.scelta;
+      } catch (e) {}
+      return null;
+    }
+
+    function salva(scelta) {
+      try { localStorage.setItem(CHIAVE, JSON.stringify({ scelta: scelta, data: Date.now() })); } catch (e) {}
+    }
+
+    // Modalità avanzata del Consent Mode: il tag di Google Ads si carica sempre,
+    // ma finché il visitatore non accetta lavora senza cookie (consenso 'denied')
+    // e invia a Google solo segnali anonimi, che servono a stimare le conversioni.
+    var tagCaricato = false;
+    function caricaTag() {
+      if (tagCaricato) return;
+      tagCaricato = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID_ADS;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', ID_ADS, { send_page_view: false });
+    }
+
+    // Solo misurazione conversioni: niente pubblicità personalizzata, niente Analytics
+    function caricaGoogle() {
+      if (caricato) return;
+      caricato = true;
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+      caricaTag();
+      if (window.fxCaricaGTM) window.fxCaricaGTM();
+    }
+
+    function cancellaCookieGoogle() {
+      var host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var nome = c.split('=')[0].trim();
+        if (/^(_gcl_|_gac_)/.test(nome)) {
+          ['', 'domain=' + host + ';', 'domain=.' + host + ';'].forEach(function (d) {
+            document.cookie = nome + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; ' + d;
+          });
+        }
+      });
+    }
+
+    if (leggi() === 'si') caricaGoogle();
+
+    return {
+      scelta: leggi,
+      accetta: function () { salva('si'); caricaGoogle(); },
+      rifiuta: function () {
+        salva('no');
+        if (caricato) {
+          gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        }
+        cancellaCookieGoogle();
+      },
+      // Usata dai pulsanti WhatsApp e dalla conferma prenotazione. Senza consenso
+      // il tag non è caricato: l'evento resta nel browser e a Google non arriva nulla.
+      conversione: function (etichetta) {
+        if (!etichetta) return;
+        gtag('event', 'conversion', { send_to: ID_ADS + '/' + etichetta });
+      }
+    };
+  })();
+</script>
+<title>Cluster di Wainner: guida per fisioterapisti | Fisio Expert Roma</title>
+<meta name="description" content="I 4 test del cluster di Wainner per la radicolopatia cervicale: come si eseguono, cosa cambia con 3 o 4 positivi e quali limiti ha lo studio del 2003.">
+<link rel="canonical" href="https://fisioexpert.it/blog/cluster-wainner-radicolopatia-cervicale.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cluster di Wainner: guida per fisioterapisti | Fisio Expert Roma">
+<meta property="og:description" content="I 4 test del cluster di Wainner per la radicolopatia cervicale: come si eseguono, cosa cambia con 3 o 4 positivi e quali limiti ha lo studio del 2003.">
+<meta property="og:url" content="https://fisioexpert.it/blog/cluster-wainner-radicolopatia-cervicale.html">
+<meta property="og:image" content="https://fisioexpert.it/logo.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "Cluster di Wainner: guida per fisioterapisti", "url": "https://fisioexpert.it/blog/cluster-wainner-radicolopatia-cervicale.html", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "inLanguage": "it-IT", "audience": {"@type": "MedicalAudience", "audienceType": "Fisioterapisti"}, "author": {"@type": "Person", "@id": "https://fisioexpert.it/chi-sono.html#gianmarco", "name": "Gianmarco Molinari", "jobTitle": "Fisioterapista Sportivo", "url": "https://fisioexpert.it/chi-sono.html"}, "publisher": {"@type": "Physiotherapy", "@id": "https://fisioexpert.it/#studio", "name": "Fisio Expert Roma", "url": "https://fisioexpert.it/"}, "citation": "https://doi.org/10.1097/00007632-200301010-00014", "mainEntity": {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quali sono i quattro test del cluster di Wainner?", "acceptedAnswer": {"@type": "Answer", "text": "ULTT A, rotazione cervicale verso il lato coinvolto inferiore a 60°, test di distrazione cervicale e Spurling A."}}, {"@type": "Question", "name": "Quanti test devono essere positivi?", "acceptedAnswer": {"@type": "Answer", "text": "Con tre positivi la probabilità di radicolopatia passa dal 23% al 65%, con quattro arriva al 90%. Con due resta praticamente uguale, al 21%. Sono valori riferiti ai pazienti dello studio."}}, {"@type": "Question", "name": "Un ULTT A positivo basta per pensare a una radicolopatia?", "acceptedAnswer": {"@type": "Answer", "text": "No. La specificità era 0,22, quindi era positivo anche in circa 78 persone su 100 senza radicolopatia. È più utile quando è negativo."}}, {"@type": "Question", "name": "Il cluster di Wainner è stato validato?", "acceptedAnswer": {"@type": "Answer", "text": "Lo studio del 2003 chiedeva una validazione. Nel 2026 Grondin e colleghi hanno pubblicato una validazione indipendente su 85 persone, con valori paragonabili a quelli originali. Il campione resta piccolo."}}, {"@type": "Question", "name": "Spurling A o Spurling B?", "acceptedAnswer": {"@type": "Answer", "text": "Nel cluster c'è la variante A: inclinazione passiva verso il lato sintomatico e sovrapressione di circa 7 kg, senza rotazione né estensione. In questo studio la B era meno specifica, 0,74 contro 0,86."}}]}, "description": "I 4 test del cluster di Wainner per la radicolopatia cervicale: come si eseguono, cosa cambia con 3 o 4 positivi e quali limiti ha lo studio del 2003."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fisioexpert.it/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://fisioexpert.it/blog/"}, {"@type": "ListItem", "position": 3, "name": "Cluster di Wainner per la radicolopatia cervicale: lo studio del 2003 spiegato ai fisioterapisti", "item": "https://fisioexpert.it/blog/cluster-wainner-radicolopatia-cervicale.html"}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#1a1a1a;--ink-soft:#4a4a4a;--ink-muted:#8a8a8a;--accent:#f47920;--accent-dark:#d4660e;--accent-light:rgba(244,121,32,0.08);--warm:#f8f4ef;--warm-dark:#ede8e0;--white:#ffffff;--border:rgba(26,26,26,0.1);--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'Montserrat',system-ui,sans-serif}
+  body{font-family:var(--sans);background:var(--warm);color:var(--ink);line-height:1.6}
+  nav{position:sticky;top:0;z-index:100;background:rgba(248,244,239,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 4rem;height:64px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:inline-flex;align-items:center;text-decoration:none}
+  .header-logo{height:36px;width:auto;display:block}
+  .logo-fallback{display:none;font-family:var(--mono);font-weight:700;font-size:1rem;color:var(--ink);letter-spacing:-0.01em}
+  .logo-fallback b{color:var(--accent);font-weight:inherit}
+  .nav-back{font-size:0.875rem;color:var(--accent);text-decoration:none;font-weight:500}
+  .nav-back:hover{text-decoration:underline}
+  .article-hero{background:var(--white);border-bottom:1px solid var(--border);padding:4rem 4rem 3rem}
+  .breadcrumb{font-size:0.8rem;color:var(--ink-muted);margin-bottom:1.5rem}
+  .breadcrumb a{color:var(--accent);text-decoration:none}
+  .article-category{display:inline-block;background:var(--accent);color:var(--white);font-size:0.7rem;font-weight:500;padding:4px 12px;border-radius:100px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1.25rem}
+  .article-hero h1{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;color:var(--ink);margin-bottom:1rem;max-width:700px}
+  .article-meta{font-size:0.82rem;color:var(--ink-muted)}
+  .article-meta span{margin-right:1.5rem}
+  .article-layout{display:grid;grid-template-columns:1fr 300px;gap:3rem;max-width:1100px;margin:0 auto;padding:3rem 4rem 5rem;align-items:start}
+  .article-body h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin:2.5rem 0 0.75rem;line-height:1.25}
+  .article-body h3{font-size:1.05rem;font-weight:500;color:var(--ink);margin:1.75rem 0 0.5rem}
+  .article-body p{font-size:1rem;color:var(--ink-soft);line-height:1.8;margin-bottom:1.25rem}
+  .article-body a{color:var(--accent);text-decoration:none}
+  .article-body a:hover{text-decoration:underline}
+  .article-body ul{margin:0.5rem 0 1.25rem;list-style:none;padding:0}
+  .article-body ul li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0 0.3rem 1.25rem;position:relative}
+  .article-body ul li::before{content:'';position:absolute;left:0;top:0.75rem;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .article-body ol{margin:0.5rem 0 1.25rem;padding-left:1.35rem}
+  .article-body ol li{font-size:1rem;color:var(--ink-soft);line-height:1.7;padding:0.3rem 0}
+  .article-body .highlight-box{background:var(--accent-light);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:1.5rem 0}
+  .article-body .highlight-box p{margin:0;color:var(--ink)}
+  .article-body strong{color:var(--ink);font-weight:500}
+  .article-body hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
+  .sidebar{position:sticky;top:80px}
+  .sidebar-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.25rem}
+  .sidebar-card h4{font-family:var(--serif);font-size:1.1rem;color:var(--ink);margin-bottom:0.75rem}
+  .sidebar-card p{font-size:0.875rem;color:var(--ink-muted);line-height:1.6;margin-bottom:1rem}
+  .sidebar-btn{display:block;background:var(--accent);color:var(--white);text-align:center;padding:12px;border-radius:100px;text-decoration:none;font-size:0.875rem;font-weight:500;transition:background 0.2s}
+  .sidebar-btn:hover{background:var(--accent-dark)}
+  .sidebar-btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--border);margin-top:0.5rem;display:flex;align-items:center;justify-content:center;gap:6px}
+  .sidebar-btn.ghost:hover{border-color:var(--accent);background:var(--accent-light)}
+  .toc-title{font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.75rem}
+  .toc a{display:block;font-size:0.85rem;color:var(--ink-soft);text-decoration:none;padding:0.3rem 0;border-left:2px solid var(--border);padding-left:0.75rem;transition:border-color 0.2s,color 0.2s}
+  .toc a:hover{border-color:var(--accent);color:var(--accent)}
+  .faq-section{margin-top:3rem}
+  .faq-section h2{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin-bottom:1.25rem}
+  .faq-item{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:0.75rem;background:var(--white)}
+  .faq-question{width:100%;text-align:left;background:none;border:none;padding:1.1rem 1.25rem;font-family:var(--sans);font-size:0.97rem;font-weight:500;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color 0.2s}
+  .faq-question:hover{color:var(--accent)}
+  .faq-icon{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:300;line-height:1;transition:transform 0.25s}
+  .faq-item.open .faq-icon{transform:rotate(45deg)}
+  .faq-answer{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.25s;padding:0 1.25rem}
+  .faq-item.open .faq-answer{max-height:400px;padding:0 1.25rem 1.25rem}
+  .faq-answer p{font-size:0.93rem;color:var(--ink-soft);line-height:1.75;margin:0}
+  .article-cta{background:var(--ink);color:var(--white);border-radius:16px;padding:2rem;margin-top:3rem;text-align:center}
+  .article-cta h3{color:var(--white);font-family:var(--serif);font-size:1.4rem;margin-bottom:0.5rem}
+  .article-cta p{font-size:0.9rem;color:rgba(255,255,255,0.7);margin-bottom:1.25rem;line-height:1.6}
+  .article-cta a{display:inline-block;background:var(--accent);color:var(--white);padding:13px 28px;border-radius:100px;text-decoration:none;font-weight:500;font-size:0.95rem;transition:background 0.2s}
+  .article-cta a:hover{background:var(--accent-dark)}
+  .disclaimer{max-width:1100px;margin:0 auto;padding:0 4rem 3rem;font-size:0.78rem;color:var(--ink-muted);line-height:1.7}
+  footer{background:var(--ink);color:rgba(255,255,255,0.5);padding:2.5rem 5rem;font-size:0.82rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+  .footer-logo{display:flex;align-items:center;gap:10px}
+  .footer-logo img{height:24px;width:auto;display:block;filter:invert(1);opacity:0.85}
+  .logo-fallback-footer{display:none;font-family:var(--mono);font-weight:700;font-size:0.95rem;color:rgba(255,255,255,0.8)}
+  .logo-fallback-footer b{color:var(--accent);font-weight:inherit}
+  footer a{color:rgba(255,255,255,0.5);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+  @media(max-width:900px){nav,.article-hero{padding-left:1.5rem;padding-right:1.5rem}.article-layout{grid-template-columns:1fr;padding:2rem 1.5rem;gap:2rem}.sidebar{position:static}.disclaimer{padding:0 1.5rem 2rem}footer{padding:2rem 1.5rem;flex-direction:column;text-align:center}}
+  .article-layout>*{min-width:0}
+  .article-body h2,.article-body h3{scroll-margin-top:80px}
+  .article-body .tab{overflow-x:auto;margin:1rem 0 1.5rem;background:var(--white);border:1px solid var(--border);border-radius:12px}
+  .article-body table{width:100%;border-collapse:collapse;font-size:0.9rem;line-height:1.5;font-variant-numeric:tabular-nums}
+  .article-body th,.article-body td{text-align:left;vertical-align:top;padding:0.65rem 0.9rem;border-bottom:1px solid var(--border);color:var(--ink-soft)}
+  .article-body tr:last-child>*{border-bottom:none}
+  .article-body th{color:var(--ink);font-weight:500}
+  .article-body thead th{background:var(--warm-dark)}
+  .article-body .nota-tab{font-size:0.85rem;margin-top:-1rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://fisioexpert.it" class="logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert" class="header-logo"
+         onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline';">
+    <span id="logoFallback" class="logo-fallback">fisio<b>·</b>expert</span>
+  </a>
+  <a class="nav-back" href="/blog/">← Blog</a>
+</nav>
+
+<div class="article-hero">
+  <div class="breadcrumb"><a href="/">Home</a> &nbsp;/&nbsp; <a href="/blog/">Blog</a> &nbsp;/&nbsp; Per fisioterapisti</div>
+  <span class="article-category">Per fisioterapisti</span>
+  <h1>Cluster di Wainner per la radicolopatia cervicale: lo studio del 2003 spiegato ai fisioterapisti</h1>
+  <div class="article-meta"><span>Gennaio 2027</span><span>Lettura: 16 minuti</span><span>di <a href="/chi-sono.html" style="color:inherit;text-decoration:underline">Gianmarco Molinari</a>, fisioterapista</span></div>
+</div>
+
+<div class="article-layout">
+  <article class="article-body">
+<!-- CORPO:START -->
+    <div class="highlight-box in-breve"><p><strong>In breve.</strong> Nel 2003 Wainner e colleghi hanno confrontato 34 elementi dell'esame clinico con l'elettromiografia, in 82 pazienti. Quattro test insieme (ULTT A, rotazione cervicale sotto i 60°, distrazione, Spurling A) indicano una radicolopatia cervicale meglio di qualsiasi test singolo: con 3 positivi la probabilità passa dal 23% al 65%, con 4 al 90%. L'ULTT A negativo è il dato più utile per escluderla. I pazienti con radicolopatia però erano 19, e gli intervalli di confidenza sono molto larghi.</p></div>
+    <p>Se lavori con il collo, il "cluster di Wainner" lo conosci già. Quattro test, e una percentuale che si ricorda facilmente: 90%.</p>
+    <p>Quella percentuale ha un contesto, e nel testo originale è sparso tra metodi, tabelle e discussione. Qui trovi lo studio riordinato nella sequenza in cui serve a te: prima cosa portarti in ambulatorio, poi come eseguire i test, poi i numeri, infine quanto fidarti.</p>
+    <p><strong>Come leggere questa pagina.</strong> Il testo riporta quello che c'è nello studio. Le considerazioni e i calcoli che nello studio non ci sono stanno nei riquadri "Nota di lettura", oppure sono indicati come calcoli nostri.</p>
+
+    <h2 id="scheda">Lo studio in una tabella</h2>
+    <div class="tab"><table>
+      <tbody>
+        <tr><th scope="row">Domanda</th><td>Quanto sono affidabili e accurati i singoli elementi dell'esame clinico per la radicolopatia cervicale? Esiste una combinazione migliore?</td></tr>
+        <tr><th scope="row">Disegno</th><td>Studio prospettico di accuratezza, con esaminatori in cieco</td></tr>
+        <tr><th scope="row">Pazienti</th><td>82 (41 uomini e 41 donne), età media 45 ± 12 anni, inviati ai laboratori di elettrofisiologia di quattro strutture tra dicembre 1998 e aprile 2000</td></tr>
+        <tr><th scope="row">Sospetto all'invio</th><td>Radicolopatia cervicale o sindrome del tunnel carpale</td></tr>
+        <tr><th scope="row">Test studiati</th><td>34 elementi dell'esame clinico, più VAS e Neck Disability Index</td></tr>
+        <tr><th scope="row">Riferimento</th><td>Elettromiografia ad ago e studio della conduzione nervosa</td></tr>
+        <tr><th scope="row">Radicolopatia confermata</th><td>19 pazienti (23%); 18 usati per l'accuratezza, perché uno ha lasciato lo studio</td></tr>
+        <tr><th scope="row">Risultato principale</th><td>Un cluster di 4 test, con LR+ di 30,3 quando sono tutti positivi (IC 95%: 1,7-538,2)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="perche">Perché serviva questo studio</h2>
+    <p>Gli autori definiscono la radicolopatia cervicale come un disturbo della radice nervosa cervicale. La causa più comune è un'ernia del disco o un'altra lesione che occupa spazio, con infiammazione della radice, conflitto o entrambi.</p>
+    <p>Il punto di partenza sono tre problemi:</p>
+    <ul>
+      <li>non esistevano criteri accettati da tutti per definirla;</li>
+      <li>immagini ed elettrofisiologia erano considerate i mezzi più accurati, ma costano e sono fastidiose;</li>
+      <li>i libri descrivevano molti test clinici, quasi sempre senza dire quanto fossero accurati.</li>
+    </ul>
+    <p>Da qui i due obiettivi: misurare affidabilità e accuratezza dei singoli elementi, e trovare la combinazione migliore.</p>
+
+    <h2 id="cluster">I quattro test del cluster e come sono stati eseguiti</h2>
+    <p>Questa è la parte da leggere con più attenzione. I numeri valgono per i test fatti in questo modo. Gli autori lo dicono chiaramente: due varianti dello stesso test hanno dato risultati diversi, quindi la definizione operativa conta.</p>
+
+    <h3>1. Upper limb tension test A (ULTT A)</h3>
+    <p>Paziente supino. Sull'arto sintomatico l'esaminatore aggiunge in sequenza:</p>
+    <ol>
+      <li>depressione della scapola;</li>
+      <li>abduzione della spalla;</li>
+      <li>supinazione dell'avambraccio, estensione di polso e dita;</li>
+      <li>rotazione esterna della spalla;</li>
+      <li>estensione del gomito;</li>
+      <li>inclinazione cervicale controlaterale, poi omolaterale.</li>
+    </ol>
+    <p>Per tutta la manovra si chiede al paziente se i sintomi si riproducono. <strong>È positivo se c'è almeno una di queste condizioni:</strong></p>
+    <ul>
+      <li>riproduce i sintomi del paziente;</li>
+      <li>c'è una differenza tra i due lati superiore a 10° nell'estensione del gomito, a sequenza completata;</li>
+      <li>sul lato sintomatico, l'inclinazione controlaterale aumenta i sintomi oppure quella omolaterale li riduce.</li>
+    </ul>
+
+    <h3>2. Rotazione cervicale verso il lato coinvolto inferiore a 60°</h3>
+    <p>Paziente seduto, collo in posizione neutra, con un riferimento sul muro all'altezza degli occhi. Prima fa due ripetizioni di riscaldamento per ogni direzione, poi si prende una sola misura. La rotazione è stata misurata con un goniometro a bracci lunghi. <strong>È positivo sotto i 60° verso il lato dei sintomi.</strong></p>
+
+    <h3>3. Test di distrazione cervicale</h3>
+    <p>Paziente supino. L'esaminatore prende mento e occipite, flette il collo fino a una posizione comoda e applica gradualmente una trazione fino a circa 14 kg. <strong>È positivo se i sintomi si riducono o scompaiono.</strong></p>
+
+    <h3>4. Spurling A</h3>
+    <p>Paziente seduto. Il collo viene inclinato passivamente verso il lato sintomatico, poi si applica una sovrapressione di circa 7 kg sulla testa. <strong>È positivo se riproduce i sintomi.</strong> Niente rotazione e niente estensione: quelle appartengono alla variante B, che qui ha funzionato meno bene.</p>
+
+    <div class="highlight-box"><p><strong>Un dettaglio che cambia il risultato.</strong> Per "sintomi" lo studio intende sempre e solo quelli legati al problema del paziente. Tensione, fastidio locale o un formicolio che non riconosce non rendono positivo un test basato sulla riproduzione dei sintomi.</p></div>
+
+    <h2 id="numeri-cluster">Cosa succede con 2, 3 o 4 test positivi</h2>
+    <p>La probabilità di partenza è il 23%, cioè la quota di pazienti con radicolopatia in questo gruppo. Il cluster la sposta così:</p>
+    <div class="tab"><table>
+      <thead><tr><th>Test positivi</th><th>Probabilità dopo</th><th>LR+ (IC 95%)</th><th>Sens.</th><th>Spec.</th></tr></thead>
+      <tbody>
+        <tr><td>Due</td><td>21%</td><td>0,88 (<a href="#incongruenze">vedi nota</a>)</td><td>0,39</td><td>0,56</td></tr>
+        <tr><td>Tre</td><td><strong>65%</strong></td><td>6,1 (2,0-18,6)</td><td>0,39</td><td>0,94</td></tr>
+        <tr><td>Quattro</td><td><strong>90%</strong></td><td>30,3 (1,7-538,2)</td><td>0,24</td><td>0,99</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><strong>Due positivi non spostano nulla:</strong> da 23% a 21%.</li>
+      <li><strong>Tre positivi sono il primo risultato che pesa.</strong> Per gli autori, da tre in su la condizione è probabile e può essere indicato un approfondimento.</li>
+      <li><strong>Quattro positivi sono un'indicazione forte ma rara.</strong> La sensibilità è 0,24: circa tre pazienti con radicolopatia su quattro non hanno tutti e quattro i test positivi.</li>
+    </ul>
+    <div class="highlight-box"><p><strong>Nota di lettura.</strong> Il cluster serve a confermare, non a escludere. Con una sensibilità di 0,39 a tre test, molti pazienti con radicolopatia restano sotto la soglia. Lo studio non riporta un LR negativo per il cluster. Ricavandolo da sensibilità e specificità viene circa 0,65: chi ha meno di tre test positivi scenderebbe solo dal 23% al 16% circa.</p></div>
+
+    <h2 id="escludere">L'ULTT A: utile soprattutto quando è negativo</h2>
+    <p>L'ULTT A ha una sensibilità di 0,97 e una specificità di 0,22. Il suo LR negativo, 0,12, è il migliore dello studio. Se è negativo, la probabilità di radicolopatia scende dal 23% al 3%. Gli autori lo paragonano allo straight leg raise per la radicolopatia lombare e lo propongono come test di screening.</p>
+    <p>Da positivo, invece, dice poco. Il suo LR+ è 1,3.</p>
+    <p>Per vederlo meglio, immagina 1.000 pazienti come quelli dello studio. È un calcolo nostro, fatto con i valori pubblicati:</p>
+    <div class="tab"><table>
+      <thead><tr><th>ULTT A</th><th>Con radicolopatia (230)</th><th>Senza radicolopatia (770)</th><th>Quindi</th></tr></thead>
+      <tbody>
+        <tr><td>Positivo</td><td>223</td><td>601</td><td>Su 824 positivi, circa il 27% ha la radicolopatia</td></tr>
+        <tr><td>Negativo</td><td>7</td><td>169</td><td>Su 176 negativi, circa il 4% ha la radicolopatia</td></tr>
+      </tbody>
+    </table></div>
+    <p>Il 4% al posto del 3% dello studio dipende solo dagli arrotondamenti.</p>
+    <div class="highlight-box"><p><strong>Nota di lettura.</strong> L'intervallo di confidenza di quel LR negativo va da 0,01 a 1,9 e quindi comprende 1, cioè "il test non cambia nulla". Gli autori scrivono che con un ULTT A negativo la radicolopatia può essere sostanzialmente esclusa. Il valore centrale va in quella direzione, ma con questi numeri la certezza non c'è.</p></div>
+
+    <h2 id="singoli-test">Quali altri elementi dell'esame erano utili</h2>
+    <p>Gli autori hanno considerato accettabile un elemento con LR+ di almeno 2 oppure LR- di 0,50 o meno. Ecco quelli che superano la soglia nelle tabelle, in ordine di LR+.</p>
+    <div class="tab"><table>
+      <thead><tr><th>Elemento</th><th>Sens.</th><th>Spec.</th><th>LR+ (IC 95%)</th><th>LR- (IC 95%)</th></tr></thead>
+      <tbody>
+        <tr><td>Riflesso bicipitale</td><td>0,24</td><td>0,95</td><td>4,9 (1,2-20,0)</td><td>0,80 (0,61-1,1)</td></tr>
+        <tr><td><strong>Distrazione</strong></td><td>0,44</td><td>0,90</td><td>4,4 (1,8-11,1)</td><td>0,62 (0,40-0,90)</td></tr>
+        <tr><td>Forza del bicipite</td><td>0,24</td><td>0,94</td><td>3,7 (1,0-13,3)</td><td>0,82 (0,62-1,1)</td></tr>
+        <tr><td><strong>Spurling A</strong></td><td>0,50</td><td>0,86</td><td>3,5 (1,6-7,5)</td><td>0,58 (0,36-0,94)</td></tr>
+        <tr><td>Valsalva</td><td>0,22</td><td>0,94</td><td>3,5 (0,97-12,6)</td><td>0,83 (0,64-1,1)</td></tr>
+        <tr><td>Sintomi più fastidiosi a spalla o scapola</td><td>0,38</td><td>0,84</td><td>2,3 (1,0-5,4)</td><td>non riportato</td></tr>
+        <tr><td>I sintomi migliorano muovendo il collo</td><td>0,65</td><td>0,71</td><td>2,23 (1,3-3,8)</td><td>0,50 (0,26-0,97)</td></tr>
+        <tr><td>Sensibilità C5</td><td>0,29</td><td>0,86</td><td>2,1 (0,79-5,3)</td><td>0,82 (0,60-1,1)</td></tr>
+        <tr><td>Forza del deltoide</td><td>0,24</td><td>0,89</td><td>2,1 (0,70-6,4)</td><td>0,86 (0,65-1,1)</td></tr>
+        <tr><td>Abduzione della spalla</td><td>0,17</td><td>0,92</td><td>2,1 (0,55-8,0)</td><td>0,91 (0,73-1,1)</td></tr>
+        <tr><td><strong>Rotazione verso il lato coinvolto &lt; 60°</strong></td><td>0,89</td><td>0,49</td><td>1,8 (1,3-2,4)</td><td>0,23 (0,06-0,85)</td></tr>
+        <tr><td>Flessione cervicale &lt; 55°</td><td>0,89</td><td>0,41</td><td>1,5 (1,2-2,0)</td><td>0,27 (0,07-1,0)</td></tr>
+        <tr><td><strong>ULTT A</strong></td><td>0,97</td><td>0,22</td><td>1,3 (1,1-1,5)</td><td>0,12 (0,01-1,9)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="nota-tab">In grassetto i quattro test entrati nel cluster.</p>
+    <p>Da questa tabella escono tre indicazioni pratiche.</p>
+    <p><strong>L'esame neurologico era specifico ma poco sensibile.</strong> Un riflesso bicipitale ridotto o assente porta la probabilità dal 23% al 59%: è il miglior risultato positivo per un test singolo. Se è normale, però, non escludi quasi nulla, perché era alterato solo in circa un paziente con radicolopatia su quattro.</p>
+    <p><strong>Nessuna domanda dell'anamnesi è bastata da sola.</strong> Due hanno superato la soglia (sede a spalla o scapola, miglioramento con il movimento del collo), ma con spostamenti piccoli. Gli autori riconoscono che potrebbero aver lasciato fuori altre domande importanti.</p>
+    <p><strong>VAS e Neck Disability Index non hanno aiutato a riconoscerla.</strong> Per gli autori non sorprende: sono nati per valutare l'andamento, non per distinguere chi ha una condizione da chi non ce l'ha.</p>
+
+    <h3>Le varianti che hanno funzionato meno</h3>
+    <ul>
+      <li><strong>Spurling B</strong> (inclinazione e rotazione verso il lato sintomatico con estensione, poi sovrapressione): stessa sensibilità della A, 0,50, ma specificità più bassa, 0,74 contro 0,86. LR+ 1,9.</li>
+      <li><strong>ULTT B</strong> (spalla abdotta di 30°, depressione scapolare, rotazione interna, gomito esteso, polso e dita in flessione, poi inclinazione cervicale): sensibilità 0,72, specificità 0,33, LR+ 1,1 e LR- 0,85. In pratica non sposta la probabilità.</li>
+    </ul>
+
+    <h2 id="affidabilita">Due fisioterapisti ottengono lo stesso risultato?</h2>
+    <p>L'affidabilità tra esaminatori è stata calcolata su 50 pazienti, visti dalla stessa coppia di esaminatori. Gli autori interpretano il kappa così: eccellente da 0,75 in su, da discreto a buono tra 0,40 e 0,74, scarso sotto 0,40.</p>
+    <div class="tab"><table>
+      <thead><tr><th>Livello</th><th>Elementi (kappa)</th></tr></thead>
+      <tbody>
+        <tr><td>Eccellente</td><td>Distrazione (0,88), ULTT B (0,83), domanda sulla sede dei sintomi (0,82), ULTT A (0,76)</td></tr>
+        <tr><td>Da discreto a buono</td><td>Domanda sul sintomo più fastidioso (0,74), riflesso bicipitale (0,73), domanda sul sonno (0,70), forza del bicipite (0,69), Valsalva (0,69), miglioramento con il movimento del collo (0,67), sensibilità C5 (0,67), forza degli estensori radiali del carpo (0,63), Spurling B (0,62), forza del deltoide (0,62), Spurling A (0,60), comportamento dei sintomi (0,57), arto intorpidito per intero (0,53), sensibilità T1 (0,46), sensibilità C7 (0,40)</td></tr>
+        <tr><td>Scarso</td><td>Forza dell'abduttore del pollice (0,39), forza del primo interosseo dorsale (0,37), forza del tricipite (0,29), sensibilità C6 (0,28), forza del flessore radiale del carpo (0,23), abduzione della spalla (0,20), sensibilità C8 (0,16)</td></tr>
+      </tbody>
+    </table></div>
+    <p>Per i riflessi tricipitale e brachioradiale il kappa non è stato calcolato, perché in questa analisi non c'erano risposte alterate.</p>
+    <p>Per la mobilità cervicale lo studio usa l'ICC, con valori tra 0,63 e 0,84. L'estensione è la misura più riproducibile (0,84), rotazione destra e inclinazione sinistra le meno riproducibili (0,63 entrambe).</p>
+    <div class="highlight-box"><p><strong>Nota di lettura.</strong> L'errore standard della rotazione era di 6,6° a sinistra e 7,3° a destra. Quindi 57° e 63° possono essere la stessa rotazione misurata due volte, ma una rende il test positivo e l'altra no. Vicino alla soglia dei 60°, tienilo presente quando conti i test.</p></div>
+
+    <h2 id="metodo">Come è stato costruito lo studio</h2>
+    <h3>Chi è entrato e chi no</h3>
+    <p>Pazienti consecutivi tra 18 e 70 anni, con segni e sintomi compatibili con radicolopatia cervicale o tunnel carpale. Esclusi:</p>
+    <ul>
+      <li>malattie sistemiche note come causa di neuropatia periferica generalizzata;</li>
+      <li>dolore irradiato a entrambe le braccia come disturbo principale;</li>
+      <li>precedenti condizioni dell'arto coinvolto che potevano comprometterne la funzione;</li>
+      <li>assenza dal lavoro da più di 6 mesi per il problema;</li>
+      <li>interventi chirurgici per patologie responsabili di dolore al collo o tunnel carpale;</li>
+      <li>elettromiografia e conduzione nervosa già eseguite sull'arto sintomatico per gli stessi sospetti;</li>
+      <li>indennizzo per infortunio sul lavoro o causa legale in corso per il problema.</li>
+    </ul>
+    <h3>L'ordine degli esami</h3>
+    <ol>
+      <li>Esame elettrofisiologico standardizzato, uguale per tutti.</li>
+      <li>Riposo di 15-30 minuti.</li>
+      <li>Esame clinico con il primo fisioterapista. I suoi dati sono quelli usati per l'accuratezza.</li>
+      <li>Riposo di 10 minuti.</li>
+      <li>Esame ripetuto dal secondo fisioterapista. Le domande dell'anamnesi sono state rifatte 1 o 2 giorni dopo.</li>
+    </ol>
+    <p>Gli esaminatori non conoscevano il sospetto iniziale né il risultato dell'elettromiografia. In tutto hanno partecipato nove fisioterapisti, formati con un video e un manuale. Ognuno aveva provato le procedure almeno due volte, comprese le forze da applicare in Spurling e distrazione.</p>
+    <h3>Quando un paziente contava come "radicolopatia"</h3>
+    <p>Serviva un'instabilità della membrana muscolare a riposo (fibrillazioni di qualsiasi tipo) all'elettromiografia ad ago. Il risultato:</p>
+    <div class="tab"><table>
+      <thead><tr><th>Gruppo</th><th>Pazienti</th><th>Ruolo nell'analisi</th></tr></thead>
+      <tbody>
+        <tr><td>Esame normale</td><td>40</td><td>Controllo</td></tr>
+        <tr><td>Tunnel carpale, mono o bilaterale (1 con neuropatia ulnare)</td><td>23</td><td>Controllo</td></tr>
+        <tr><td>Radicolopatia</td><td>14</td><td>Radicolopatia</td></tr>
+        <tr><td>Radicolopatia con tunnel carpale (1 anche con neuropatia ulnare al gomito)</td><td>5</td><td>Radicolopatia</td></tr>
+      </tbody>
+    </table></div>
+    <p>Dei 19 pazienti con radicolopatia, 13 erano lievi e 6 moderati all'elettromiografia. Nessuno era grave. In 18 casi era coinvolta la radice C6 o C7 (in due di questi, forse anche C5), in uno C8.</p>
+    <h3>Come sono stati scelti i quattro test</h3>
+    <p>Gli elementi con accuratezza accettabile sono entrati in una regressione logistica a passi. Il modello è partito da 73 pazienti con dati completi, 16 con radicolopatia e 57 di controllo, e ha tenuto i quattro test del cluster. Il test di Hosmer-Lemeshow indicava un buon adattamento ai dati (P = 0,92).</p>
+    <p>Un aspetto che gli autori sottolineano: nel cluster non c'è nessuna domanda dell'anamnesi e nessun elemento dell'esame neurologico. È diverso dalle descrizioni classiche, basate su riflessi, sensibilità e forza. Secondo loro dipende dal metodo di quegli studi e dai pazienti più gravi che includevano.</p>
+
+    <h2 id="limiti">Quanto fidarsi: i limiti</h2>
+    <h3>Quelli dichiarati dagli autori</h3>
+    <ul>
+      <li><strong>Stime imprecise.</strong> Campione piccolo e intervalli larghi: i valori vanno interpretati con cautela.</li>
+      <li><strong>Cluster da validare.</strong> Serviva uno studio più grande per confermarlo.</li>
+      <li><strong>Criterio elettromiografico minimo.</strong> Qualche paziente potrebbe essere stato classificato con radicolopatia senza averla, anche se l'elevata specificità dell'elettromiografia riduce il problema.</li>
+      <li><strong>Molti esaminatori e più sedi.</strong> Può aver peggiorato i risultati dei test, ma li rende più generalizzabili.</li>
+      <li><strong>Casi lievi e moderati, quasi solo C6 e C7.</strong> Con C5, C8 o quadri di altra gravità i valori possono cambiare.</li>
+    </ul>
+    <h3>Cosa vuol dire quell'intervallo in pratica</h3>
+    <p>Un LR+ di 30,3 con un intervallo da 1,7 a 538,2 è compatibile con scenari molto diversi. Questo è un calcolo nostro: abbiamo applicato i due estremi alla stessa probabilità iniziale del 23%.</p>
+    <div class="tab"><table>
+      <thead><tr><th>Risultato</th><th>Con l'estremo basso</th><th>Valore dello studio</th><th>Con l'estremo alto</th></tr></thead>
+      <tbody>
+        <tr><td>3 positivi</td><td>37%</td><td>65%</td><td>85%</td></tr>
+        <tr><td>4 positivi</td><td>34%</td><td>90%</td><td>99%</td></tr>
+        <tr><td>ULTT A negativo</td><td>0,3%</td><td>3%</td><td>36%</td></tr>
+      </tbody>
+    </table></div>
+    <div class="highlight-box"><p><strong>Nota di lettura: altri tre punti da considerare.</strong> Primo, il cluster è stato scelto e misurato sugli stessi pazienti, e questo tende a dare risultati più ottimistici. Secondo, i pazienti con radicolopatia nel modello erano solo 16, pochi rispetto al numero di variabili provate. Terzo, gli autori attribuiscono all'elettromiografia una sensibilità moderata: qualche paziente con radicolopatia può essere finito tra i 40 con esame normale.</p></div>
+
+    <h3 id="incongruenze">Le incongruenze nel testo originale</h3>
+    <p>Se apri il PDF potresti fermarti su questi punti. Non li abbiamo corretti, perché solo gli autori potrebbero farlo.</p>
+    <ul>
+      <li><strong>Due test positivi (Tabella 5).</strong> Il LR+ è 0,88, ma l'intervallo stampato è 1,5-2,5 e non lo contiene. Il valore 0,88 torna con sensibilità e specificità della stessa riga; l'intervallo no.</li>
+      <li><strong>Quanti elementi accurati?</strong> L'abstract dice 13. Il testo dice 11, ma ne elenca 12. Contandoli nelle tabelle sono 13: all'elenco manca la forza del deltoide.</li>
+      <li><strong>La "domanda 9".</strong> Le domande erano sei. Dal contenuto si capisce che è la numero 6, quella sul movimento del collo.</li>
+      <li><strong>ULTT A "perfettamente sensibile".</strong> Così nella discussione, mentre la tabella riporta 0,97. Una spiegazione possibile è la correzione di 0,5 che gli autori applicano quando una casella è a zero.</li>
+      <li><strong>Altri intervalli che non tornano.</strong> Per il riflesso bicipitale la sensibilità è 0,24 con intervallo 0,3-0,44. Per il brachioradiale la specificità arriva a 1,9, ma il massimo possibile è 1.</li>
+      <li><strong>La soglia del 15%.</strong> Gli autori scrivono che, partendo dal 20%, un LR+ oltre 2 o un LR- sotto 0,5 cambia la probabilità di almeno 15 punti. Con il calcolo standard, i valori soglia portano al 33% e all'11%: 13 e 9 punti.</li>
+      <li><strong>Una figura che manca.</strong> La discussione rimanda alla Figura 1 per l'utilità clinica del cluster, ma la Figura 1 mostra lo Spurling A.</li>
+    </ul>
+
+    <h2 id="probabilita-iniziale">Perché il 90% non vale per ogni paziente</h2>
+    <p>Il 65% e il 90% partono da un 23% iniziale, in persone già inviate a un laboratorio di elettrofisiologia. Se il tuo paziente parte da una probabilità diversa, cambia anche il risultato. Ecco un calcolo nostro con gli stessi LR:</p>
+    <div class="tab"><table>
+      <thead><tr><th>Probabilità iniziale</th><th>ULTT A negativo</th><th>3 positivi</th><th>4 positivi</th></tr></thead>
+      <tbody>
+        <tr><td>10%</td><td>1%</td><td>40%</td><td>77%</td></tr>
+        <tr><td>23% (studio)</td><td>3%</td><td>65%</td><td>90%</td></tr>
+        <tr><td>50%</td><td>11%</td><td>86%</td><td>97%</td></tr>
+      </tbody>
+    </table></div>
+    <p>La probabilità iniziale la costruisci con la storia del paziente, prima di mettere le mani sul collo. Il cluster la aggiorna, non la sostituisce. E si parte dal presupposto che i LR restino uguali in pazienti diversi, cosa che lo studio non può garantire.</p>
+
+    <h2 id="in-pratica">Come usarlo in ambulatorio</h2>
+    <p>Questa sequenza è una nostra proposta ricavata dai risultati, non un protocollo dello studio.</p>
+    <ol>
+      <li><strong>Parti dalla storia.</strong> Decidi quanto è plausibile la radicolopatia prima dei test.</li>
+      <li><strong>Fai l'ULTT A.</strong> Se è negativo, l'ipotesi perde molto peso. Se è positivo, non hai ancora una risposta.</li>
+      <li><strong>Aggiungi rotazione, distrazione e Spurling A</strong>, eseguiti come descritto sopra, e conta i positivi.</li>
+      <li><strong>Da tre in su, l'ipotesi diventa probabile.</strong> Con due non si è mossa.</li>
+      <li><strong>Completa comunque con riflessi, forza e sensibilità.</strong> Non sono nel cluster, ma un riflesso bicipitale alterato pesa, e un deficit neurologico va conosciuto e seguito nel tempo.</li>
+      <li><strong>Scrivi quali test erano positivi, non solo quanti.</strong> Chi rivede il paziente dopo di te può ripetere gli stessi.</li>
+    </ol>
+    <p>Il cluster è una parte della valutazione. La diagnosi medica e la scelta degli esami strumentali spettano al medico: un esame clinico descritto bene lo aiuta a decidere.</p>
+
+    <h2 id="dopo-il-2003">Cosa è successo dopo il 2003</h2>
+    <p>Gli autori chiedevano una validazione. Abbiamo cercato su PubMed gli studi successivi. <strong>Di questi abbiamo letto solo i riassunti, non i testi completi.</strong></p>
+    <ul>
+      <li><strong>2018, revisione di Thoomes e colleghi:</strong> 5 studi che usavano come riferimento immagini o reperti chirurgici. Le prove sull'accuratezza dei test fisici sono definite limitate. <a href="https://doi.org/10.1016/j.spinee.2017.08.241" target="_blank" rel="noopener">DOI</a></li>
+      <li><strong>2021, Sleijser-Koehorst e colleghi:</strong> 134 pazienti. Spurling e riflessi ridotti avevano una specificità alta, ma nessun elemento singolo raggiungeva LR moderati o alti secondo le soglie di quello studio. <a href="https://doi.org/10.1016/j.physio.2020.07.007" target="_blank" rel="noopener">DOI</a></li>
+      <li><strong>2026, aggiornamento della revisione di Thoomes:</strong> 8 studi. Per l'ULNT 1 la sensibilità complessiva è 0,70 e la specificità 0,71, quindi lontane da 0,97 e 0,22. Con i test neurodinamici combinati la sensibilità sale a 0,97. La certezza delle prove è giudicata molto bassa. <a href="https://doi.org/10.1186/s12891-026-09551-0" target="_blank" rel="noopener">DOI</a></li>
+      <li><strong>2026, Grondin e colleghi:</strong> si presenta come la prima validazione indipendente del cluster. 85 persone, 27 con radicolopatia, risonanza magnetica e quadro clinico come riferimento. I valori sono risultati paragonabili a quelli del 2003. Gli autori propongono anche un cluster diverso, con tre elementi: abduzione passiva della spalla modificata, Spurling con dolore al braccio e almeno 2 test neurodinamici positivi su 4. <a href="https://doi.org/10.1016/j.bjpt.2026.101581" target="_blank" rel="noopener">DOI</a></li>
+    </ul>
+    <p>Quindi il cluster ha ricevuto una prima conferma, anche questa su un campione piccolo. Sull'ULTT A da solo serve più prudenza: per escludere, i dati recenti sostengono di più i test neurodinamici usati insieme.</p>
+
+    <h2 id="da-ricordare">Cosa portarti a casa</h2>
+    <ul>
+      <li><strong>Per confermare:</strong> almeno 3 test positivi su 4.</li>
+      <li><strong>Per escludere:</strong> ULTT A negativo, sapendo che il margine di incertezza è ampio.</li>
+      <li><strong>Da non fare:</strong> leggere un ULTT A positivo da solo come radicolopatia, o meno di tre positivi come assenza di radicolopatia.</li>
+      <li><strong>Da ricordare:</strong> il 90% vale per quattro positivi, in quel gruppo, con quella probabilità iniziale.</li>
+    </ul>
+
+    <h2 id="fonte">Lo studio originale</h2>
+    <p>Questa pagina spiega lo studio con parole nostre e non sostituisce il testo completo, che contiene anche le fotografie dei test.</p>
+    <p>Wainner RS, Fritz JM, Irrgang JJ, Boninger ML, Delitto A, Allison S. Reliability and diagnostic accuracy of the clinical examination and patient self-report measures for cervical radiculopathy. Spine 2003;28(1):52-62. <a href="https://doi.org/10.1097/00007632-200301010-00014" target="_blank" rel="noopener">Vai allo studio originale</a>.</p>
+<!-- CORPO:END -->
+
+    <div class="faq-section">
+      <h2 id="faq">Domande frequenti</h2>
+<!-- FAQ:START -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Quali sono i quattro test del cluster di Wainner?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>ULTT A, rotazione cervicale verso il lato coinvolto inferiore a 60°, test di distrazione cervicale e Spurling A.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Quanti test devono essere positivi?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Con tre positivi la probabilità di radicolopatia passa dal 23% al 65%, con quattro arriva al 90%. Con due resta praticamente uguale, al 21%. Sono valori riferiti ai pazienti dello studio.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Un ULTT A positivo basta per pensare a una radicolopatia?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>No. La specificità era 0,22, quindi era positivo anche in circa 78 persone su 100 senza radicolopatia. È più utile quando è negativo.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Il cluster di Wainner è stato validato?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Lo studio del 2003 chiedeva una validazione. Nel 2026 Grondin e colleghi hanno pubblicato una validazione indipendente su 85 persone, con valori paragonabili a quelli originali. Il campione resta piccolo.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Spurling A o Spurling B?<span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Nel cluster c'è la variante A: inclinazione passiva verso il lato sintomatico e sovrapressione di circa 7 kg, senza rotazione né estensione. In questo studio la B era meno specifica, 0,74 contro 0,86.</p></div>
+      </div>
+<!-- FAQ:END -->
+    </div>
+
+    <div class="article-cta">
+      <h3>Vuoi leggere altro?</h3>
+      <p>Nel blog trovi gli altri articoli su collo, spalla, anca, ginocchio e piede.</p>
+      <a href="/blog/">Vai al blog</a>
+    </div>
+  </article>
+
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <h4>Prenota una visita</h4>
+      <p>Prima valutazione completa con piano di trattamento personalizzato.</p>
+      <a href="/booking.html" class="sidebar-btn">Prenota ora</a>
+      <a href="https://wa.me/393282738164" class="sidebar-btn ghost" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+        Scrivici su WhatsApp
+      </a>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">In questo articolo</div>
+      <div class="toc">
+<!-- TOC:START -->
+        <a href="#scheda">Lo studio in una tabella</a>
+        <a href="#perche">Perché serviva questo studio</a>
+        <a href="#cluster">I quattro test del cluster e come sono stati eseguiti</a>
+        <a href="#numeri-cluster">Cosa succede con 2, 3 o 4 test positivi</a>
+        <a href="#escludere">L'ULTT A: utile soprattutto quando è negativo</a>
+        <a href="#singoli-test">Quali altri elementi dell'esame erano utili</a>
+        <a href="#affidabilita">Due fisioterapisti ottengono lo stesso risultato?</a>
+        <a href="#metodo">Come è stato costruito lo studio</a>
+        <a href="#limiti">Quanto fidarsi: i limiti</a>
+        <a href="#probabilita-iniziale">Perché il 90% non vale per ogni paziente</a>
+        <a href="#in-pratica">Come usarlo in ambulatorio</a>
+        <a href="#dopo-il-2003">Cosa è successo dopo il 2003</a>
+        <a href="#da-ricordare">Cosa portarti a casa</a>
+        <a href="#fonte">Lo studio originale</a>
+        <a href="#faq">Domande frequenti</a>
+<!-- TOC:END -->
+      </div>
+    </div>
+    <div class="sidebar-card">
+      <div class="toc-title">Articoli correlati</div>
+      <div class="toc">
+<!-- CORRELATI:START -->
+        <a href="/blog/colpo-di-frusta-riabilitazione-roma.html">Colpo di frusta</a>
+        <a href="/blog/cefalea-cervicogenica-mal-di-testa-collo.html">Cefalea cervicogenica</a>
+        <a href="/blog/tunnel-carpale-formicolio-mani.html">Tunnel carpale</a>
+<!-- CORRELATI:END -->
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="disclaimer">
+  I contenuti di questo articolo hanno scopo informativo e divulgativo e non sostituiscono
+  la valutazione clinica di un professionista sanitario. In caso di dolore o sintomi
+  persistenti, rivolgiti a un fisioterapista o al tuo medico.
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <img src="/logo.png" width="671" height="135" alt="fisio·expert"
+         onerror="this.style.display='none'; document.getElementById('logoFallbackFooter').style.display='inline';">
+    <span id="logoFallbackFooter" class="logo-fallback-footer">fisio<b>·</b>expert</span>
+  </div>
+  <span>P.IVA 14315091000 &nbsp;·&nbsp; <a href="/privacy-policy.html">Privacy policy</a> &nbsp;·&nbsp; <a href="#" data-preferenze-cookie>Preferenze cookie</a> &nbsp;·&nbsp; Roma</span>
+</footer>
+
+<script>
+  function toggleFaq(btn){var item=btn.closest('.faq-item');var isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(el){el.classList.remove('open')});if(!isOpen)item.classList.add('open')}
+</script>
+<!-- Banner consenso cookie. Blocco identico su tutte le pagine pubbliche. -->
+<style>
+  .cc-banner {
+    position: fixed; right: 20px; bottom: 20px; z-index: 9999;
+    width: calc(100% - 40px); max-width: 380px;
+    background: #ffffff; border: 1px solid rgba(26,26,26,0.1); border-radius: 16px;
+    padding: 20px 22px; box-shadow: 0 12px 40px rgba(26,26,26,0.14);
+    font-family: 'DM Sans', system-ui, sans-serif; color: #1a1a1a; text-align: left;
+  }
+  .cc-banner[hidden] { display: none; }
+  .cc-titolo { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 21px; line-height: 1.2; margin: 0 36px 6px 0; color: #1a1a1a; }
+  .cc-testo { font-size: 14px; line-height: 1.6; color: #4a4a4a; margin: 0; }
+  .cc-testo a { color: #d4660e; text-decoration: underline; }
+  .cc-chiudi {
+    position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
+    border: none; background: transparent; color: #8a8a8a; font-size: 24px; line-height: 1;
+    cursor: pointer; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .cc-chiudi:hover { background: #f8f4ef; color: #1a1a1a; }
+  .cc-pulsanti { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .cc-btn {
+    font-family: 'DM Sans', system-ui, sans-serif; font-size: 15px; font-weight: 500;
+    height: 46px; border: none; border-radius: 10px; color: #ffffff; cursor: pointer; transition: background 0.2s;
+  }
+  .cc-rifiuta { background: #1a1a1a; }
+  .cc-rifiuta:hover { background: #3a3a3a; }
+  .cc-accetta { background: #f47920; }
+  .cc-accetta:hover { background: #d4660e; }
+  .cc-btn:focus-visible, .cc-chiudi:focus-visible, .cc-testo a:focus-visible { outline: 2px solid #f47920; outline-offset: 2px; }
+  @media (max-width: 600px) {
+    .cc-banner {
+      right: 0; bottom: 0; left: 0; width: 100%; max-width: none;
+      border-radius: 16px 16px 0 0; border-width: 1px 0 0;
+      padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+    }
+    .cc-titolo { font-size: 19px; }
+    .cc-testo { font-size: 13.5px; }
+  }
+</style>
+<div class="cc-banner" id="ccBanner" role="dialog" aria-labelledby="ccTitolo" aria-describedby="ccTesto" hidden>
+  <button type="button" class="cc-chiudi" id="ccChiudi" aria-label="Chiudi e rifiuta">&times;</button>
+  <p class="cc-titolo" id="ccTitolo">Cookie e annunci</p>
+  <p class="cc-testo" id="ccTesto">Uso i cookie di Google Ads solo per capire se gli annunci portano prenotazioni. Si attivano solo se accetti: se rifiuti, il sito funziona uguale. Dettagli nella <a href="/privacy-policy.html#cookie">cookie policy</a>.</p>
+  <div class="cc-pulsanti">
+    <button type="button" class="cc-btn cc-rifiuta" id="ccRifiuta">Rifiuta</button>
+    <button type="button" class="cc-btn cc-accetta" id="ccAccetta">Accetta</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var banner = document.getElementById('ccBanner');
+    if (!banner || !window.fxCookie) return;
+    function mostra() { banner.hidden = false; }
+    function nascondi() { banner.hidden = true; }
+    document.getElementById('ccAccetta').addEventListener('click', function () { fxCookie.accetta(); nascondi(); });
+    document.getElementById('ccRifiuta').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    document.getElementById('ccChiudi').addEventListener('click', function () { fxCookie.rifiuta(); nascondi(); });
+    // Qualsiasi elemento con data-preferenze-cookie riapre il banner (link nel footer, pulsante in privacy)
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-preferenze-cookie]') : null;
+      if (el) { e.preventDefault(); mostra(); document.getElementById('ccAccetta').focus(); }
+    });
+    if (fxCookie.scelta() === null) mostra();
+  })();
+</script>
+
+</body>
+</html>
